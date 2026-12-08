@@ -1,0 +1,28 @@
+# Environment & Secrets (KHÔNG đẩy lên GitHub)
+.env
+.env.local
+.env.production
+
+# Dependencies & Logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Local Backups & Temporary Maintenance Scripts
+backups/
+add_products_and_view_more.js
+apply_m3_buttons_and_sync.js
+check_*.js
+compare_*.js
+find_all_issues.js
+fix_topbar_sync.js
+inspect_checkout_style.js
+polish_checkout.js
+search_bs_lan.js
+update_*.js
+upgrade_all_defects.js
+scripts/
+
+# OS files
+.DS_Store
+Thumbs.db

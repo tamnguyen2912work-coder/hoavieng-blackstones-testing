@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B2839"/>
+      <stop offset="100%" stop-color="#4A1A26"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E6B3"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="url(#gold)" stroke-width="1.2"/>
+
+  <!-- Flat wreath ring optimized for 16px-32px favicon legibility -->
+  <g transform="translate(32,32)">
+    <g fill="url(#gold)">
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(40)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(80)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(280)"/>
+      <ellipse cx="0" cy="-24" rx="2.6" ry="4.4" transform="rotate(320)"/>
+    </g>
+    <g fill="#FDFBF7">
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(20)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(60)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(100)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(140)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(220)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(260)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(300)"/>
+      <circle cx="0" cy="-23.5" r="2.5" transform="rotate(340)"/>
+    </g>
+    <!-- Bottom flat bow -->
+    <path d="M-6,22 L0,25 L6,22 L3,28 L0,26 L-3,28 Z" fill="#F3E5AB"/>
+    <circle cx="0" cy="23.5" r="2.2" fill="#D4AF37"/>
+  </g>
+
+  <!-- Crisp center monogram -->
+  <text x="32" y="31" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" font-style="italic" fill="#FFFDF8">HV</text>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="800" fill="#F3E5AB" letter-spacing="0.8">BLS</text>
+</svg>

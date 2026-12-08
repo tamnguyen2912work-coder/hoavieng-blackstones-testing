@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: hoa-vieng-blackstones
+    runtime: node
+    plan: free
+    buildCommand: "echo 'Zero-dependency Node 22 app ready'"
+    startCommand: "npm start"
+    healthCheckPath: "/api/products"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0

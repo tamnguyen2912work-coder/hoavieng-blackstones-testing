@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Blackstones CRM — Quản Trị Kinh Doanh, Điều Phối, Kế Toán & Nhà Cung Cấp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #2563EB;
+      --primary-soft: #EFF6FF;
+      --success: #16A34A;
+      --warning: #EA580C;
+      --danger: #DC2626;
+      --purple: #6D28D9;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; font-size: 13.5px; }
+
+    /* LEFT SIDEBAR (MISA AMIS CRM CLEAN WHITE) */
+    .crm-sidebar { width: 244px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; flex-shrink: 0; z-index: 40; transition: width 0.2s; }
+    .crm-brand { height: 58px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
+    .crm-brand-icon { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #2563EB, #4F46E5); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; }
+    .crm-brand-title { font-weight: 800; font-size: 15px; color: #0F172A; letter-spacing: -0.2px; }
+    .crm-brand-sub { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .crm-nav { flex: 1; overflow-y: auto; padding: 10px 10px 20px; }
+    .nav-group-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #94A3B8; padding: 12px 10px 5px; letter-spacing: 0.5px; }
+    .nav-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: none; background: transparent; border-radius: 9px; color: #334155; font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; transition: all 0.15s; margin-bottom: 2px; font-family: inherit; }
+    .nav-item i { width: 18px; text-align: center; font-size: 14px; color: #64748B; }
+    .nav-item:hover { background: #F8FAFC; color: var(--primary); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .nav-item.active i { color: var(--primary); }
+    .nav-badge { margin-left: auto; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: #FEE2E2; color: #DC2626; }
+    .nav-badge.blue { background: #DBEAFE; color: #1D4ED8; }
+    .nav-item.hidden-role { display: none !important; }
+    .nav-group-label.hidden-role { display: none !important; }
+
+    /* MAIN SHELL */
+    .crm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .crm-topbar { height: 58px; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 30; }
+    .top-search { flex: 1; max-width: 380px; position: relative; }
+    .top-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8; }
+    .top-search input { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 9px; padding: 0 12px 0 34px; font-size: 13px; background: #F8FAFC; outline: none; font-family: inherit; }
+    .top-search input:focus { border-color: var(--primary); background: #fff; }
+    .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .role-chip.acc { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .role-chip.sup { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+    .role-switcher { height: 34px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font-size: 12px; font-weight: 700; color: #334155; background: #fff; cursor: pointer; font-family: inherit; }
+
+    /* BUTTONS & CARDS */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: #1E293B; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s; text-decoration: none; white-space: nowrap; }
+    .btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { background: #15803D; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-warning { background: #F59E0B; color: #fff; border-color: #F59E0B; }
+    .btn-ai { background: linear-gradient(135deg, #EFF6FF, #F5F3FF); color: #4338CA; border: 1px solid #C7D2FE; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+
+    .crm-content { padding: 18px 22px 36px; flex: 1; max-width: 100%; overflow-x: hidden; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .page-title { font-size: 19px; font-weight: 800; color: #0F172A; display: flex; align-items: center; gap: 8px; }
+    .page-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px; max-width: 100%; }
+    .card-title { font-size: 14.5px; font-weight: 800; color: #0F172A; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* MISA 4 GRADIENT KPI CARDS */
+    .misa-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+    .misa-kpi { border-radius: 14px; padding: 16px 18px; color: #fff; position: relative; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12); }
+    .misa-kpi.purple { background: linear-gradient(135deg, #6D28D9, #7C3AED); }
+    .misa-kpi.blue { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+    .misa-kpi.cyan { background: linear-gradient(135deg, #0284C7, #0EA5E9); }
+    .misa-kpi.orange { background: linear-gradient(135deg, #EA580C, #F97316); }
+    .misa-kpi-lbl { font-size: 12.5px; font-weight: 600; opacity: 0.92; display: flex; align-items: center; gap: 6px; }
+    .misa-kpi-val { font-size: 24px; font-weight: 800; margin-top: 8px; letter-spacing: -0.5px; }
+    .misa-kpi-sub { font-size: 11.5px; margin-top: 6px; opacity: 0.9; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 6px; }
+
+    /* TABLES & FILTERS */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .f-input, .f-select { height: 35px; border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; font-size: 12.5px; font-family: inherit; background: #fff; color: #1E293B; outline: none; }
+    .f-input:focus, .f-select:focus { border-color: var(--primary); }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: #F8FAFC; color: #475569; font-weight: 700; text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 13px 14px; border-bottom: 1px solid #EEF2F6; vertical-align: middle; line-height: 1.5; }
+    tr:hover td { background: #F8FAFC; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .b-green { background: #DCFCE7; color: #15803D; }
+    .b-blue { background: #DBEAFE; color: #1D4ED8; }
+    .b-orange { background: #FFEDD5; color: #C2410C; }
+    .b-red { background: #FEE2E2; color: #B91C1C; }
+    .b-purple { background: #F3E8FF; color: #7E22CE; }
+    .b-gray { background: #F1F5F9; color: #475569; }
+
+    /* CHARTS, KANBAN, QC GRID, SPLIT VIEW */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; }
+    .bar-track { flex: 1; height: 10px; background: #F1F5F9; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2563EB, #60A5FA); }
+    .kanban-board { display: grid; grid-template-columns: repeat(6, minmax(210px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+    .kanban-col { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px; min-height: 360px; }
+    .kanban-col-head { font-size: 12px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+    .kanban-card { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); cursor: pointer; }
+    .kanban-card:hover { border-color: var(--primary); }
+
+    .qc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .qc-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+    .qc-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+    .qc-photo-box { text-align: center; }
+    .qc-photo-box img { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .qc-ribbon { background: #FEFCE8; border: 1px solid #FDE047; color: #854D0E; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+
+    .split-view { display: grid; grid-template-columns: 1fr 330px; gap: 16px; align-items: start; }
+    .detail-2col { display: grid; grid-template-columns: 310px 1fr; gap: 16px; align-items: start; }
+
+    /* MODALS & DRAWERS */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; width: 100%; max-width: 980px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25); }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #fff; z-index: 5; }
+    .modal-body { padding: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .fg label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .fg input, .fg select, .fg textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit; outline: none; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--primary); }
+    .tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
+    .tab-btn { padding: 8px 12px; border: none; background: none; font-weight: 700; font-size: 12.5px; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; font-family: inherit; }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .toast-crm { position: fixed; bottom: 20px; right: 20px; background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 2000; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .sla-urgent { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; padding: 3px 8px; border-radius: 6px; font-weight: 800; font-size: 11px; }
+    .chart-pill-select { height: 28px; border-radius: 99px; border: 1px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; font-size: 11.5px; font-weight: 700; padding: 0 10px; cursor: pointer; font-family: inherit; outline: none; max-width: 195px; }
+    .chart-pill-select.orange { background: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
+    .chart-pill-select.purple { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+    .chart-pill-select.green { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+    .ga-date-wrap { position: relative; display: inline-block; }
+    .ga-date-popover { display: none; position: fixed; left: 50%; top: 110px; transform: translateX(-50%); width: 490px; max-width: calc(100vw - 28px); background: #fff; border: 1px solid #CBD5E1; border-radius: 12px; box-shadow: 0 20px 55px rgba(15,23,42,0.28); z-index: 1200; overflow: hidden; }
+    .ga-date-popover.open { display: grid; grid-template-columns: 195px 1fr; }
+    .ga-date-presets { border-right: 1px solid #E2E8F0; padding: 8px 0; background: #F8FAFC; }
+    .ga-date-preset { display: block; width: 100%; text-align: left; padding: 7px 14px; border: none; background: transparent; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer; font-family: inherit; }
+    .ga-date-preset:hover, .ga-date-preset.active { background: #DBEAFE; color: #1D4ED8; font-weight: 700; }
+    .ga-date-custom { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .crm-mobile-menu-btn { display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: #F8FAFC; color: #0F172A; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+    .crm-mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.48); z-index: 1050; backdrop-filter: blur(2px); }
+    .crm-mobile-overlay.open { display: block; }
+    .crm-sidebar-close { display: none; margin-left: auto; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #F8FAFC; color: #334155; align-items: center; justify-content: center; cursor: pointer; }
+
+    @media (max-width: 1100px) {
+      .misa-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .qc-grid, .split-view, .detail-2col { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (max-width: 900px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      .crm-mobile-menu-btn { display: inline-flex; }
+      .crm-sidebar-close { display: inline-flex; }
+      .crm-sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0; width: 272px; max-width: 84vw;
+        transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+        z-index: 1100; box-shadow: 12px 0 36px rgba(15,23,42,0.22); display: flex !important;
+      }
+      .crm-sidebar.mobile-open { transform: translateX(0); }
+      .crm-topbar {
+        height: auto !important; min-height: 54px; padding: 10px 12px;
+        flex-wrap: wrap; gap: 8px; align-items: center;
+      }
+      .top-search { flex: 1 1 calc(100% - 50px); max-width: none; min-width: 0; }
+      .top-actions {
+        width: 100%; margin-left: 0; flex-wrap: nowrap; overflow-x: auto;
+        -webkit-overflow-scrolling: touch; gap: 6px; padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .top-actions::-webkit-scrollbar { display: none; }
+      .top-actions > * { flex-shrink: 0; }
+      .role-switcher { max-width: 185px; font-size: 11.5px; height: 32px; }
+      .top-actions .btn { padding: 6px 10px; font-size: 11.5px; }
+      .crm-content { padding: 12px 12px 32px; overflow-x: hidden; }
+      .page-header { margin-bottom: 12px; gap: 8px; }
+      .page-title { font-size: 16.5px; }
+      .card { padding: 12px; margin-bottom: 12px; overflow: hidden; }
+      .card-title { flex-wrap: wrap; gap: 8px; font-size: 13.5px; align-items: flex-start; }
+      .misa-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .misa-kpi { padding: 13px 12px; border-radius: 12px; }
+      .misa-kpi-lbl { font-size: 11.5px; }
+      .misa-kpi-val { font-size: clamp(15.5px, 4.3vw, 20px) !important; margin-top: 6px; word-break: break-word; line-height: 1.2; }
+      .misa-kpi-sub { font-size: 10.5px; white-space: normal; line-height: 1.3; }
+      .grid-2, .grid-3, .qc-grid, .split-view, .detail-2col, .form-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; }
+      .card [style*="display:flex; align-items:center"],
+      .card [style*="display:flex;align-items:center"] { flex-wrap: wrap !important; }
+      .card > div[style*="display:flex"] { flex-wrap: wrap !important; justify-content: center !important; gap: 12px !important; }
+      .card > div[style*="display:flex"] > div[style*="flex:1"] { flex: 1 1 100% !important; min-width: 0 !important; width: 100% !important; }
+      .card > div[style*="display:flex"] > div[style*="flex:1"] > div { flex-wrap: wrap !important; gap: 4px 8px !important; }
+      .filter-bar { gap: 6px; }
+      .filter-bar .f-input, .filter-bar .f-select { flex: 1 1 140px; min-width: 0; }
+      .tbl-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
+      .modal-backdrop { padding: 8px; }
+      .modal-box { max-height: 94vh; border-radius: 14px; }
+      .modal-body { padding: 12px; }
+      .ga-date-popover.open { grid-template-columns: 1fr; top: 64px; max-height: 82vh; overflow-y: auto; }
+      .ga-date-presets { border-right: none; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; }
+      .ga-date-preset { width: auto; padding: 5px 10px; border-radius: 99px; background: #fff; border: 1px solid #E2E8F0; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="crm-mobile-overlay" id="crmMobileOverlay" onclick="window.toggleCrmDrawer(false)"></div>
+  <!-- LEFT SIDEBAR -->
+  <aside class="crm-sidebar" id="crmSidebar">
+    <div class="crm-brand">
+      <div class="crm-brand-icon"><i class="fa-solid fa-chart-pie"></i></div>
+      <div>
+        <div class="crm-brand-title">Blackstones CRM</div>
+        <div class="crm-brand-sub" id="sidebarRoleSub">Vận Hành &amp; Kinh Doanh</div>
+      </div>
+      <button type="button" class="crm-sidebar-close" onclick="window.toggleCrmDrawer(false)" aria-label="Đóng menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="crm-nav" id="crmNav">
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,accountant">Tổng Quan</div>
+      <button class="nav-item active" data-view="dashboard" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-house"></i> Bàn làm việc</button>
+
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,supplier">Kinh Doanh &amp; Điều Phối</div>
+      <button class="nav-item" data-view="orders" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-cart-shopping"></i> Đơn hàng &amp; PayOS <span class="nav-badge blue" id="badgeOrders">0</span></button>
+      <button class="nav-item" data-view="leads" data-roles="super_admin,crm_admin"><i class="fa-solid fa-wand-magic-sparkles"></i> Yêu cầu Báo giá &amp; Leads <span class="nav-badge" id="badgeLeads" style="background:#DB2777;color:#fff;">0</span></button>
+      <button class="nav-item" data-view="dispatch" data-roles="super_admin,crm_admin"><i class="fa-solid fa-diagram-project"></i> Điều phối &amp; QC Grid <span class="nav-badge" id="badgeQc">0</span></button>
+      <button class="nav-item" data-view="map" data-roles="super_admin,crm_admin,supplier"><i class="fa-solid fa-map-location-dot"></i> Theo dõi Google Map</button>
+      <button class="nav-item" data-view="customers" data-roles="super_admin,crm_admin"><i class="fa-solid fa-users"></i> Khách hàng &amp; Leads</button>
+      <button class="nav-item" data-view="products" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-tags"></i> Bảng giá &amp; Sản phẩm</button>
+
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,supplier">Nhà Cung Cấp &amp; Giao Vận</div>
+      <button class="nav-item" data-view="suppliers" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-store"></i> Shop Hoa Đối Tác (Ranking)</button>
+      <button class="nav-item" data-view="supplier_portal" data-roles="super_admin,crm_admin,supplier"><i class="fa-solid fa-truck-fast"></i> Cổng NCC / Shipper</button>
+
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,accountant">Tài Chính &amp; Kế Toán</div>
+      <button class="nav-item" data-view="invoices" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-file-invoice-dollar"></i> Hóa đơn VAT &amp; Quyết toán <span class="nav-badge" id="badgeInv">0</span></button>
+      <button class="nav-item" data-view="accounting" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-scale-balanced"></i> Đối chiếu PayOS &amp; P&amp;L</button>
+      <button class="nav-item" data-view="complaints" data-roles="super_admin,crm_admin,accountant,supplier"><i class="fa-solid fa-shield-halved"></i> Khiếu nại &amp; Đền bù <span class="nav-badge" id="badgeComp">0</span></button>
+
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,accountant">CSKH &amp; Tích Hợp</div>
+      <button class="nav-item" data-view="vouchers" data-roles="super_admin,crm_admin"><i class="fa-solid fa-ticket"></i> Ưu đãi &amp; Khuyến mãi</button>
+      <button class="nav-item" data-view="messaging" data-roles="super_admin,crm_admin"><i class="fa-solid fa-comment-sms"></i> SMS / Zalo OA Tự động</button>
+      <button class="nav-item" data-view="sheets" data-roles="super_admin,crm_admin,accountant"><i class="fa-solid fa-table"></i> Google Sheets &amp; Excel</button>
+      <div class="nav-group-label" data-roles="super_admin,crm_admin,accountant,supplier">Đào Tạo &amp; Phân Quyền</div>
+      <button class="nav-item" data-view="playbook" data-roles="super_admin,crm_admin,accountant,supplier"><i class="fa-solid fa-book-open-reader"></i> Phân Quyền &amp; Playbook</button>
+    </nav>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="crm-main">
+    <header class="crm-topbar">
+      <button type="button" class="crm-mobile-menu-btn" id="btnCrmMobileMenu" onclick="window.toggleCrmDrawer()" aria-label="Mở menu quản trị"><i class="fa-solid fa-bars"></i></button>
+      <div class="top-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalCrmSearch" placeholder="Tìm nhanh mã đơn, khách hàng, SĐT, nhà tang lễ..." onkeydown="if(event.key==='Enter') window.runGlobalSearch()">
+      </div>
+      <div class="top-actions">
+        <span class="role-chip" id="activeRoleBadge"><i class="fa-solid fa-user-shield"></i> CRM Admin</span>
+        <select class="role-switcher" id="rolePreviewSwitcher" title="Chuyển góc nhìn phân quyền (Admin/Kế toán/NCC)" onchange="window.switchRoleView(this.value)">
+          <option value="crm_admin">Góc nhìn: Quản trị CRM Tổng</option>
+          <option value="accountant">Góc nhìn: Kế toán &amp; Quyết toán</option>
+          <option value="supplier:1">Góc nhìn: NCC #1 (Shop Hoa Q.3)</option>
+          <option value="supplier:2">Góc nhìn: NCC #2 (Xưởng Gò Vấp)</option>
+        </select>
+        <button class="btn btn-primary" id="btnTopNewOrder" onclick="window.openManualOrderModal()"><i class="fa-solid fa-plus"></i> Tạo đơn thủ công</button>
+        <a href="/web-admin.html" class="btn" id="btnToWebAdmin"><i class="fa-brands fa-wordpress"></i> Web-Admin</a>
+        <a href="/" target="_blank" class="btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Web</a>
+        <a href="/login.html?logout=1" class="btn" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></a>
+      </div>
+    </header>
+
+    <main class="crm-content" id="crmViewport">
+      <div class="card" style="text-align:center; padding:40px; color:var(--muted);">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:24px; color:var(--primary);"></i>
+        <div style="margin-top:10px; font-weight:700;">Đang tải Hệ thống Quản trị Kinh doanh &amp; CRM Blackstones...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL SHELL (Manual Order / Order Detail 2-Col / Dispatch Fallback / Forms) -->
+  <div class="modal-backdrop" id="crmModal" onclick="if(event.target===this) window.closeCrmModal()">
+    <div class="modal-box" id="crmModalBox">
+      <div class="modal-head">
+        <strong id="crmModalTitle" style="font-size:15px;">Chi tiết</strong>
+        <button class="btn btn-sm" onclick="window.closeCrmModal()"><i class="fa-solid fa-xmark"></i> Đóng</button>
+      </div>
+      <div class="modal-body" id="crmModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-crm" id="crmToast"></div>
+
+  <script src="/js/crm-pro.js?v=20261208_crm_ops"></script>
+  <script src="/js/crm-pro-modules.js?v=20261203_gmv"></script>
+  <script src="/js/crm-pro-ops.js?v=20261126_crm5"></script>
+  <script src="/js/crm-pro-playbook.js?v=20261203_docs"></script>
+  <script>
+    window.toggleCrmDrawer = function(force) {
+      const sb = document.getElementById('crmSidebar');
+      const ov = document.getElementById('crmMobileOverlay');
+      if (!sb || !ov) return;
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('mobile-open');
+      sb.classList.toggle('mobile-open', open);
+      ov.classList.toggle('open', open);
+    };
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth <= 900 && e.target.closest('#crmNav .nav-item')) {
+        window.toggleCrmDrawer(false);
+      }
+    });
+  </script>
+</body>
+</html>

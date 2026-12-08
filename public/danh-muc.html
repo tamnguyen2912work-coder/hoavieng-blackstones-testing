@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Danh Mục Sản Phẩm Hoa Viếng | Hoa Viếng Blackstones</title>
+  <!-- Open Graph & Social Link Preview (Zalo / Facebook / Messenger) -->
+  <meta name="description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Hoa Viếng Blackstones">
+  <meta property="og:title" content="Hoa Viếng Blackstones — Gửi Trọn Lời Tưởng Nhớ | Giao Hỏa Tốc 90 Phút TP.HCM">
+  <meta property="og:description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta property="og:url" content="https://hoavieng.blackstones.vn/">
+  <meta property="og:image" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <link rel="image_src" href="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hoa Viếng Blackstones — Dịch vụ hoa tang lễ và giỏ trái cây kính viếng cao cấp TP.HCM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hoa Viếng Blackstones — Gửi Trọn Lời Tưởng Nhớ | Giao Hỏa Tốc 90 Phút TP.HCM">
+  <meta name="twitter:description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta name="twitter:image" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261208_v2">
+  <script>
+    window.toggleM3Drawer = function(open) {
+      var drawer = document.getElementById('m3NavDrawer');
+      var overlay = document.getElementById('m3NavDrawerOverlay');
+      if (!drawer || !overlay) return;
+      var isOpen = open !== undefined ? open : !drawer.classList.contains('active');
+      drawer.classList.toggle('active', isOpen);
+      overlay.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+    window.updateM3CartBadge = function() {
+      try {
+        var cart = JSON.parse(localStorage.getItem('hv_cart') || '[]');
+        ['cartCount', 'm3BottomCartBadge'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = cart.length;
+        });
+      } catch(e) {}
+    };
+    window.addEventListener('DOMContentLoaded', window.updateM3CartBadge);
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+      background: #FAF5F6 !important;
+      color: #1F1A1B !important;
+      margin: 0;
+    }
+    .parent-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      html, body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
+      .parent-cat-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+      }
+      body {
+        padding-top: 64px !important;
+        padding-bottom: 78px !important;
+      }
+      header.site-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        z-index: 99995 !important;
+        background: #FFFFFF !important;
+        box-shadow: 0 2px 12px rgba(84,32,45,0.10) !important;
+      }
+      header.site-header .header-tier1 {
+        padding: 8px 0 !important;
+      }
+      header.site-header .tier1-inner {
+        padding: 0 12px !important;
+        gap: 8px !important;
+      }
+      .header-topbar, .header-tier2, .search-bar-wrap, .tracking-link-btn, .header-hotline-btn {
+        display: none !important;
+      }
+      nav.m3-bottom-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: 64px !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        align-items: center !important;
+        justify-items: center !important;
+        padding: 4px 2px !important;
+        box-sizing: border-box !important;
+        background: #FFFFFF !important;
+        border-top: 1px solid #F0D5DD !important;
+        box-shadow: 0 -2px 14px rgba(84,32,45,0.08) !important;
+        z-index: 99995 !important;
+      }
+      nav.m3-bottom-nav .m3-bottom-nav-item {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 2px 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+      }
+      nav.m3-bottom-nav .m3-nav-label {
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+      footer.app-footer {
+        padding: 36px 0 90px !important;
+      }
+      footer.app-footer .container > div:first-child {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+    }
+    .parent-cat-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F0D5DD;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 22px rgba(84,32,45, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+    .parent-cat-card:hover { transform: translateY(-3px); }
+    .sub-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FAF5F6;
+      color: #54202D;
+      border: 1px solid #E8C5C8;
+      border-radius: 50px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .sub-pill-link:hover { background: #84384B; color: #FFFFFF; border-color: #84384B; }
+  </style>
+
+
+
+<style id="round-9-polish-css">
+/* CĂN CHỈNH LỀ NÚT THÊM GIỎ HÀNG & ĐẶT NHANH ĐỒNG ĐỀU TRÊN DESKTOP */
+@media (min-width: 769px) {
+  .product-card .card-body > div:last-child > div:last-child,
+  .product-card .card-footer > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .product-card .card-body > div:last-child > div:last-child > button,
+  .product-card .card-footer > div:last-child > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* FIX TRANG GIỎ HÀNG (CART.HTML) TRÊN MOBILE KHÔNG BỊ LỆCH / TRÀN PHẢI */
+@media (max-width: 768px) {
+  #cartContentWrapper {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #cartContentWrapper > div {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 18px 14px !important;
+  }
+  #cartContentWrapper > div:last-child > div {
+    position: static !important;
+  }
+  .why-choose-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .why-choose-grid > div {
+    flex-direction: column !important;
+    text-align: center !important;
+    border-radius: 16px !important;
+    padding: 14px 10px !important;
+    gap: 8px !important;
+  }
+  .home-cat-icons-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px 10px !important;
+  }
+  .flower-story-row {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .flower-story-row .story-img-col {
+    order: -1 !important;
+  }
+}
+
+/* FRIENDLY AI SELECTOR CHIPS (THAY DROPDOWN XANH MẶC ĐỊNH) */
+.ai-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-choice-pill {
+  padding: 7px 11px;
+  border-radius: 50px;
+  border: 1.5px solid #E8C5C8;
+  background: #FFFFFF;
+  color: #54202D;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.25;
+}
+.ai-choice-pill:hover {
+  border-color: #84384B;
+  background: #FFF5F7;
+}
+.ai-choice-pill.active {
+  background: #84384B;
+  color: #FFFFFF;
+  border-color: #84384B;
+  box-shadow: 0 3px 10px rgba(84,32,45, 0.22);
+}
+
+/* PHG FLORAL EDITORIAL ARTICLE STYLE */
+.phg-toc-box {
+  background: #FAF5F6;
+  border: 1.5px solid #F0D5DD;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 0 0 26px;
+}
+.phg-toc-box h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #54202D;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phg-toc-box ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.phg-toc-box a {
+  color: #84384B;
+  text-decoration: none;
+  font-weight: 600;
+}
+.phg-toc-box a:hover {
+  text-decoration: underline;
+}
+.phg-article-body h2,
+.phg-article-body h3 {
+  color: #54202D;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+.phg-article-body blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: #FFF5F7;
+  border-left: 4px solid #84384B;
+  border-radius: 0 12px 12px 0;
+  color: #54202D;
+  font-style: italic;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-commitments">
+          <span><i class="fa-solid fa-bolt"></i> ISO 9001:2015 • Giao hàng nhanh 120p</span>
+          <span class="sep">•</span>
+          <span><i class="fa-solid fa-file-invoice-dollar"></i> Hỗ trợ xuất VAT nhanh</span>
+          <span class="sep">•</span>
+          <span><i class="fa-solid fa-headset"></i> Hotline hỗ trợ 24/7</span>
+        </div>
+        <div class="topbar-right"><span class="topbar-badge"><i class="fa-solid fa-award"></i> Dịch vụ tang lễ chuẩn Blackstones</span></div>
+      </div>
+    </div>
+    <div class="header-tier1" style="background:#FFFFFF !important;">
+      <div class="container tier1-inner">
+        <button type="button" class="m3-icon-btn m3-menu-toggle" onclick="toggleM3Drawer(true)" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+        <a href="/" class="brand-logo">
+          <div class="logo-symbol" style="background:transparent; box-shadow:none; padding:0; width:48px; height:48px; overflow:visible;"><img src="/uploads/logo-blackstones-official.jpg?v=20261208" alt="Logo Hoa Viếng Blackstones" style="width:100%; height:100%; object-fit:cover; border-radius:10px; border:1.5px solid #D4AF37; display:block;"></div>
+          <div class="brand-text">
+            <h1 class="title" style="color:#54202D !important;">Hoa Viếng Blackstones</h1>
+            <div class="tagline" style="color:#92751D !important;">Gửi trọn lời tưởng nhớ</div>
+          </div>
+        </a>
+        <div class="search-bar-wrap">
+          <form class="search-bar-form" action="/category.html" method="GET">
+            <input type="text" name="q" class="search-input" placeholder="Tìm kiếm hoa viếng, kệ hoa, lan hồ điệp...">
+            <button type="submit" class="search-submit-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+        </div>
+        <div class="tier1-actions">
+          <a href="/tracking.html" class="tracking-link-btn"><i class="fa-solid fa-truck-fast"></i> <span>Tra cứu đơn hàng</span></a>
+          <a href="tel:0868576777" class="header-hotline-btn"><i class="fa-solid fa-phone"></i> <span>0868 57 67 77</span></a>
+          <a href="/cart.html" class="header-cart-btn"><i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartCount">0</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="header-tier2" style="background:#431622 !important;">
+      <div class="container tier2-inner">
+        <nav class="main-nav">
+          <a href="/" class="nav-link">Trang Chủ</a>
+          <a href="/gioi-thieu.html" class="nav-link">Giới Thiệu</a>
+          <a href="/category.html" class="nav-link active">Hoa Viếng</a>
+          <a href="/category.html?category=lan-ho-diep" class="nav-link">Lan Hồ Điệp</a>
+          <a href="/category.html?category=gio-trai-cay" class="nav-link">Giỏ Trái Cây Viếng</a>
+          <a href="/hoa-theo-yeu-cau.html" class="nav-link">Hoa Theo Yêu Cầu</a>
+          <a href="/uudai.html" class="nav-link">Ưu Đãi</a>
+          <a href="/tin-tuc.html" class="nav-link">Tin Tức</a>
+          <a href="/lien-he.html" class="nav-link">Liên Hệ</a>
+        </nav>
+        <a href="/uudai.html" class="tier2-right-link"><i class="fa-solid fa-gift"></i> <span>Ưu Đãi Tang Lễ Blackstones (-10%)</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- M3 Mobile Drawer -->
+  <div id="m3NavDrawerOverlay" class="m3-drawer-overlay" onclick="toggleM3Drawer(false)"></div>
+  <aside id="m3NavDrawer" class="m3-nav-drawer" aria-hidden="true">
+    <div class="m3-drawer-header">
+      <div class="brand-logo">
+        <div class="logo-symbol" style="background:transparent; box-shadow:none; padding:0; width:48px; height:48px; overflow:visible;"><img src="/uploads/logo-blackstones-official.jpg?v=20261208" alt="Logo Hoa Viếng Blackstones" style="width:100%; height:100%; object-fit:cover; border-radius:10px; border:1.5px solid #D4AF37; display:block;"></div>
+        <div class="brand-text">
+          <div class="title" style="font-size:16px; font-weight:700; color:#84384B;">Hoa Viếng Blackstones</div>
+          <div class="tagline" style="font-size:11px; color:#92751D;">Gửi trọn lời tưởng nhớ</div>
+        </div>
+      </div>
+      <button type="button" class="m3-icon-btn" onclick="toggleM3Drawer(false)"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="m3-drawer-body">
+      <a href="/" class="m3-drawer-item"><i class="fa-solid fa-house"></i><span>Trang Chủ</span></a>
+      <a href="/gioi-thieu.html" class="m3-drawer-item"><i class="fa-solid fa-building-columns"></i><span>Giới Thiệu</span></a>
+      <a href="/category.html?category=vong-hoa" class="m3-drawer-item"><i class="fa-solid fa-circle-notch"></i><span>Vòng Hoa Tang Lễ</span></a>
+      <a href="/category.html?category=ke-hoa" class="m3-drawer-item"><i class="fa-solid fa-monument"></i><span>Kệ Hoa Viếng 2-3 Tầng</span></a>
+      <a href="/category.html?category=chau-hoa" class="m3-drawer-item"><i class="fa-solid fa-seedling"></i><span>Chậu Hoa Tang Lễ</span></a>
+      <a href="/category.html?category=lan-ho-diep" class="m3-drawer-item"><i class="fa-solid fa-spa"></i><span>Lan Hồ Điệp Cao Cấp</span></a>
+      <a href="/category.html?category=gio-trai-cay" class="m3-drawer-item"><i class="fa-solid fa-apple-whole"></i><span>Giỏ Trái Cây Viếng</span></a>
+      <a href="/hoa-theo-yeu-cau.html" class="m3-drawer-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Hoa Theo Yêu Cầu</span></a>
+      <a href="/uudai.html" class="m3-drawer-item"><i class="fa-solid fa-gift"></i><span>Ưu Đãi (-10%)</span></a>
+      <a href="/tin-tuc.html" class="m3-drawer-item"><i class="fa-solid fa-newspaper"></i><span>Cẩm Nang và Tin Tức</span></a>
+      <a href="/lien-he.html" class="m3-drawer-item"><i class="fa-solid fa-headset"></i><span>Liên Hệ</span></a>
+    </div>
+  </aside>
+
+  <!-- Main Parent Category Content -->
+  <main class="container" style="padding: 24px 16px 50px; max-width: 1180px; margin: 0 auto;">
+    <div class="friendly-breadcrumb" style="margin-bottom: 18px;">
+      <a href="/"><i class="fa-solid fa-house" style="font-size:11.5px;"></i> Trang Chủ</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:10px; opacity:0.6;"></i>
+      <span style="color:#54202D; font-weight:700;">Danh Mục Sản Phẩm</span>
+    </div>
+
+    <div style="text-align:center; margin-bottom:26px;">
+      <span style="display:inline-block; background:#FCEAEF; color:#84384B; font-size:12px; font-weight:700; padding:4px 14px; border-radius:50px; margin-bottom:8px;">3 DÒNG SẢN PHẨM CHỦ LỰC</span>
+      <h1 style="font-size:24px; font-weight:800; color:#54202D; margin:0 0 6px;">Danh Mục Hoa Viếng Blackstones</h1>
+      <p style="font-size:13.5px; color:#755B62; margin:0;">Chọn nhanh dòng sản phẩm phù hợp với nghi thức và nhu cầu phúng viếng</p>
+    </div>
+
+    <!-- 3 Danh Mục Chính -->
+    <div class="parent-cat-grid">
+      <!-- 1. Hoa Viếng Tang Lễ -->
+      <div class="parent-cat-card">
+        <a href="/category.html?category=ke-hoa" style="display:block; height:210px; overflow:hidden; position:relative;">
+          <img src="/uploads/sku_vong_hoa.jpg" alt="Hoa Viếng Tang Lễ" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <span style="position:absolute; top:12px; left:12px; background:rgba(84,32,45,0.9); color:#F3E5AB; font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:50px;">24+ Mẫu Hoa</span>
+        </a>
+        <div style="padding:20px; display:flex; flex-direction:column; flex:1;">
+          <h2 style="font-size:19px; font-weight:800; color:#54202D; margin:0 0 8px;">1. Hoa Viếng Tang Lễ</h2>
+          <p style="font-size:13px; color:#755B62; line-height:1.55; margin:0 0 14px;">Vòng hoa truyền thống, kệ hoa 2–3 tầng hiện đại và chậu hoa để bàn chuẩn nghi lễ Phật Giáo và Công Giáo.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <a href="/category.html?category=vong-hoa" class="sub-pill-link"><i class="fa-solid fa-circle-notch"></i> Vòng Hoa (8 mẫu)</a>
+            <a href="/category.html?category=ke-hoa" class="sub-pill-link"><i class="fa-solid fa-monument"></i> Kệ Hoa 2–3 Tầng (8 mẫu)</a>
+            <a href="/category.html?category=chau-hoa" class="sub-pill-link"><i class="fa-solid fa-seedling"></i> Chậu Hoa Để Bàn (8 mẫu)</a>
+          </div>
+          <a href="/category.html?category=ke-hoa" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; border-radius:10px; background:#84384B; color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none;">
+            Xem Danh Mục Hoa Viếng <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Hoa Lan Hồ Điệp -->
+      <div class="parent-cat-card">
+        <a href="/category.html?category=lan-ho-diep" style="display:block; height:210px; overflow:hidden; position:relative;">
+          <img src="/uploads/sku_lan_trang.jpg" alt="Hoa Lan Hồ Điệp Cao Cấp" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <span style="position:absolute; top:12px; left:12px; background:rgba(84,32,45,0.9); color:#F3E5AB; font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:50px;">8+ Mẫu Lan Loại 1</span>
+        </a>
+        <div style="padding:20px; display:flex; flex-direction:column; flex:1;">
+          <h2 style="font-size:19px; font-weight:800; color:#54202D; margin:0 0 8px;">2. Hoa Lan Hồ Điệp</h2>
+          <p style="font-size:13px; color:#755B62; line-height:1.55; margin:0 0 14px;">Chậu Lan Hồ Điệp trắng, tím, vàng Đà Lạt loại 1 từ 5 đến 15 cành, bền đẹp 4–6 tuần dành cho đối tác và gia đình.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <a href="/category.html?category=lan-ho-diep" class="sub-pill-link"><i class="fa-solid fa-spa"></i> Lan Trắng Tinh Khiết</a>
+            <a href="/category.html?category=lan-ho-diep" class="sub-pill-link"><i class="fa-solid fa-spa"></i> Lan Tím Hoài Niệm</a>
+          </div>
+          <a href="/category.html?category=lan-ho-diep" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; border-radius:10px; background:#84384B; color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none;">
+            Xem Danh Mục Lan Hồ Điệp <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Giỏ Trái Cây Viếng -->
+      <div class="parent-cat-card">
+        <a href="/category.html?category=gio-trai-cay" style="display:block; height:210px; overflow:hidden; position:relative;">
+          <img src="/uploads/sku_tc_new_1.jpg?v=20261127" alt="Giỏ Trái Cây Viếng" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <span style="position:absolute; top:12px; left:12px; background:rgba(84,32,45,0.9); color:#F3E5AB; font-size:11.5px; font-weight:700; padding:4px 12px; border-radius:50px;">8+ Mẫu Nhập Khẩu</span>
+        </a>
+        <div style="padding:20px; display:flex; flex-direction:column; flex:1;">
+          <h2 style="font-size:19px; font-weight:800; color:#54202D; margin:0 0 8px;">3. Giỏ Trái Cây Viếng</h2>
+          <p style="font-size:13px; color:#755B62; line-height:1.55; margin:0 0 14px;">Giỏ và lẵng trái cây nhập khẩu thượng hạng kết hợp hoa tươi trang nghiêm, thích hợp dâng bàn thờ và đi viếng.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+            <a href="/category.html?category=gio-trai-cay" class="sub-pill-link"><i class="fa-solid fa-apple-whole"></i> Giỏ Trái Cây Nhập Khẩu</a>
+            <a href="/category.html?category=gio-trai-cay" class="sub-pill-link"><i class="fa-solid fa-basket-shopping"></i> Lẵng Dâng Lễ Chay Tịnh</a>
+          </div>
+          <a href="/category.html?category=gio-trai-cay" style="margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:8px; height:42px; border-radius:10px; background:#84384B; color:#FFFFFF; font-weight:700; font-size:14px; text-decoration:none;">
+            Xem Giỏ Trái Cây Viếng <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- M3 Mobile Bottom Navigation Bar (4 mục chính) -->
+  <nav class="m3-bottom-nav" aria-label="Điều hướng dưới cùng">
+    <a href="/" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-house"></i></div>
+      <span class="m3-nav-label">Trang Chủ</span>
+    </a>
+    <a href="/danh-muc.html" class="m3-bottom-nav-item active">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-shapes"></i></div>
+      <span class="m3-nav-label">Danh Mục</span>
+    </a>
+    <a href="/tracking.html" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-truck-fast"></i></div>
+      <span class="m3-nav-label">Tra Cứu</span>
+    </a>
+    <a href="/cart.html" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator" style="position: relative;">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="m3-nav-badge" id="m3BottomCartBadge">0</span>
+      </div>
+      <span class="m3-nav-label">Giỏ Hàng</span>
+    </a>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="app-footer" style="background:#54202D; color:rgba(255,255,255,0.85); padding:55px 0 25px; margin-top:50px; border-top:3px solid #D4AF37; font-family:'Be Vietnam Pro','Plus Jakarta Sans',sans-serif;">
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 20px;">
+    <div class="footer-4col-grid" style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:36px; margin-bottom:40px;">
+      
+      <!-- Cột 1: Thông tin thương hiệu -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, #D4AF37, #F3E5AB); display:flex; align-items:center; justify-content:center; color:#54202D; font-size:20px; font-weight:800; box-shadow:0 3px 10px rgba(212,175,55,0.3); flex-shrink:0;">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:800; color:#FFFFFF !important; letter-spacing:0.5px; line-height:1.25;">Hoa Viếng Blackstones</div>
+            <div style="font-size:12px; color:#F3E5AB; font-weight:500;">Gửi trọn lời tưởng nhớ</div>
+          </div>
+        </div>
+        <p style="font-size:13.5px; line-height:1.65; color:rgba(255,255,255,0.82); margin-bottom:18px;">
+          Đơn vị chuyên cung cấp hoa tang lễ, hoa kính viếng, lan hồ điệp cao cấp trên toàn quốc. Đảm bảo trang trọng, đúng giờ và hình ảnh xác nhận chu đáo.
+        </p>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.14); display:inline-flex; align-items:center; justify-content:center; color:#ffffff; font-size:16px; text-decoration:none; transition:0.2s;" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.14); display:inline-flex; align-items:center; justify-content:center; color:#ffffff; font-size:16px; text-decoration:none; transition:0.2s;" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://zalo.me/0868576777" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; transition:0.2s; box-shadow:0 2px 8px rgba(0,104,255,0.35);" title="Chat Zalo 24/7">
+            <img src="/uploads/zalo_logo.png" style="width:36px; height:36px; object-fit:cover; display:block;" alt="Zalo">
+          </a>
+        </div>
+      </div>
+
+      <!-- Cột 2: Thông tin liên hệ -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Thông Tin Liên Hệ
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:2.1; color:rgba(255,255,255,0.85);">
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-phone" style="color:#D4AF37; width:16px;"></i>
+            <span>Hotline: <strong style="color:#FFFFFF;">0868 57 67 77</strong> (24/7)</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-envelope" style="color:#D4AF37; width:16px;"></i>
+            <span>Email: info@hoavieng.vn</span>
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:10px; margin-top:2px;">
+            <i class="fa-solid fa-location-dot" style="color:#D4AF37; width:16px; margin-top:5px;"></i>
+            <span>123 Nguyễn Văn Cừ, Q.1, TP.HCM và Hệ thống đối tác toàn quốc</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-clock" style="color:#D4AF37; width:16px;"></i>
+            <span>Phục vụ xuyên suốt 24/7/365</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Cột 3: Chính sách và Quy định -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Chính Sách và Quy Định
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:2.2;">
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-shield-halved" style="color:#D4AF37;font-size:12px;"></i>Chính sách bảo mật</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-file-contract" style="color:#D4AF37;font-size:12px;"></i>Quy định sử dụng và VAT</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-truck-fast" style="color:#D4AF37;font-size:12px;"></i>Bảng giá vận chuyển hỏa tốc</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/quy-trinh.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-rotate-left" style="color:#D4AF37;font-size:12px;"></i>Đổi trả và hoàn tiền</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- Cột 4: Kênh Thanh Toán và Xuất Hóa Đơn + Nhận tin -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Kênh Thanh Toán và Xuất Hóa Đơn
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <div style="font-size:13.5px; line-height:1.6; color:rgba(255,255,255,0.85); margin-bottom:16px;">
+          <p style="margin:0 0 6px;"><strong style="color:#F3E5AB;">MBBank:</strong> 0938107502 (HOA VIENG BLACKSTONES)</p>
+          <p style="margin:0; font-size:12.5px; color:rgba(255,255,255,0.75);">Hỗ trợ xuất hóa đơn đỏ điện tử VAT cho doanh nghiệp trong 24h nhanh chóng, hợp lệ.</p>
+        </div>
+        <div style="font-size:13.5px; font-weight:600; color:#FFFFFF; margin-bottom:8px;">Đăng ký nhận thông tin ưu đãi:</div>
+        <form onsubmit="event.preventDefault(); alert('Cảm ơn quý khách đã đăng ký nhận ưu đãi từ Hoa Viếng Blackstones!');" style="display:flex; gap:8px;">
+          <input type="email" placeholder="Nhập email của bạn" required style="flex:1; height:38px; border-radius:8px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.96); padding:0 12px; font-size:13px; outline:none; color:#1e293b;">
+          <button type="submit" style="height:38px; padding:0 16px; border-radius:8px; background:#D4AF37; color:#54202D; font-weight:700; font-size:13px; border:none; cursor:pointer; transition:0.2s;">
+            Gửi
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Bản quyền chân trang -->
+    <div style="border-top:1px solid rgba(255,255,255,0.14); padding-top:20px; text-align:center; font-size:13px; color:rgba(255,255,255,0.72);">
+      © 2026 Hoa Viếng Blackstones. Tất cả quyền được bảo lưu. Thiết kế và vận hành theo tiêu chuẩn trang trọng, tôn nghiêm.
+    </div>
+  </div>
+</footer>
+  <script src="/js/cms-live-sync.js?v=20261127_chat3"></script>
+</body>
+</html>

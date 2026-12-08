@@ -1,0 +1,376 @@
+/* admin.css - Hệ Thống Quản Trị Blackstones CMS & ORDERSYS POS */
+
+:root {
+  --admin-bg: #f0f2f5;
+  --admin-topbar: #1d2327;     /* WordPress Admin Dark Bar */
+  --admin-sidebar: #1d2327;    /* WordPress Classic Menu Dark */
+  --admin-sidebar-hover: #13171a;
+  --admin-active: #2271b1;     /* WordPress Blue Accent */
+  --admin-gold: #b38b2d;
+  --admin-gold-light: #d4af37;
+  --admin-surface: #ffffff;
+  --admin-border: #ccd0d4;
+  --admin-text: #2c3338;
+  --admin-muted: #646970;
+  --admin-danger: #d63638;
+  --admin-success: #008a20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. WordPress Style Top Toolbar (Thanh công cụ ngang trên cùng) */
+.wp-toolbar {
+  height: 42px;
+  background: var(--admin-topbar);
+  color: #c3c4c7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 0.82rem;
+  z-index: 9999;
+  position: sticky;
+  top: 0;
+}
+.wp-toolbar-left, .wp-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wp-toolbar a {
+  color: #c3c4c7;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.wp-toolbar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.weather-quick-toggle {
+  background: #2c3338;
+  border: 1px solid #3c434a;
+  color: #ffe6a0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 2. Admin Body Container (Sidebar + Work Area) */
+.admin-layout {
+  display: flex;
+  flex: 1;
+}
+
+/* 3. Main Menu Dọc Bên Trái */
+.admin-sidebar {
+  width: 240px;
+  background: var(--admin-sidebar);
+  color: #c3c4c7;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.admin-menu-header {
+  padding: 16px 14px;
+  border-bottom: 1px solid #2c3338;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-menu-group-title {
+  font-size: 0.68rem;
+  color: #8c8f94;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  padding: 14px 16px 6px;
+}
+.wp-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.wp-menu li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #f0f0f1;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.wp-menu li a:hover {
+  background: var(--admin-sidebar-hover);
+  color: var(--admin-gold-light);
+}
+.wp-menu li a.active {
+  background: var(--admin-active);
+  color: #fff;
+  font-weight: 700;
+}
+.menu-badge {
+  margin-left: auto;
+  background: var(--admin-danger);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* 4. Khu Vực Làm Việc Chính (Work Area) */
+.admin-work-area {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-x: hidden;
+}
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.work-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--admin-text);
+}
+
+/* Tabs */
+.admin-tab-pane {
+  display: none;
+}
+.admin-tab-pane.active {
+  display: block;
+}
+
+/* 5. Stats Cards & Dashboard Charts */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.stat-card-title {
+  font-size: 0.8rem;
+  color: var(--admin-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.stat-card-num {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--admin-text);
+  margin-top: 6px;
+}
+
+/* Charts Bar Container */
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.chart-box {
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.bar-chart-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  height: 180px;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--admin-border);
+}
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #b38b2d 0%, #2271b1 100%);
+  border-radius: 4px 4px 0 0;
+  min-height: 10px;
+  transition: height 0.5s ease;
+}
+.bar-label {
+  font-size: 0.75rem;
+  color: var(--admin-muted);
+  font-weight: 600;
+}
+
+/* 6. Batch Action Toolbar (30+ Đơn Hàng Điều Phối) */
+.batch-toolbar {
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-batch-dispatch {
+  background: linear-gradient(135deg, #b38b2d 0%, #d4af37 100%);
+  color: #0b0f19;
+  border: none;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(179, 139, 45, 0.3);
+}
+.btn-batch-print {
+  background: #2271b1;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* 7. Tables */
+.card-table {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  margin-bottom: 28px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+th {
+  background: #f6f7f7;
+  padding: 12px 16px;
+  font-weight: 700;
+  color: var(--admin-muted);
+  border-bottom: 1px solid var(--admin-border);
+}
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f1;
+  vertical-align: middle;
+}
+tr:hover td {
+  background: #f6f7f7;
+}
+
+/* Badges */
+.badge {
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-block;
+}
+.badge-pending { background: #fef3c7; color: #b45309; }
+.badge-checking { background: #e0e7ff; color: #3730a3; }
+.badge-crafting { background: #ede9fe; color: #6d28d9; }
+.badge-approval { background: #fce7f3; color: #be185d; }
+.badge-shipping { background: #dbeafe; color: #1d4ed8; }
+.badge-delivered { background: #d1fae5; color: #047857; }
+.badge-cancelled { background: #fee2e2; color: #b91c1c; }
+.badge-paid { background: #d1fae5; color: #047857; }
+.badge-unpaid { background: #fee2e2; color: #991b1b; }
+
+/* Buttons */
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid var(--admin-border);
+  background: #fff;
+  transition: all 0.15s;
+}
+.btn-sm-primary { background: #2271b1; color: #fff; border-color: #2271b1; }
+.btn-sm-gold { background: #b38b2d; color: #fff; border-color: #b38b2d; }
+.btn-sm-danger { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.btn-sm-success { background: #008a20; color: #fff; border-color: #008a20; }
+
+/* Modals */
+.admin-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.admin-modal.active {
+  display: flex;
+}
+.admin-modal-card {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 620px;
+  width: 100%;
+  padding: 24px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* POS Bill Print Preview */
+.pos-ticket {
+  width: 320px;
+  background: #fff;
+  border: 1px dashed #000;
+  padding: 16px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin: 0 auto;
+}

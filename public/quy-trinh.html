@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Quy Trình Bán Hàng và Giao Nhận Hoa Tang Lễ | Hoa Viếng Blackstones</title>
+  <!-- Open Graph & Social Link Preview (Zalo / Facebook / Messenger) -->
+  <meta name="description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Hoa Viếng Blackstones">
+  <meta property="og:title" content="Hoa Viếng Blackstones — Gửi Trọn Lời Tưởng Nhớ | Giao Hỏa Tốc 90 Phút TP.HCM">
+  <meta property="og:description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta property="og:url" content="https://hoavieng.blackstones.vn/">
+  <meta property="og:image" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <link rel="image_src" href="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hoa Viếng Blackstones — Dịch vụ hoa tang lễ và giỏ trái cây kính viếng cao cấp TP.HCM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hoa Viếng Blackstones — Gửi Trọn Lời Tưởng Nhớ | Giao Hỏa Tốc 90 Phút TP.HCM">
+  <meta name="twitter:description" content="Hoa Viếng Blackstones chuyên đặt vòng hoa tang lễ, kệ hoa chia buồn 2–3 tầng, lan hồ điệp và giỏ trái cây kính viếng cao cấp tại TP.HCM. Giao hỏa tốc 90–120 phút, chụp ảnh duyệt 2 chiều, miễn phí dải băng rôn & xuất hóa đơn VAT 24h.">
+  <meta name="twitter:image" content="https://hoavieng.blackstones.vn/uploads/og-cover-blackstones.jpg?v=2">
+  <link rel="stylesheet" href="/css/style.css?v=20261208_v2" />
+<script>
+
+// ==============================================================================
+// MATERIAL DESIGN 3 GLOBAL INTERACTION HANDLERS (DEFINED GLOBALLY ON WINDOW)
+// ==============================================================================
+window.toggleM3Drawer = function(open) {
+  var drawer = document.getElementById('m3NavDrawer');
+  var overlay = document.getElementById('m3NavDrawerOverlay');
+  if (!drawer || !overlay) return;
+  var isOpen = open !== undefined ? open : !drawer.classList.contains('active');
+  if (isOpen) {
+    drawer.classList.add('active');
+    overlay.classList.add('active');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  } else {
+    drawer.classList.remove('active');
+    overlay.classList.remove('active');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+};
+
+window.openM3AiConsultant = function() {
+  var aiSec = document.querySelector('.blackstones-ai-section');
+  if (aiSec) {
+    aiSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else {
+    window.location.href = '/#catalogSection';
+  }
+};
+
+window.updateM3CartBadge = function() {
+  try {
+    var cart = JSON.parse(localStorage.getItem('hv_cart') || '[]');
+    var b1 = document.getElementById('cartCount');
+    var b2 = document.getElementById('m3BottomCartBadge');
+    if (b1) b1.textContent = cart.length;
+    if (b2) b2.textContent = cart.length;
+  } catch(e) {}
+};
+
+window.addEventListener('DOMContentLoaded', window.updateM3CartBadge);
+
+</script>
+<style>
+
+/* ==============================================================================
+   BLACKSTONES LUXURY FLAT & MATERIAL DESIGN 3 MASTER STYLES (UNIVERSAL)
+   ============================================================================== */
+
+/* --- RESET & FOUNDATION --- */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* --- CRITICAL DRAWER & BOTTOM NAV RULES (NEVER LEAK AS RAW TEXT) --- */
+.m3-drawer-overlay {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(2px) !important;
+  z-index: 99998 !important;
+  opacity: 0 !important;
+  transition: opacity 0.25s ease !important;
+}
+.m3-drawer-overlay.active {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.m3-nav-drawer {
+  display: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 320px !important;
+  max-width: 85vw !important;
+  background: #FFFFFF !important;
+  border-radius: 0 28px 28px 0 !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25) !important;
+  z-index: 99999 !important;
+  transform: translateX(-100%) !important;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1) !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.m3-nav-drawer.active {
+  display: flex !important;
+  transform: translateX(0) !important;
+}
+.m3-drawer-header {
+  padding: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  background: #F8FAFC !important;
+}
+.m3-drawer-body {
+  padding: 16px 12px !important;
+  overflow-y: auto !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+.m3-drawer-headline {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #64748B !important;
+  letter-spacing: 0.8px !important;
+  padding: 14px 16px 6px !important;
+}
+.m3-drawer-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 18px !important;
+  border-radius: 28px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1E293B !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+.m3-drawer-item i {
+  font-size: 16px !important;
+  width: 22px !important;
+  text-align: center !important;
+  color: #64748B !important;
+}
+.m3-drawer-item:hover {
+  background: #E2E8F0 !important;
+  color: #84384B !important;
+}
+.m3-drawer-item.active {
+  background: #FBF2D5 !important;
+  color: #2A1F02 !important;
+}
+.m3-drawer-item.active i {
+  color: #92751D !important;
+}
+.m3-drawer-footer {
+  padding: 16px 20px !important;
+  border-top: 1px solid #E2E8F0 !important;
+  background: #F8FAFC !important;
+}
+
+/* Bottom Nav Bar */
+.m3-bottom-nav {
+  display: none !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 68px !important;
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+  z-index: 99990 !important;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06) !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  padding: 0 8px !important;
+}
+@media (max-width: 839px) {
+  .m3-bottom-nav { display: flex !important; }
+}
+.m3-bottom-nav-item {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  text-decoration: none !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+.m3-bottom-nav-item.active {
+  color: #0F172A !important;
+}
+.m3-nav-indicator {
+  width: 52px !important;
+  height: 28px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+}
+.m3-bottom-nav-item.active .m3-nav-indicator {
+  background: #FBF2D5 !important;
+  color: #92751D !important;
+}
+
+/* --- UNIVERSAL FORM INPUTS & SELECTS (FLAT MODERN & M3) --- */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+input[type="password"],
+select,
+textarea,
+.filter-select,
+.m3-input {
+  width: 100% !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-family: inherit !important;
+  color: #0F172A !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.filter-select:focus {
+  border-color: #84384B !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(84,32,45, 0.12) !important;
+}
+
+label {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #334155 !important;
+  margin-bottom: 6px !important;
+}
+
+/* Universal Modern Buttons */
+button,
+.btn-find-flower,
+.btn-primary-m3,
+.btn-hero-cta,
+.btn-quick-order {
+  font-family: inherit !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-find-flower,
+.btn-primary-m3 {
+  background: #84384B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 2px 8px rgba(84,32,45,0.2) !important;
+}
+.btn-find-flower:hover,
+.btn-primary-m3:hover {
+  background: #D4AF37 !important;
+  color: #54202D !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(212,175,55,0.3) !important;
+}
+
+/* File Upload Field */
+input[type="file"] {
+  background: #F8FAFC !important;
+  border: 1.5px dashed #CBD5E1 !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  font-size: 13px !important;
+  color: #475569 !important;
+}
+
+/* --- CARD CONTAINERS (CHECKOUT & TRACKING) --- */
+.checkout-card,
+.tracking-card,
+.m3-surface-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
+  margin-bottom: 24px !important;
+}
+
+/* --- ANTI-SPLIT BILL NOTICE IN CHECKOUT --- */
+.checkout-anti-split-warning {
+  background: #FFFBEB !important;
+  border: 1.5px solid #FDE68A !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 24px !important;
+}
+.warning-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 700 !important;
+  color: #92400E !important;
+  font-size: 14.5px !important;
+  margin-bottom: 8px !important;
+}
+.warning-heading i { color: #D97706 !important; font-size: 16px !important; }
+.warning-body {
+  font-size: 13px !important;
+  color: #78350F !important;
+  line-height: 1.6 !important;
+}
+
+/* --- TRACKING LOOKUP BAR --- */
+#trackingQuery {
+  height: 48px !important;
+  font-size: 15px !important;
+  border-radius: 10px !important;
+}
+form button.btn-find-flower {
+  height: 48px !important;
+  border-radius: 10px !important;
+}
+
+/* --- PROMO CODE / VOUCHER ROW --- */
+.voucher-form-box {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+}
+.voucher-form-box input {
+  flex: 1 !important;
+  padding: 10px 14px !important;
+  height: 40px !important;
+  font-size: 13.5px !important;
+}
+.voucher-form-box button {
+  padding: 0 18px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  background: #84384B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  border: none !important;
+  white-space: nowrap !important;
+}
+.voucher-form-box button:hover {
+  background: #D4AF37 !important;
+  color: #54202D !important;
+}
+
+</style>
+
+<style id="unified-site-polish">
+/* UNIFIED PROMO BUTTON ANIMATION (CONSISTENT ON EVERY PAGE) */
+@keyframes promoGlowPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25); }
+  50% { transform: scale(1.03); box-shadow: 0 4px 18px rgba(212, 175, 55, 0.65); }
+}
+.tier2-right-link {
+  animation: promoGlowPulse 2.8s infinite ease-in-out !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(84,32,45, 0.45)) !important;
+  border: 1.5px solid #D4AF37 !important;
+  border-radius: 50px !important;
+  padding: 6px 16px !important;
+  color: #FFD700 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+}
+.tier2-right-link:hover {
+  background: #D4AF37 !important;
+  color: #54202D !important;
+}
+
+/* UNIFIED SEARCH BAR ON HEADER (NO DOUBLE BORDER, CLEAN SPACING) */
+.search-bar-form {
+  display: flex !important;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #E8D3D8 !important;
+  border-radius: 50px !important;
+  padding: 4px 5px 4px 18px !important;
+  gap: 10px !important;
+  height: 44px !important;
+  box-shadow: 0 2px 8px rgba(84,32,45, 0.06) !important;
+}
+.search-bar-form .search-input,
+.search-bar-form input[type="text"] {
+  flex: 1 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  font-size: 14px !important;
+  color: #1F1A1B !important;
+}
+.search-bar-form .search-submit-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  background: #84384B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: background 0.2s ease !important;
+}
+.search-bar-form .search-submit-btn:hover {
+  background: #54202D !important;
+}
+
+/* FLOATING ZALO BUTTON WITH OFFICIAL PNG LOGO */
+.floating-zalo-btn,
+.btn-float-zalo {
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 6px 20px rgba(0, 104, 255, 0.4) !important;
+}
+.floating-zalo-btn img,
+.btn-float-zalo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* FOOTER RESPONSIVE */
+@media (max-width: 900px) {
+  .footer-4col-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 560px) {
+  .footer-4col-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+
+<style id="mobile-responsive-master">
+/* ==============================================================================
+   MOBILE-ONLY RESPONSIVE POLISH (max-width: 768px) - DESKTOP 100% UNTOUCHED
+   ============================================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    padding-bottom: 76px !important;
+  }
+
+  /* 1. GHIM THANH ĐIỀU HƯỚNG TRÊN & DƯỚI GỌN ĐẸP */
+  header.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99990 !important;
+    width: 100% !important;
+  }
+  .header-topbar {
+    display: none !important;
+  }
+  .header-tier2 {
+    display: none !important;
+  }
+  .header-tier1 .tier1-inner {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .header-tier1 .search-bar-wrap {
+    display: none !important;
+  }
+  .header-tier1 .brand-text .title {
+    font-size: 15px !important;
+    white-space: nowrap !important;
+  }
+  .header-tier1 .brand-text .tagline {
+    font-size: 10.5px !important;
+  }
+  .header-tier1 .tracking-link-btn,
+  .header-tier1 .header-hotline-btn {
+    display: none !important;
+  }
+
+  /* Bottom Navigation Bar: đủ 5 nút vừa khít màn hình */
+  nav.m3-bottom-nav {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 64px !important;
+    background: #FFFFFF !important;
+    border-top: 1px solid #F0D5DD !important;
+    box-shadow: 0 -4px 16px rgba(84,32,45, 0.08) !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    padding: 0 2px !important;
+    z-index: 99991 !important;
+  }
+  nav.m3-bottom-nav .m3-bottom-nav-item {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 4px 2px !important;
+    text-decoration: none !important;
+    color: #54202D !important;
+  }
+  nav.m3-bottom-nav .m3-nav-label {
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 100% !important;
+  }
+
+  /* 2. HERO BANNER MOBILE: GỌN CHỮ, KHÔNG CHE NÚT CTA & KHÔNG ĐÈ MŨI TÊN */
+  .hero-slider-wrap {
+    height: auto !important;
+    min-height: 340px !important;
+    border-radius: 14px !important;
+    margin-bottom: 18px !important;
+  }
+  .hero-slide {
+    min-height: 340px !important;
+    padding: 26px 16px 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .hero-slide-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  .hero-badge-tag {
+    font-size: 10.5px !important;
+    padding: 4px 12px !important;
+    margin: 0 auto 10px !important;
+    display: inline-flex !important;
+  }
+  .hero-slide-title {
+    font-size: 21px !important;
+    line-height: 1.28 !important;
+    margin: 0 0 10px !important;
+  }
+  .hero-slide-desc {
+    font-size: 12.5px !important;
+    line-height: 1.48 !important;
+    margin: 0 0 16px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .btn-hero-cta {
+    padding: 10px 20px !important;
+    font-size: 13px !important;
+    margin: 0 auto !important;
+  }
+  #heroDots {
+    bottom: 14px !important;
+  }
+  .slider-nav-arrows {
+    bottom: 10px !important;
+    right: 10px !important;
+    gap: 6px !important;
+  }
+  .slider-nav-arrows .slider-arrow-btn {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 12px !important;
+  }
+
+  /* 3. BỘ CHỌN DANH MỤC & LƯỚI SẢN PHẨM 2 CỘT + NÚT THÊM GIỎ / ĐẶT NHANH KHÔNG TRÀN */
+  .catalog-tabs-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    margin-bottom: 18px !important;
+  }
+  .catalog-tabs-bar .tab-pill {
+    width: 100% !important;
+    padding: 8px 6px !important;
+    font-size: 11.5px !important;
+    text-align: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  #promoSectionBox {
+    padding: 18px 10px !important;
+    border-radius: 14px !important;
+  }
+  #productsGrid,
+  #promoProductsGrid,
+  #catProductsGrid,
+  .products-grid-4col,
+  .products-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .product-card {
+    min-width: 0 !important;
+  }
+  .product-card .card-body {
+    padding: 10px 8px !important;
+  }
+  .product-card .badge-fast-2h {
+    font-size: 9px !important;
+    padding: 2px 5px !important;
+    top: 6px !important;
+    left: 6px !important;
+  }
+  .product-card .badge-top-right {
+    font-size: 9px !important;
+    padding: 2px 6px !important;
+    top: 6px !important;
+    right: 6px !important;
+  }
+  .product-card .prod-title {
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    min-height: 33px !important;
+  }
+  .product-card .prod-desc-short {
+    display: none !important;
+  }
+  .product-card .prod-meta-row {
+    font-size: 10.5px !important;
+  }
+  /* Stack 2 nút Thêm giỏ + Đặt nhanh theo chiều dọc để luôn vừa khít 100% không bao giờ bị cắt */
+  .product-card .card-body > div:last-child > div:first-child,
+  .product-card .card-footer .prod-price-wrap {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    margin-bottom: 8px !important;
+  }
+  .product-card .card-body > div:last-child > div:last-child,
+  .product-card .card-footer > div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .product-card button {
+    width: 100% !important;
+    height: 34px !important;
+    font-size: 11.5px !important;
+    padding: 0 6px !important;
+  }
+
+  /* 4. BANNER CTA "ĐẶT HOA VIẾNG TRƯỚC 20%" TRÊN MOBILE: 1 CỘT CĂN GIỮA KHÔNG CẮT ẢNH */
+  .cta-promo-banner-grid {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    text-align: center !important;
+  }
+  .cta-promo-banner-grid h2 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+  .cta-promo-banner-grid h2 span {
+    font-size: 26px !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:nth-of-type(2) {
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:nth-of-type(2) > div {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:last-child {
+    justify-content: center !important;
+  }
+  .cta-promo-banner-grid > div:last-child > div {
+    width: 220px !important;
+    height: 220px !important;
+    margin: 0 auto !important;
+  }
+
+  /* 5. KHUNG ẢNH NGHIỆM THU THỰC TẾ TRÊN MOBILE: TRƯỢT LÊN XUỐNG (VERTICAL CAROUSEL) */
+  #homeCenterGrid,
+  #detailCenterGrid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+  }
+  #homeCenterGrid > div,
+  #detailCenterGrid > div {
+    width: 100% !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  #homeCenterGrid > div img,
+  #detailCenterGrid > div img {
+    height: 190px !important;
+  }
+  #homeCenterGrid > div:nth-child(2) img,
+  #detailCenterGrid > div:nth-child(2) img {
+    height: 230px !important;
+  }
+  /* Đưa 2 nút mũi tên chuyển ảnh lên trên & dưới để trượt lên xuống dễ bấm */
+  #homeCenterGrid,
+  #detailCenterGrid {
+    margin: 34px 0 !important;
+  }
+  button[aria-label="Ảnh trước"] {
+    left: 50% !important;
+    top: 2px !important;
+    transform: translateX(-50%) rotate(90deg) !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+  button[aria-label="Ảnh tiếp theo"] {
+    right: auto !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: 2px !important;
+    transform: translateX(-50%) rotate(90deg) !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+  div:has(> #homeCenterGrid),
+  div:has(> #detailCenterGrid) {
+    padding: 16px 6px !important;
+  }
+
+  /* 6. SECTION ĐÁNH GIÁ KHÁCH HÀNG TRÊN MOBILE: 1 CỘT SẠCH SẼ KHÔNG CHỒNG CHỮ */
+  #danh-gia-khach-hang {
+    padding: 0 10px !important;
+  }
+  #danh-gia-khach-hang > div {
+    padding: 20px 14px !important;
+  }
+  #danh-gia-khach-hang .review-slide-group {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  #danh-gia-khach-hang .review-slide-group > div {
+    flex-direction: column !important;
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+  #danh-gia-khach-hang .review-slide-group > div > div:last-child {
+    width: 100% !important;
+    height: 150px !important;
+  }
+  #reviewSlideIndicator {
+    white-space: nowrap !important;
+  }
+
+  /* 7. NÚT ZALO, CHATBOT AI & HOTLINE LUÔN HIỂN THỊ NỔI PHÍA TRÊN BOTTOM NAV */
+  .floating-hotline-left {
+    bottom: 78px !important;
+    left: 12px !important;
+    z-index: 99995 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .floating-hotline-left a {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 17px !important;
+  }
+  .floating-actions-right {
+    bottom: 78px !important;
+    right: 12px !important;
+    z-index: 99995 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .floating-actions-right .btn-float-zalo,
+  .floating-actions-right .btn-float-bot {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 18px !important;
+  }
+
+  /* 8. TRANG CHECKOUT TRÊN MOBILE: 1 CỘT ĐẦY ĐỦ KHÔNG BỊ ÉP & KHÔNG TRÀN PHẢI */
+  #checkoutMainGrid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  #checkoutMainGrid [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  #checkoutMainGrid > div:last-child > div {
+    position: static !important;
+  }
+}
+</style>
+
+<style id="mobile-polish-4-items">
+@media (max-width: 768px) {
+  /* 1. GHIM CỐ ĐỊNH THANH ĐIỀU HƯỚNG PHÍA TRÊN (FIXED - KHÔNG BỊ TRÔI KHI CUỘN) */
+  body {
+    padding-top: 62px !important;
+  }
+  header.site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 99992 !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 12px rgba(84,32,45, 0.1) !important;
+  }
+
+  /* 2. TĂNG ĐỘ CAO / DÀY CỦA CÁC NÚT SẢN PHẨM (THÊM GIỎ + ĐẶT NHANH) DỄ CLICK */
+  .product-card .card-body > div:last-child > div:last-child,
+  .product-card .card-footer > div:last-child {
+    gap: 8px !important;
+  }
+  .product-card button {
+    height: 40px !important;
+    min-height: 40px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    padding: 0 10px !important;
+    line-height: 1 !important;
+  }
+
+  /* 3. THANH ĐIỀU HƯỚNG PHÍA DƯỚI GIỮ LẠI ĐÚNG 4 DANH MỤC CHÍNH (TRANG CHỦ, DANH MỤC, TRA CỨU, GIỎ HÀNG) */
+  nav.m3-bottom-nav a[onclick*="openM3AiConsultant"] {
+    display: none !important;
+  }
+  nav.m3-bottom-nav .m3-nav-label {
+    font-size: 11px !important;
+  }
+
+  /* 4. FIX HIỂN THỊ KHỐI TỔNG QUAN SECTION ĐÁNH GIÁ KHÁCH HÀNG (KHÔNG TRÀN THANH SAO, KHÔNG MÉO NÚT) */
+  #danh-gia-khach-hang > div > div:nth-child(2) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 18px 14px !important;
+    overflow: hidden !important;
+  }
+  #danh-gia-khach-hang > div > div:nth-child(2) > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 12px !important;
+  }
+  /* Ẩn vạch ngăn dọc giữa 4.9 và thanh sao trên mobile */
+  #danh-gia-khach-hang > div > div:nth-child(2) > div:first-child > div[style*="width:1px"] {
+    display: none !important;
+  }
+  /* Khung thanh tiến độ 5 sao / 4 sao vừa khít 100% không tràn phải */
+  #danh-gia-khach-hang > div > div:nth-child(2) > div:first-child > div:last-child {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  /* Hàng điều hướng slide < 1 / 2 > và nút Viết Cảm Nhận gọn đẹp */
+  #danh-gia-khach-hang > div > div:nth-child(2) > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  #danh-gia-khach-hang button[onclick*="changeReviewSlide"] {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    flex-shrink: 0 !important;
+  }
+  #danh-gia-khach-hang button[onclick*="openReviewModal"] {
+    width: 100% !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    height: 44px !important;
+    font-size: 13.5px !important;
+    padding: 0 18px !important;
+  }
+}
+</style>
+
+<style id="micro-polish-final">
+/* FRIENDLY PILL BREADCRUMB STYLE (ALL SCREENS) */
+.breadcrumb-bar,
+.friendly-breadcrumb {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  background: #FFF5F7 !important;
+  border: 1px solid #F0D5DD !important;
+  border-radius: 50px !important;
+  padding: 6px 16px !important;
+  font-size: 13px !important;
+  color: #755B62 !important;
+  box-shadow: 0 2px 6px rgba(84,32,45, 0.04) !important;
+}
+.breadcrumb-bar a,
+.friendly-breadcrumb a {
+  color: #84384B !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+.breadcrumb-bar a:hover,
+.friendly-breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+@media (max-width: 768px) {
+  /* 1. TỐI ƯU CỠ CHỮ & KHOẢNG CÁCH: CHỈ 1-2 HÀNG, KHÔNG XUỐNG DÒNG LẺ CHỮ */
+  main section h2 {
+    font-size: 18.5px !important;
+    line-height: 1.32 !important;
+    text-wrap: balance !important;
+  }
+  .btn-view-all-flowers {
+    font-size: 13px !important;
+    padding: 12px 20px !important;
+    white-space: nowrap !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:first-child {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:first-child > span:first-child {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    flex-shrink: 0 !important;
+  }
+  .cta-promo-banner-grid > div:first-child > div:first-child > span:last-child {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    text-wrap: balance !important;
+  }
+
+  /* 2. BỎ KHOẢNG TRỐNG THỪA TRONG KHUNG ĐÁNH GIÁ & GIỮA CÁC SECTION */
+  #danh-gia-khach-hang {
+    margin: 20px auto 28px !important;
+  }
+  #danh-gia-khach-hang div[style*="height:60px"],
+  #danh-gia-khach-hang div[style*="height: 60px"],
+  #danh-gia-khach-hang div[style*="width:1px"],
+  #danh-gia-khach-hang div[style*="width: 1px"] {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+  }
+  #danh-gia-khach-hang > div > div:first-child {
+    margin-bottom: 16px !important;
+  }
+  #danh-gia-khach-hang > div > div:nth-child(2) {
+    gap: 10px !important;
+    padding: 14px !important;
+    margin-bottom: 18px !important;
+  }
+  #danh-gia-khach-hang > div > div:nth-child(2) > div:first-child {
+    gap: 8px !important;
+  }
+  main section {
+    margin-bottom: 24px !important;
+  }
+}
+</style>
+
+
+
+<style id="round-9-polish-css">
+/* CĂN CHỈNH LỀ NÚT THÊM GIỎ HÀNG & ĐẶT NHANH ĐỒNG ĐỀU TRÊN DESKTOP */
+@media (min-width: 769px) {
+  .product-card .card-body > div:last-child > div:last-child,
+  .product-card .card-footer > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .product-card .card-body > div:last-child > div:last-child > button,
+  .product-card .card-footer > div:last-child > button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* FIX TRANG GIỎ HÀNG (CART.HTML) TRÊN MOBILE KHÔNG BỊ LỆCH / TRÀN PHẢI */
+@media (max-width: 768px) {
+  #cartContentWrapper {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #cartContentWrapper > div {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 18px 14px !important;
+  }
+  #cartContentWrapper > div:last-child > div {
+    position: static !important;
+  }
+  .why-choose-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .why-choose-grid > div {
+    flex-direction: column !important;
+    text-align: center !important;
+    border-radius: 16px !important;
+    padding: 14px 10px !important;
+    gap: 8px !important;
+  }
+  .home-cat-icons-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 14px 10px !important;
+  }
+  .flower-story-row {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .flower-story-row .story-img-col {
+    order: -1 !important;
+  }
+}
+
+/* FRIENDLY AI SELECTOR CHIPS (THAY DROPDOWN XANH MẶC ĐỊNH) */
+.ai-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-choice-pill {
+  padding: 7px 11px;
+  border-radius: 50px;
+  border: 1.5px solid #E8C5C8;
+  background: #FFFFFF;
+  color: #54202D;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.25;
+}
+.ai-choice-pill:hover {
+  border-color: #84384B;
+  background: #FFF5F7;
+}
+.ai-choice-pill.active {
+  background: #84384B;
+  color: #FFFFFF;
+  border-color: #84384B;
+  box-shadow: 0 3px 10px rgba(84,32,45, 0.22);
+}
+
+/* PHG FLORAL EDITORIAL ARTICLE STYLE */
+.phg-toc-box {
+  background: #FAF5F6;
+  border: 1.5px solid #F0D5DD;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 0 0 26px;
+}
+.phg-toc-box h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #54202D;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phg-toc-box ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.phg-toc-box a {
+  color: #84384B;
+  text-decoration: none;
+  font-weight: 600;
+}
+.phg-toc-box a:hover {
+  text-decoration: underline;
+}
+.phg-article-body h2,
+.phg-article-body h3 {
+  color: #54202D;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+.phg-article-body blockquote {
+  margin: 22px 0;
+  padding: 16px 20px;
+  background: #FFF5F7;
+  border-left: 4px solid #84384B;
+  border-radius: 0 12px 12px 0;
+  color: #54202D;
+  font-style: italic;
+  font-size: 15px;
+}
+</style>
+</head>
+<body>
+
+  <!-- Fixed Persistent Header Wrapper (Đồng bộ mọi site, không nhảy) -->
+  <div class="header-wrapper-fixed">
+    <aside class="top-bar">
+      <div>🚀 <strong>Giao hoa hỏa tốc 2 giờ</strong> tại TP.HCM và Hà Nội | Cam kết gửi ảnh xưởng duyệt trước khi giao</div>
+      <div>
+        <a href="/tracking">🔍 Tra cứu đơn hàng</a> |
+        <a href="/admin" target="_blank" style="margin-left: 10px;">🔐 Cổng Quản Trị (Admin)</a>
+      </div>
+    </aside>
+
+    <header class="main-header">
+      <div class="nav-container">
+        <a href="/" class="brand-logo">
+          <div class="logo-crest">⚜️</div>
+          <div>
+            <span class="brand-name">HOA VIẾNG BLACKSTONES</span>
+            <span class="brand-sub">Hệ Sinh Thái Tang Lễ và Lan Hồ Điệp</span>
+          </div>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li>
+              <a href="#">Bộ Sưu Tập ▾</a>
+              <div class="dropdown-menu">
+                <a href="/category?type=hoa-vieng">🕊️ Vòng Hoa Viếng Tang Lễ</a>
+                <a href="/category?type=chau-hoa-lan">🌸 Chậu Hoa Lan Hồ Điệp</a>
+              </div>
+            </li>
+            <li><a href="/#promoSection">Chương Trình Ưu Đãi</a></li>
+            <li><a href="/quy-trinh" class="active">Quy Trình Giao Nhận</a></li>
+            <li><a href="/showroom">Showroom</a></li>
+            <li><a href="/cau-chuyen-hoa">Ý Nghĩa Các Loài Hoa</a></li>
+            <li><a href="/tin-tuc">Tin Tức và Phong Tục</a></li>
+            <li><a href="/chinh-sach">Chính Sách và Cam Kết</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/tracking" class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.25);">Tra Cứu Đơn</a>
+          <a href="tel:0938107502" class="hotline-pill">📞 0938.107.502</a>
+          <a href="/cart" class="btn-nav-cart">
+            <span>🛒</span>
+            <span class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+  <!-- M3 Mobile Navigation Drawer -->
+  <div id="m3NavDrawerOverlay" class="m3-drawer-overlay" onclick="toggleM3Drawer(false)"></div>
+  <aside id="m3NavDrawer" class="m3-nav-drawer" aria-hidden="true">
+    <div class="m3-drawer-header">
+      <div class="brand-logo">
+        <div class="logo-symbol" style="background:transparent; box-shadow:none; padding:0; width:48px; height:48px; overflow:visible;"><img src="/uploads/logo-blackstones-official.jpg?v=20261208" alt="Logo Hoa Viếng Blackstones" style="width:100%; height:100%; object-fit:cover; border-radius:10px; border:1.5px solid #D4AF37; display:block;"></div>
+        <div class="brand-text">
+          <div class="title" style="font-size: 16px; font-weight: 700; color: #84384B;">Hoa Viếng Blackstones</div>
+          <div class="tagline" style="font-size: 11px; color: #92751D;">Gửi trọn lời tưởng nhớ</div>
+        </div>
+      </div>
+      <button type="button" class="m3-icon-btn" onclick="toggleM3Drawer(false)" aria-label="Đóng menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="m3-drawer-body">
+      <div class="m3-drawer-headline">Điều Hướng Chính</div>
+      <a href="/" class="m3-drawer-item active"><i class="fa-solid fa-house"></i><span>Trang Chủ</span></a>
+      <a href="/gioi-thieu.html" class="m3-drawer-item"><i class="fa-solid fa-building-columns"></i><span>Giới Thiệu Blackstones</span></a>
+      
+      <div class="m3-drawer-headline">Danh Mục Hoa Viếng</div>
+      <a href="/category.html?category=vong-hoa" class="m3-drawer-item"><i class="fa-solid fa-circle-notch"></i><span>Vòng Hoa Tang Lễ</span></a>
+      <a href="/category.html?category=ke-hoa" class="m3-drawer-item"><i class="fa-solid fa-monument"></i><span>Kệ Hoa Viếng 2-3 Tầng</span></a>
+      <a href="/category.html?category=chau-hoa" class="m3-drawer-item"><i class="fa-solid fa-seedling"></i><span>Chậu Hoa Tang Lễ</span></a>
+      <a href="/category.html?category=lan-ho-diep" class="m3-drawer-item"><i class="fa-solid fa-spa"></i><span>Lan Hồ Điệp Cao Cấp</span></a>
+      <a href="/category.html?category=gio-trai-cay" class="m3-drawer-item"><i class="fa-solid fa-apple-whole"></i><span>Giỏ Trái Cây Viếng</span></a>
+      <a href="/hoa-theo-yeu-cau.html" class="m3-drawer-item"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Hoa Theo Yêu Cầu</span></a>
+      
+      <div class="m3-drawer-headline">Tiện Ích và Hỗ Trợ</div>
+      <a href="/uudai.html" class="m3-drawer-item"><i class="fa-solid fa-gift"></i><span>Ưu Đãi Đặc Biệt (-10%)</span></a>
+      <a href="/tin-tuc.html" class="m3-drawer-item"><i class="fa-solid fa-newspaper"></i><span>Cẩm Nang và Tin Tức</span></a>
+      <a href="/tracking.html" class="m3-drawer-item"><i class="fa-solid fa-truck-fast"></i><span>Tra Cứu Đơn Hàng</span></a>
+      <a href="/chinh-sach.html" class="m3-drawer-item"><i class="fa-solid fa-shield-halved"></i><span>Chính Sách và Quy Định</span></a>
+      <a href="/lien-he.html" class="m3-drawer-item"><i class="fa-solid fa-headset"></i><span>Liên Hệ Trực Tiếp</span></a>
+    </div>
+    
+    <div class="m3-drawer-footer">
+      <a href="tel:0868576777" class="m3-btn m3-btn-filled" style="width: 100%; justify-content: center; gap: 8px;">
+        <i class="fa-solid fa-phone"></i> Gọi Tổng Đài: 0868 57 67 77
+      </a>
+    </div>
+  </aside>
+
+  <!-- M3 Mobile Bottom Navigation Bar -->
+  <nav class="m3-bottom-nav" aria-label="Điều hướng dưới cùng">
+    <a href="/" class="m3-bottom-nav-item active">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-house"></i></div>
+      <span class="m3-nav-label">Trang Chủ</span>
+    </a>
+    <a href="/danh-muc.html" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-shapes"></i></div>
+      <span class="m3-nav-label">Danh Mục</span>
+    </a>
+    <a href="javascript:void(0)" onclick="openM3AiConsultant()" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <span class="m3-nav-label">Tư Vấn AI</span>
+    </a>
+    <a href="/tracking.html" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator"><i class="fa-solid fa-truck-fast"></i></div>
+      <span class="m3-nav-label">Tra Cứu</span>
+    </a>
+    <a href="/cart.html" class="m3-bottom-nav-item">
+      <div class="m3-nav-indicator" style="position: relative;">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="m3-nav-badge" id="m3BottomCartBadge">0</span>
+      </div>
+      <span class="m3-nav-label">Giỏ Hàng</span>
+    </a>
+  </nav>
+
+
+    <!-- Thanh Cảnh Báo Điều Phối Thời Tiết & Giờ Cao Điểm -->
+    <div class="dispatch-alert-banner" id="weatherAlertBanner">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="color:#ffe6a0; font-weight:700;">⚡ CẬP NHẬT ĐIỀU PHỐI VẬN CHUYỂN:</span>
+        <span id="weatherStatusText" style="color:#cbd5e1;">Đang kết nối trung tâm điều phối Blackstones...</span>
+      </div>
+      <div class="dispatch-status-tags">
+        <span class="status-tag-pill tag-weather-rain" id="weatherBadge">Thời tiết: Mưa gió (+5% phụ phí bảo quản)</span>
+        <span class="status-tag-pill tag-rush-hour" id="rushHourBadge">Giờ cao điểm: Xuất phát sớm 30p</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="catalog-section" style="margin-top:40px; max-width:960px;">
+    <h1 class="section-title">Quy Trình Vận Hành và Giao Nhận Hoa Tang Lễ</h1>
+    <p class="section-subtitle">Tiêu chuẩn kiểm soát chất lượng (QC) nghiêm ngặt độc quyền từ Hệ sinh thái Blackstones</p>
+
+    <div style="background:#fff; border:1px solid var(--border); border-radius:16px; padding:32px; box-shadow:var(--elevation-1); margin-bottom:32px;">
+      <h3 style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:20px;">
+        5 Bước Vận Hành Khép Kín Chuẩn Nghi Thức:
+      </h3>
+
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; gap:16px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:#ffe6a0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; flex-shrink:0;">
+            1
+          </div>
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary);">Tiếp Nhận Đơn Hàng và Đối Soát Thanh Toán VietQR</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+              Khách hàng đặt hoa qua web và quét mã VietQR tự động. Hệ thống ghi nhận chính xác thời gian viếng, địa chỉ nhà tang lễ và nội dung in dải băng rôn.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:#ffe6a0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; flex-shrink:0;">
+            2
+          </div>
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary);">Nghệ Nhân Thực Hiện Cắm Hoa Chuẩn Mực</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+              Nghệ nhân hơn 10 năm kinh nghiệm chọn lọc hoa tươi loại 1 từ kho lạnh, cắm đúng quy cách tôn giáo (Phật giáo/Công giáo) và in dải băng rôn vải lụa hoặc chữ nổi kim tuyến.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; flex-shrink:0;">
+            3
+          </div>
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary);">Chụp Ảnh Thành Phẩm Tại Xưởng Gửi Khách Duyệt (Bước Bắt Buộc)</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+              Thợ chụp ảnh rõ nét thành phẩm và dải băng rôn, tải lên hệ thống. Khách hàng xem ảnh ngay trên màn hình Tra Cứu hoặc nhận qua Zalo. Chỉ khi khách duyệt mới cho xe xuất kho.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:#ffe6a0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; flex-shrink:0;">
+            4
+          </div>
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary);">Vận Chuyển Hỏa Tốc Bằng Xe Chuyên Dụng Chống Gãy Đổ</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+              Tài xế chuyên chở hoa tang lễ vận chuyển bằng xe chuyên dụng có khung cố định kệ hoa, đảm bảo hoa đến nơi trước giờ viếng ít nhất 1 giờ.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px;">
+          <div style="width:40px; height:40px; border-radius:50%; background:var(--success); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; flex-shrink:0;">
+            5
+          </div>
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:700; color:var(--primary);">Bàn Giao và Chụp Ảnh Nghiệm Thu Tại Vị Trí Kính Viếng</h4>
+            <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
+              Tài xế bàn giao cho gia quyến hoặc ban tổ chức lễ tang, đặt kệ hoa tại vị trí trang trọng và chụp ảnh nghiệm thu gửi báo cáo khách hàng hoàn tất.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  
+<!-- ==============================================================================
+     HOA VIẾNG BLACKSTONES - UNIVERSAL 4-COLUMN FOOTER
+     ============================================================================== -->
+<!-- ==============================================================================
+     HOA VIẾNG BLACKSTONES - UNIVERSAL 4-COLUMN FOOTER
+     ============================================================================== -->
+<footer class="app-footer" style="background:#54202D; color:rgba(255,255,255,0.85); padding:55px 0 25px; margin-top:50px; border-top:3px solid #D4AF37; font-family:'Be Vietnam Pro','Plus Jakarta Sans',sans-serif;">
+  <div class="container" style="max-width:1280px; margin:0 auto; padding:0 20px;">
+    <div class="footer-4col-grid" style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1.1fr; gap:36px; margin-bottom:40px;">
+      
+      <!-- Cột 1: Thông tin thương hiệu -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+          <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, #D4AF37, #F3E5AB); display:flex; align-items:center; justify-content:center; color:#54202D; font-size:20px; font-weight:800; box-shadow:0 3px 10px rgba(212,175,55,0.3); flex-shrink:0;">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <div style="font-size:18px; font-weight:800; color:#FFFFFF !important; letter-spacing:0.5px; line-height:1.25;">Hoa Viếng Blackstones</div>
+            <div style="font-size:12px; color:#F3E5AB; font-weight:500;">Gửi trọn lời tưởng nhớ</div>
+          </div>
+        </div>
+        <p style="font-size:13.5px; line-height:1.65; color:rgba(255,255,255,0.82); margin-bottom:18px;">
+          Đơn vị chuyên cung cấp hoa tang lễ, hoa kính viếng, lan hồ điệp cao cấp trên toàn quốc. Đảm bảo trang trọng, đúng giờ và hình ảnh xác nhận chu đáo.
+        </p>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.14); display:inline-flex; align-items:center; justify-content:center; color:#ffffff; font-size:16px; text-decoration:none; transition:0.2s;" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.14); display:inline-flex; align-items:center; justify-content:center; color:#ffffff; font-size:16px; text-decoration:none; transition:0.2s;" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://zalo.me/0868576777" target="_blank" rel="noopener noreferrer" style="width:36px; height:36px; border-radius:50%; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; transition:0.2s; box-shadow:0 2px 8px rgba(0,104,255,0.35);" title="Chat Zalo 24/7">
+            <img src="/uploads/zalo_logo.png" style="width:36px; height:36px; object-fit:cover; display:block;" alt="Zalo">
+          </a>
+        </div>
+      </div>
+
+      <!-- Cột 2: Thông tin liên hệ -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Thông Tin Liên Hệ
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:2.1; color:rgba(255,255,255,0.85);">
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-phone" style="color:#D4AF37; width:16px;"></i>
+            <span>Hotline: <strong style="color:#FFFFFF;">0868 57 67 77</strong> (24/7)</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-envelope" style="color:#D4AF37; width:16px;"></i>
+            <span>Email: info@hoavieng.vn</span>
+          </li>
+          <li style="display:flex; align-items:flex-start; gap:10px; margin-top:2px;">
+            <i class="fa-solid fa-location-dot" style="color:#D4AF37; width:16px; margin-top:5px;"></i>
+            <span>123 Nguyễn Văn Cừ, Q.1, TP.HCM và Hệ thống đối tác toàn quốc</span>
+          </li>
+          <li style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-clock" style="color:#D4AF37; width:16px;"></i>
+            <span>Phục vụ xuyên suốt 24/7/365</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Cột 3: Chính sách và Quy định -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Chính Sách và Quy Định
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <ul style="list-style:none; padding:0; margin:0; font-size:13.5px; line-height:2.2;">
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-shield-halved" style="color:#D4AF37;font-size:12px;"></i>Chính sách bảo mật</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-file-contract" style="color:#D4AF37;font-size:12px;"></i>Quy định sử dụng và VAT</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/chinh-sach.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-truck-fast" style="color:#D4AF37;font-size:12px;"></i>Bảng giá vận chuyển hỏa tốc</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+          <li><a href="/quy-trinh.html" style="color:rgba(255,255,255,0.85); text-decoration:none; display:flex; align-items:center; justify-content:space-between; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.12);"><span style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-rotate-left" style="color:#D4AF37;font-size:12px;"></i>Đổi trả và hoàn tiền</span><i class="fa-solid fa-chevron-right" style="font-size:10px;opacity:0.6;"></i></a></li>
+        </ul>
+      </div>
+
+      <!-- Cột 4: Kênh Thanh Toán và Xuất Hóa Đơn + Nhận tin -->
+      <div>
+        <h4 style="font-size:16px; font-weight:700; color:#FFFFFF !important; margin:0 0 18px; position:relative; padding-bottom:8px;">
+          Kênh Thanh Toán và Xuất Hóa Đơn
+          <span style="position:absolute; bottom:0; left:0; width:30px; height:2px; background:#D4AF37;"></span>
+        </h4>
+        <div style="font-size:13.5px; line-height:1.6; color:rgba(255,255,255,0.85); margin-bottom:16px;">
+          <p style="margin:0 0 6px;"><strong style="color:#F3E5AB;">MBBank:</strong> 0938107502 (HOA VIENG BLACKSTONES)</p>
+          <p style="margin:0; font-size:12.5px; color:rgba(255,255,255,0.75);">Hỗ trợ xuất hóa đơn đỏ điện tử VAT cho doanh nghiệp trong 24h nhanh chóng, hợp lệ.</p>
+        </div>
+        <div style="font-size:13.5px; font-weight:600; color:#FFFFFF; margin-bottom:8px;">Đăng ký nhận thông tin ưu đãi:</div>
+        <form onsubmit="event.preventDefault(); alert('Cảm ơn quý khách đã đăng ký nhận ưu đãi từ Hoa Viếng Blackstones!');" style="display:flex; gap:8px;">
+          <input type="email" placeholder="Nhập email của bạn" required style="flex:1; height:38px; border-radius:8px; border:1px solid rgba(255,255,255,0.25); background:rgba(255,255,255,0.96); padding:0 12px; font-size:13px; outline:none; color:#1e293b;">
+          <button type="submit" style="height:38px; padding:0 16px; border-radius:8px; background:#D4AF37; color:#54202D; font-weight:700; font-size:13px; border:none; cursor:pointer; transition:0.2s;">
+            Gửi
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Bản quyền chân trang -->
+    <div style="border-top:1px solid rgba(255,255,255,0.14); padding-top:20px; text-align:center; font-size:13px; color:rgba(255,255,255,0.72);">
+      © 2026 Hoa Viếng Blackstones. Tất cả quyền được bảo lưu. Thiết kế và vận hành theo tiêu chuẩn trang trọng, tôn nghiêm.
+    </div>
+  </div>
+</footer>
+
+
+
+
+  <script src="/js/app.js"></script>
+
+
+
+
+<!-- ==============================================================
+     UNIVERSAL FLOATING ACTION SUITE (HOTLINE TRÁI + ZALO & CHATBOT AI PHẢI)
+     ============================================================== -->
+<div class="floating-hotline-left" style="position:fixed; bottom:24px; left:24px; z-index:9998;">
+  <a href="tel:0868576777" style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,#dc2626,#84384B); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:20px; box-shadow:0 6px 18px rgba(220,38,38,0.4); text-decoration:none; transition:transform 0.2s;" title="Gọi Hotline khẩn cấp 24/7: 0868 57 67 77">
+    <i class="fa-solid fa-phone-volume"></i>
+  </a>
+</div>
+
+<div class="floating-actions-right" style="position:fixed; bottom:24px; right:24px; z-index:9998; display:flex; flex-direction:column; gap:12px; align-items:center;">
+  <a href="https://zalo.me/0868576777" target="_blank" rel="noopener noreferrer" class="btn-float-zalo" style="width:54px; height:54px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,104,255,0.45); text-decoration:none; transition:transform 0.2s;" title="Chat Zalo nhận ảnh chụp QC thực tế">
+    <img src="/uploads/zalo_logo.png" style="width:100%; height:100%; object-fit:cover; display:block;" alt="Zalo">
+  </a>
+  <button type="button" class="btn-float-bot" onclick="window.toggleUniversalChatbot()" style="width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, #54202D, #84384B); border:2px solid #D4AF37; display:flex; align-items:center; justify-content:center; color:#F3E5AB; font-size:22px; cursor:pointer; box-shadow:0 6px 18px rgba(84,32,45,0.4);" title="Trợ lý tư vấn chọn hoa Blackstones AI">
+    <i class="fa-solid fa-robot"></i>
+  </button>
+</div>
+
+<!-- Universal Chatbot AI Popup -->
+<div id="universalChatbotBox" style="display:none; position:fixed; bottom:90px; right:24px; width:340px; max-width:calc(100vw - 32px); background:#ffffff; border-radius:16px; border:1.5px solid #F0D5DD; box-shadow:0 16px 40px rgba(84,32,45,0.22); z-index:99999; overflow:hidden; font-family:'Plus Jakarta Sans','Be Vietnam Pro',sans-serif;">
+  <div style="background:linear-gradient(135deg,#54202D,#84384B); color:#ffffff; padding:14px 18px; display:flex; align-items:center; justify-content:space-between;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <i class="fa-solid fa-robot" style="color:#D4AF37; font-size:18px;"></i>
+      <div>
+        <div style="font-size:14px; font-weight:700;">Trợ Lý Hoa Viếng AI</div>
+        <div style="font-size:11px; color:#F3E5AB;">Tư vấn mẫu hoa và dải băng 24/7</div>
+      </div>
+    </div>
+    <button type="button" onclick="window.toggleUniversalChatbot()" style="background:none; border:none; color:#ffffff; font-size:18px; cursor:pointer;">&times;</button>
+  </div>
+  <div id="universalChatMessages" style="height:240px; overflow-y:auto; padding:14px; background:#FAF5F6; display:flex; flex-direction:column; gap:10px; font-size:13px;">
+    <div style="background:#ffffff; border:1px solid #F0D5DD; padding:10px 12px; border-radius:10px; color:#1F1A1B; line-height:1.5;">
+      Xin chào quý khách! Em là Trợ lý AI Hoa Viếng Blackstones. Quý khách cần tư vấn mẫu hoa viếng theo tôn giáo, ngân sách hay cách ghi dải băng rôn ạ?
+    </div>
+  </div>
+  <form onsubmit="window.sendUniversalChat(event)" style="display:flex; gap:8px; padding:10px; background:#ffffff; border-top:1px solid #F0D5DD;">
+    <input type="text" id="universalChatInput" placeholder="Nhập câu hỏi hoặc SĐT..." style="flex:1; height:38px; border:1px solid #E8D3D8; border-radius:8px; padding:0 12px; font-size:13px; outline:none;">
+    <button type="submit" style="height:38px; padding:0 14px; border-radius:8px; background:#84384B; color:#ffffff; border:none; font-weight:700; cursor:pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+</div>
+
+<!-- Universal Add-to-Cart Toast -->
+<div id="hvCartToast" style="display:none; position:fixed; top:110px; right:24px; background:#16a34a; color:#ffffff; padding:12px 20px; border-radius:10px; font-size:13.5px; font-weight:700; box-shadow:0 8px 24px rgba(22,163,74,0.35); z-index:999999; align-items:center; gap:8px;">
+  <i class="fa-solid fa-circle-check"></i> <span id="hvCartToastText">Đã thêm vào giỏ hàng!</span>
+</div>
+
+<script>
+window.toggleUniversalChatbot = function() {
+  var box = document.getElementById('universalChatbotBox');
+  if (!box) return;
+  box.style.display = (box.style.display === 'none' || !box.style.display) ? 'block' : 'none';
+};
+window.toggleChatbot = window.toggleUniversalChatbot;
+window.sendUniversalChat = async function(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var inp = document.getElementById('universalChatInput');
+  var box = document.getElementById('universalChatMessages');
+  var txt = (inp && inp.value || '').trim();
+  if (!txt || !box) return;
+  inp.value = '';
+  box.innerHTML += '<div style="align-self:flex-end;background:#84384B;color:#fff;padding:8px 12px;border-radius:12px 12px 2px 12px;max-width:85%;font-size:13px;">' + txt.replace(/</g,'&lt;') + '</div>';
+  var lid = 'chat-ld-' + Date.now();
+  box.innerHTML += '<div id="' + lid + '" style="align-self:flex-start;background:#fff;border:1px solid #F0D5DD;color:#84384B;padding:8px 12px;border-radius:10px;font-size:12px;font-style:italic;">Trợ lý AI đang phản hồi...</div>';
+  box.scrollTop = box.scrollHeight;
+  try {
+    var r = await fetch('/api/chatbot/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: txt })
+    }).then(function(x) { return x.json(); });
+    var ld = document.getElementById(lid);
+    if (ld) ld.remove();
+    var html = String(r.reply || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/\n/g, '<br>');
+    var btns = (Array.isArray(r.buttons) ? r.buttons : []).map(function(b) {
+      var p = String(b).split('|');
+      return p[1] ? '<a href="' + p[1] + '" style="display:inline-inline-block;padding:4px 9px;border-radius:99px;background:#fff;border:1px solid #D9B4BE;color:#84384B;font-size:11px;font-weight:700;text-decoration:none;margin:4px 4px 0 0;">' + p[0] + '</a>' : '';
+    }).join('');
+    box.innerHTML += '<div style="align-self:flex-start;background:#fff;border:1px solid #F0D5DD;padding:10px 12px;border-radius:10px;color:#1F1A1B;line-height:1.5;max-width:92%;"><div style="font-size:10.5px;color:#84384B;font-weight:700;margin-bottom:3px;">' + (r.tierLabel || 'Trợ lý AI Blackstones') + '</div>' + html + (btns ? '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">' + btns + '</div>' : '') + '</div>';
+  } catch (err) {
+    var ld2 = document.getElementById(lid);
+    if (ld2) ld2.remove();
+    box.innerHTML += '<div style="background:#fff;border:1px solid #F0D5DD;padding:10px 12px;border-radius:10px;">Dạ quý khách vui lòng gọi Hotline 24/7 <strong>0868 57 67 77</strong> để được tư vấn ngay ạ.</div>';
+  }
+  box.scrollTop = box.scrollHeight;
+};
+window.showHvToast = function(msg) {
+  var t = document.getElementById('hvCartToast');
+  var tx = document.getElementById('hvCartToastText');
+  if (!t || !tx) return;
+  tx.textContent = msg;
+  t.style.display = 'flex';
+  clearTimeout(window._hvToastTimer);
+  window._hvToastTimer = setTimeout(function() { t.style.display = 'none'; }, 2400);
+};
+</script>
+
+<script id="bottom-nav-active-sync">
+(function() {
+  function syncBottomNavActive() {
+    var path = (window.location.pathname || '/').toLowerCase();
+    var items = document.querySelectorAll('nav.m3-bottom-nav .m3-bottom-nav-item');
+    if (!items.length) return;
+    items.forEach(function(item) {
+      item.classList.remove('active');
+      var ind = item.querySelector('.m3-nav-indicator');
+      var lbl = item.querySelector('.m3-nav-label');
+      if (ind) { ind.style.background = ''; ind.style.color = ''; }
+      if (lbl) { lbl.style.color = ''; lbl.style.fontWeight = ''; }
+    });
+    var matchHref = '/';
+    if (path.includes('danh-muc') || path.includes('category') || path.includes('product-detail')) matchHref = '/danh-muc.html';
+    else if (path.includes('tracking')) matchHref = '/tracking.html';
+    else if (path.includes('cart') || path.includes('checkout') || path.includes('payos')) matchHref = '/cart.html';
+    items.forEach(function(item) {
+      var href = (item.getAttribute('href') || '').toLowerCase();
+      if (href === matchHref) {
+        item.classList.add('active');
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', syncBottomNavActive);
+  else syncBottomNavActive();
+})();
+</script>
+  <script src="/js/cms-live-sync.js?v=20261127_chat3"></script>
+</body>
+</html>

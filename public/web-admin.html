@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Web-Admin CMS &amp; UX Builder | Hoa Viếng Blackstones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --wp-dark: #1D2327;
+      --wp-dark-hover: #2C3338;
+      --wp-blue: #2271B1;
+      --wp-blue-hover: #135E96;
+      --wp-bg: #F0F0F1;
+      --wp-border: #C3C4C7;
+      --wp-text: #1D2327;
+      --wp-muted: #50575E;
+      --seo-green: #16A34A;
+      --seo-yellow: #D97706;
+      --seo-red: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+      background: var(--wp-bg);
+      color: var(--wp-text);
+      font-size: 13.5px;
+      min-height: 100vh;
+    }
+
+    /* TOP WP ADMIN BAR */
+    .wp-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 36px;
+      background: var(--wp-dark);
+      color: #F0F0F1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      z-index: 1000;
+      font-size: 12.5px;
+      border-bottom: 1px solid #2C3338;
+    }
+    .wp-topbar-left, .wp-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .wp-top-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #F0F0F1;
+      text-decoration: none;
+      padding: 0 10px;
+      height: 36px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .wp-top-item:hover { background: var(--wp-dark-hover); color: #72AEE6; }
+    .wp-top-badge {
+      background: #16A34A;
+      color: #FFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+    .wp-crm-switch {
+      background: #84384B;
+      color: #FFFFFF !important;
+      border-radius: 4px;
+      height: 26px !important;
+      padding: 0 10px !important;
+      margin-left: 6px;
+      font-weight: 700 !important;
+    }
+    .wp-crm-switch:hover { background: #6A2B3B !important; color: #F3E5AB !important; }
+
+    /* LAYOUT SHELL */
+    .wp-shell {
+      display: flex;
+      padding-top: 36px;
+      min-height: 100vh;
+    }
+
+    /* LEFT SIDEBAR */
+    .wp-sidebar {
+      width: 210px;
+      background: var(--wp-dark);
+      color: #F0F0F1;
+      position: fixed;
+      top: 36px;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 900;
+      padding: 8px 0 30px;
+    }
+    .wp-sidebar::-webkit-scrollbar { width: 4px; }
+    .wp-sidebar::-webkit-scrollbar-thumb { background: #3C434A; }
+    .wp-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      color: #F0F0F1;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      border-left: 4px solid transparent;
+      transition: background 0.12s;
+    }
+    .wp-nav-item:hover { background: var(--wp-dark-hover); color: #72AEE6; }
+    .wp-nav-item.active {
+      background: var(--wp-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      border-left-color: #72AEE6;
+    }
+    .wp-nav-left { display: flex; align-items: center; gap: 10px; }
+    .wp-nav-left i { width: 16px; text-align: center; font-size: 14px; opacity: 0.85; }
+    .wp-nav-sep { height: 1px; background: #2C3338; margin: 8px 0; }
+    .wp-nav-count {
+      background: #D63638;
+      color: #FFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    /* MAIN WORKSPACE */
+    .wp-main {
+      margin-left: 210px;
+      flex: 1;
+      padding: 20px 24px 60px;
+      min-width: 0;
+    }
+    .wp-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .wp-page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--wp-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--wp-blue);
+      background: #F6F7F7;
+      color: var(--wp-blue);
+      text-decoration: none;
+    }
+    .wp-btn:hover { background: #EFF6FF; }
+    .wp-btn-primary {
+      background: var(--wp-blue);
+      color: #FFFFFF;
+      border-color: var(--wp-blue);
+    }
+    .wp-btn-primary:hover { background: var(--wp-blue-hover); }
+    .wp-btn-danger {
+      background: #FFFFFF;
+      color: #D63638;
+      border-color: #D63638;
+    }
+    .wp-btn-danger:hover { background: #FEF2F2; }
+
+    /* CARDS & TABLES */
+    .wp-card {
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+      border-radius: 4px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+      margin-bottom: 18px;
+    }
+    .wp-card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #EAECF0;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wp-card-body { padding: 16px; }
+
+    .wp-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+    }
+    .wp-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--wp-border);
+      font-size: 13px;
+      font-weight: 700;
+      color: #2C3338;
+    }
+    .wp-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #F0F0F1;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    .wp-table tbody tr:nth-child(odd) { background: #F6F7F7; }
+    .wp-table tbody tr:hover { background: #F0F6FC; }
+    .wp-row-title { font-weight: 700; color: var(--wp-blue); cursor: pointer; text-decoration: none; }
+    .wp-row-title:hover { text-decoration: underline; }
+    .wp-row-actions { margin-top: 5px; font-size: 11.5px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .wp-row-actions a, .wp-row-actions button {
+      background: none; border: none; padding: 0; cursor: pointer;
+      color: var(--wp-blue); font-size: 11.5px; text-decoration: none;
+    }
+    .wp-row-actions button.del { color: #B32D2E; }
+
+    /* RANK MATH SEO SCORE BADGE */
+    .rm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 12px;
+      color: #FFFFFF;
+    }
+    .rm-green { background: #16A34A; }
+    .rm-yellow { background: #EAB308; color: #1D2327; }
+    .rm-red { background: #DC2626; }
+
+    /* DASHBOARD KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+      border-left: 4px solid var(--wp-blue);
+      border-radius: 4px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--wp-muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--wp-text); margin-top: 4px; }
+
+    /* UX BUILDER SPLIT VIEW */
+    .ux-builder-split {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .ux-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+      border-radius: 6px;
+      max-height: calc(100vh - 130px);
+      overflow-y: auto;
+    }
+    .ux-preview-shell {
+      background: #2C3338;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ux-preview-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+      font-size: 12.5px;
+    }
+    .ux-iframe {
+      width: 100%;
+      height: calc(100vh - 190px);
+      border: none;
+      border-radius: 6px;
+      background: #FFFFFF;
+      transition: width 0.25s ease;
+    }
+
+    /* MEDIA LIBRARY GRID */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .media-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-tile img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+      background: #F6F7F7;
+    }
+    .media-tile-meta { padding: 8px; font-size: 11.5px; }
+    .media-tile-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; }
+
+    /* RANK MATH MODULES GRID */
+    .rm-modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .rm-module-card {
+      background: #FFFFFF;
+      border: 1px solid var(--wp-border);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .rm-switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 22px;
+    }
+    .rm-switch input { opacity: 0; width: 0; height: 0; }
+    .rm-slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #CBD5E1; transition: .2s; border-radius: 22px;
+    }
+    .rm-slider:before {
+      position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background-color: white; transition: .2s; border-radius: 50%;
+    }
+    .rm-switch input:checked + .rm-slider { background-color: #2271B1; }
+    .rm-switch input:checked + .rm-slider:before { transform: translateX(20px); }
+
+    /* FORMS & WP SETTINGS TABLE */
+    .wp-form-table { width: 100%; border-collapse: collapse; }
+    .wp-form-table th { width: 220px; text-align: left; padding: 12px 10px 12px 0; font-weight: 700; vertical-align: top; }
+    .wp-form-table td { padding: 10px 0; }
+    .wp-input, .wp-select, .wp-textarea {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 10px;
+      border: 1px solid #8C8F94;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .wp-textarea { min-height: 110px; max-width: 100%; }
+
+    /* EDITOR TOOLBAR (WYSIWYG) */
+    .editor-grid { display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: start; }
+    .wysiwyg-toolbar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px;
+      background: #F6F7F7; border: 1px solid #C3C4C7; border-bottom: none; border-radius: 4px 4px 0 0;
+    }
+    .wysiwyg-toolbar button {
+      padding: 4px 9px; border: 1px solid #C3C4C7; background: #FFF; border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: 700;
+    }
+    .wysiwyg-editor {
+      min-height: 280px; padding: 14px; border: 1px solid #C3C4C7; border-radius: 0 0 4px 4px; background: #FFF; line-height: 1.7; outline: none;
+    }
+
+    /* TAB VISIBILITY */
+    .wp-section { display: none; }
+    .wp-section.active { display: block; }
+
+    /* TOAST */
+    #wpToast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1D2327;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-left: 4px solid #16A34A;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      font-weight: 600;
+      font-size: 13px;
+      z-index: 9999;
+      display: none;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-box {
+      background: #FFF; border-radius: 6px; width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .ux-builder-split, .editor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style id="modern-cms-theme">
+    /* MODERN 2026 SAAS ADMIN TEMPLATE OVERRIDE — FRESH, FRIENDLY & CRISP */
+    :root {
+      --wp-dark: #0F172A;
+      --wp-dark-hover: #1E293B;
+      --wp-blue: #2563EB;
+      --wp-blue-hover: #1D4ED8;
+      --wp-bg: #F3F6FB;
+      --wp-border: #E2E8F0;
+      --wp-text: #0F172A;
+      --wp-muted: #64748B;
+    }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--wp-bg); }
+    .wp-topbar { height: 44px; background: #0F172A; padding: 0 18px; border-bottom: 1px solid #1E293B; }
+    .wp-top-item { height: 44px; border-radius: 6px; font-weight: 600; }
+    .wp-shell { padding-top: 44px; }
+    .wp-sidebar { top: 44px; width: 228px; background: #0F172A; padding: 12px 10px 40px; }
+    .wp-main { margin-left: 228px; padding: 24px 28px 64px; }
+    .wp-nav-item {
+      border-left: none;
+      border-radius: 9px;
+      margin-bottom: 3px;
+      padding: 9px 12px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+    .wp-nav-item:hover { background: #1E293B; color: #FFFFFF; }
+    .wp-nav-item.active {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.32);
+    }
+    .wp-nav-sep { background: #1E293B; margin: 10px 4px; }
+    .wp-card {
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .wp-card-header {
+      background: #FFFFFF;
+      padding: 14px 18px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .wp-card-body { padding: 18px; }
+    .kpi-card {
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid #2563EB;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+      padding: 16px 18px;
+      transition: transform 0.15s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .wp-btn {
+      border-radius: 8px;
+      padding: 8px 15px;
+      font-weight: 600;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E293B;
+      transition: all 0.15s ease;
+    }
+    .wp-btn:hover { background: #F8FAFC; border-color: #2563EB; color: #2563EB; }
+    .wp-btn-primary {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #FFFFFF !important;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.22);
+    }
+    .wp-btn-primary:hover { filter: brightness(1.06); }
+    .wp-btn-danger { color: #DC2626; border-color: #FECACA; background: #FEF2F2; }
+    .wp-btn-danger:hover { background: #DC2626; color: #FFFFFF; border-color: #DC2626; }
+    .wp-table { border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; box-shadow: 0 2px 10px rgba(15,23,42,0.03); }
+    .wp-table th { background: #F8FAFC; color: #475569; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .wp-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+    .wp-table tbody tr:nth-child(even) { background: #FAFBFD; }
+    .wp-input, .wp-select, .wp-textarea { border-radius: 8px; border: 1.5px solid #CBD5E1; }
+    .wp-input:focus, .wp-select:focus, .wp-textarea:focus { border-color: #2563EB; outline: none; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    .rm-badge { border-radius: 20px; padding: 3px 10px; }
+    /* WP 2-COL MENU BUILDER */
+    .wp-menu-builder-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    .wp-menu-item-card {
+      background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04); transition: margin-left 0.15s ease;
+    }
+    .wp-menu-item-card.sub-item { margin-left: 34px; border-left: 3px solid #2563EB; background: #F8FAFC; }
+    .wp-menu-item-head {
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: grab;
+    }
+    .wp-menu-item-body {
+      padding: 12px 14px; border-top: 1px solid #E2E8F0; background: #FFFFFF; display: none;
+    }
+    .perf-bar-track { height: 150px; display: flex; align-items: flex-end; gap: 12px; padding-top: 16px; }
+    .perf-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .perf-bar-fill { width: 100%; max-width: 44px; background: linear-gradient(180deg, #2563EB, #60A5FA); border-radius: 8px 8px 4px 4px; transition: height 0.3s ease; }
+
+    /* M3 MOBILE-FRIENDLY WEB-ADMIN RESPONSIVE SYSTEM */
+    .wp-mobile-menu-btn { display: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: #1E293B; color: #F8FAFC; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; flex-shrink: 0; margin-right: 4px; }
+    .wp-mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.52); z-index: 880; backdrop-filter: blur(2px); }
+    .wp-mobile-overlay.open { display: block; }
+    @media (max-width: 960px) {
+      html, body { overflow-x: hidden !important; max-width: 100vw !important; }
+      .wp-mobile-menu-btn { display: inline-flex; }
+      .wp-topbar { height: 48px !important; padding: 0 10px !important; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .wp-topbar::-webkit-scrollbar { display: none; }
+      .wp-topbar-left, .wp-topbar-right { flex-shrink: 0; gap: 4px; }
+      .wp-top-item { padding: 0 8px; font-size: 12px; white-space: nowrap; height: 36px; }
+      .wp-top-badge { display: none; }
+      .wp-shell { padding-top: 48px !important; }
+      .wp-sidebar {
+        top: 48px !important; width: 256px !important; max-width: 82vw;
+        transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+        box-shadow: 10px 0 32px rgba(15,23,42,0.35);
+      }
+      .wp-sidebar.mobile-open { transform: translateX(0); }
+      .wp-main { margin-left: 0 !important; padding: 14px 12px 48px !important; width: 100% !important; max-width: 100vw !important; overflow-x: hidden; }
+      .wp-page-head { gap: 8px; margin-bottom: 14px; }
+      .wp-page-title { font-size: 17px !important; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .kpi-card { padding: 12px !important; }
+      .kpi-val { font-size: clamp(18px, 5vw, 24px) !important; word-break: break-word; }
+      .wp-card { max-width: 100%; overflow: hidden; }
+      .wp-card-header { padding: 12px 14px; font-size: 13.5px; flex-wrap: wrap; gap: 8px; }
+      .wp-card-body { padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .wp-menu-builder-grid, .ux-builder-split, .editor-grid,
+      [style*="grid-template-columns: 1fr 1fr"], [style*="grid-template-columns:1fr 1fr"],
+      [style*="grid-template-columns: repeat(2"], [style*="grid-template-columns:repeat(2"],
+      [style*="grid-template-columns: repeat(3"], [style*="grid-template-columns:repeat(3"],
+      [style*="grid-template-columns: repeat(4"], [style*="grid-template-columns:repeat(4"] {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .wp-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+      .modal-backdrop { padding: 8px; }
+      .modal-box { max-width: 100%; max-height: 94vh; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP WORDPRESS ADMIN BAR -->
+  <header class="wp-topbar">
+    <div class="wp-topbar-left">
+      <button type="button" class="wp-mobile-menu-btn" id="btnWpMobileMenu" onclick="window.toggleWpDrawer()" aria-label="Mở menu Web-Admin"><i class="fa-solid fa-bars"></i></button>
+      <a href="/" target="_blank" class="wp-top-item" style="font-weight:700;">
+        <i class="fa-brands fa-wordpress" style="font-size:16px;"></i>
+        <span id="topSiteName">Hoa Viếng Blackstones</span>
+        <span class="wp-top-badge">Đang bán</span>
+      </a>
+      <a href="/ux-builder.html" class="wp-top-item"><i class="fa-solid fa-wand-magic-sparkles"></i> UX Builder (Kéo thả)</a>
+      <button type="button" class="wp-top-item" onclick="openCmdPalette()" title="Tìm nhanh lệnh (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i> Ctrl+K</button>
+      <button type="button" class="wp-top-item" onclick="openPostEditor(null)"><i class="fa-solid fa-plus"></i> Thêm mới</button>
+      <button type="button" class="wp-top-item" onclick="switchTab('rank-math')"><i class="fa-solid fa-chart-simple"></i> Rank Math SEO</button>
+      <button type="button" class="wp-top-item" onclick="switchTab('tools-backup')"><i class="fa-solid fa-cloud-arrow-down"></i> WPvivid Backup</button>
+      <button type="button" class="wp-top-item" onclick="switchTab('wpcode')"><i class="fa-solid fa-code"></i> WPCode</button>
+      <button type="button" class="wp-top-item" onclick="purgeLiteSpeedCache()"><i class="fa-solid fa-bolt" style="color:#FACC15;"></i> Xóa Cache</button>
+      <a href="/admin.html" id="topCrmBtn" class="wp-top-item wp-crm-switch" style="display:none;"><i class="fa-solid fa-headset"></i> CRM-Admin</a>
+    </div>
+    <div class="wp-topbar-right">
+      <span class="wp-top-item" style="cursor:default;"><i class="fa-solid fa-circle-user"></i> Xin chào, <strong id="topUserName">Admin</strong> (<span id="topUserRole">web_admin</span>)</span>
+      <a href="/login.html?logout=1" class="wp-top-item" style="color:#FCA5A5;"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+    </div>
+  </header>
+
+  <div class="wp-mobile-overlay" id="wpMobileOverlay" onclick="window.toggleWpDrawer(false)"></div>
+  <div class="wp-shell">
+    <!-- LEFT DARK WORDPRESS SIDEBAR -->
+    <aside class="wp-sidebar" id="wpSidebar">
+      <div class="wp-nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <span class="wp-nav-left"><i class="fa-solid fa-gauge-high"></i> Trang quản trị</span>
+      </div>
+      <a href="/ux-builder.html" class="wp-nav-item" data-tab="ux-builder">
+        <span class="wp-nav-left"><i class="fa-solid fa-layer-group"></i> UX Builder (Kéo thả)</span>
+      </a>
+      <div class="wp-nav-item" data-tab="theme-options" onclick="switchTab('theme-options')">
+        <span class="wp-nav-left"><i class="fa-solid fa-palette"></i> Flatsome Options</span>
+      </div>
+      <div class="wp-nav-sep"></div>
+      <div class="wp-nav-item" data-tab="posts" onclick="switchTab('posts')">
+        <span class="wp-nav-left"><i class="fa-solid fa-thumbtack"></i> Bài viết</span>
+      </div>
+      <div class="wp-nav-item" data-tab="media" onclick="switchTab('media')">
+        <span class="wp-nav-left"><i class="fa-solid fa-photo-film"></i> Thư viện</span>
+      </div>
+      <div class="wp-nav-item" data-tab="pages" onclick="switchTab('pages')">
+        <span class="wp-nav-left"><i class="fa-regular fa-file-lines"></i> Trang</span>
+      </div>
+      <div class="wp-nav-item" data-tab="ux-blocks" onclick="switchTab('ux-blocks')">
+        <span class="wp-nav-left"><i class="fa-solid fa-cubes"></i> UX Blocks</span>
+      </div>
+      <div class="wp-nav-item" data-tab="comments" onclick="switchTab('comments')">
+        <span class="wp-nav-left"><i class="fa-solid fa-comments"></i> Bình luận</span>
+        <span class="wp-nav-count" id="navCommentCount" style="display:none;">0</span>
+      </div>
+      <div class="wp-nav-item" data-tab="fluent-forms" onclick="switchTab('fluent-forms')">
+        <span class="wp-nav-left"><i class="fa-solid fa-inbox"></i> Fluent Forms (Leads)</span>
+      </div>
+      <div class="wp-nav-sep"></div>
+      <div class="wp-nav-item" data-tab="products" onclick="switchTab('products')">
+        <span class="wp-nav-left"><i class="fa-solid fa-box-open"></i> Sản phẩm &amp; Danh mục</span>
+      </div>
+      <div class="wp-nav-item" data-tab="marketing" onclick="switchTab('marketing')">
+        <span class="wp-nav-left"><i class="fa-solid fa-tags"></i> Tiếp thị &amp; Mã ưu đãi</span>
+      </div>
+      <div class="wp-nav-item" data-tab="rank-math" onclick="switchTab('rank-math')">
+        <span class="wp-nav-left"><i class="fa-solid fa-chart-line"></i> Rank Math SEO</span>
+      </div>
+      <div class="wp-nav-item" data-tab="redirections" onclick="switchTab('redirections')">
+        <span class="wp-nav-left"><i class="fa-solid fa-arrows-turn-right"></i> Chuyển hướng &amp; Sitemap</span>
+      </div>
+      <div class="wp-nav-sep"></div>
+      <div class="wp-nav-item" data-tab="menus" onclick="switchTab('menus')">
+        <span class="wp-nav-left"><i class="fa-solid fa-bars-staggered"></i> Thiết lập Menu</span>
+      </div>
+      <div class="wp-nav-item" data-tab="wpcode" onclick="switchTab('wpcode')">
+        <span class="wp-nav-left"><i class="fa-solid fa-code"></i> Code Snippets (WPCode)</span>
+      </div>
+      <div class="wp-nav-item" data-tab="chatbot-ai" onclick="switchTab('chatbot-ai')" style="color:#93C5FD;">
+        <span class="wp-nav-left"><i class="fa-solid fa-robot"></i> Chatbot AI (2 Cấp)</span>
+      </div>
+      <div class="wp-nav-item" data-tab="funeral-cms" onclick="switchTab('funeral-cms')">
+        <span class="wp-nav-left"><i class="fa-solid fa-ribbon"></i> Dải Băng, Banner &amp; Ảnh Thật</span>
+      </div>
+      <div class="wp-nav-item" data-tab="seo-ops" onclick="switchTab('seo-ops')">
+        <span class="wp-nav-left"><i class="fa-solid fa-magnifying-glass-chart"></i> SEO Audit, CSV &amp; Phiên bản</span>
+      </div>
+      <div class="wp-nav-item" data-tab="integrations" onclick="switchTab('integrations')">
+        <span class="wp-nav-left"><i class="fa-solid fa-plug"></i> Kết nối &amp; Webhook (GG/Zalo)</span>
+      </div>
+      <div class="wp-nav-item" data-tab="tools-backup" onclick="switchTab('tools-backup')">
+        <span class="wp-nav-left"><i class="fa-solid fa-screwdriver-wrench"></i> Công cụ &amp; Sao lưu</span>
+      </div>
+      <div class="wp-nav-item" data-tab="settings" id="navSettings" onclick="switchTab('settings')">
+        <span class="wp-nav-left"><i class="fa-solid fa-sliders"></i> Cài đặt tổng quan</span>
+      </div>
+      <div class="wp-nav-item" data-tab="users" id="navUsers" onclick="switchTab('users')">
+        <span class="wp-nav-left"><i class="fa-solid fa-users-gear"></i> Tài khoản &amp; Quyền</span>
+      </div>
+      <div class="wp-nav-sep"></div>
+      <a href="/admin.html" class="wp-nav-item" id="navCrmPortal" style="display:none; color:#F3E5AB;">
+        <span class="wp-nav-left"><i class="fa-solid fa-truck-fast"></i> CRM-Admin (Đơn hàng)</span>
+      </a>
+      <div class="wp-nav-item" onclick="toggleWpSidebar()" style="margin-top:8px; opacity:0.75;">
+        <span class="wp-nav-left"><i class="fa-solid fa-circle-chevron-left"></i> Thu gọn Menu</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="wp-main">
+      <!-- 1. DASHBOARD -->
+      <section id="sec-dashboard" class="wp-section active">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-gauge-high" style="color:#2271B1;"></i> Bảng Điều Khiển Web-Admin</h1>
+          <div style="display:flex; gap:8px;">
+            <a href="/ux-builder.html" class="wp-btn wp-btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Mở UX Builder Kéo Thả (1-1)</a>
+            <a href="/" target="_blank" class="wp-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem Website Live</a>
+          </div>
+        </div>
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <!-- HIỆU SUẤT WEBSITE, LƯỢNG TRUY CẬP & BACKLINKS -->
+        <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px;">
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header">
+              <span><i class="fa-solid fa-chart-column" style="color:#2563EB;"></i> Lượng Truy Cập Website (7 Ngày Gần Nhất)</span>
+              <span id="dashTrafficBadge" class="rm-badge rm-green">+18.4% tuần này</span>
+            </div>
+            <div class="wp-card-body">
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;">
+                <div style="background:#F8FAFC; padding:10px 12px; border-radius:8px; border:1px solid #E2E8F0;"><small style="color:#64748B;">Tổng lượt xem</small><div id="statTotalViews" style="font-size:20px; font-weight:800; color:#0F172A;">0</div></div>
+                <div style="background:#F8FAFC; padding:10px 12px; border-radius:8px; border:1px solid #E2E8F0;"><small style="color:#64748B;">Khách truy cập</small><div id="statTotalVisitors" style="font-size:20px; font-weight:800; color:#2563EB;">0</div></div>
+                <div style="background:#F8FAFC; padding:10px 12px; border-radius:8px; border:1px solid #E2E8F0;"><small style="color:#64748B;">Organic SEO</small><div id="statTotalOrganic" style="font-size:20px; font-weight:800; color:#16A34A;">0</div></div>
+              </div>
+              <div class="perf-bar-track" id="trafficBarChart"></div>
+            </div>
+          </div>
+
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header">
+              <span><i class="fa-solid fa-gauge-high" style="color:#16A34A;"></i> Hiệu Suất &amp; Core Web Vitals</span>
+              <span class="rm-badge rm-green">Tối ưu tốt</span>
+            </div>
+            <div class="wp-card-body" id="perfVitalsBox" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- BACKLINKS PORTFOLIO CARD -->
+        <div class="wp-card">
+          <div class="wp-card-header">
+            <span><i class="fa-solid fa-link" style="color:#7C3AED;"></i> Quản Lý Backlink &amp; Domain Giới Thiệu (<span id="dashBacklinksCount">0</span> Backlinks • <span id="dashDomainsCount">0</span> Domains)</span>
+            <button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openBacklinkModal()"><i class="fa-solid fa-plus"></i> Thêm Backlink</button>
+          </div>
+          <div class="wp-card-body" style="padding:0;">
+            <table class="wp-table" style="border:none; box-shadow:none;">
+              <thead><tr><th>Domain nguồn</th><th>Anchor Text</th><th>Trang đích</th><th style="width:95px;">Loại</th><th style="width:70px;">DR</th><th style="width:80px;">Xóa</th></tr></thead>
+              <tbody id="backlinksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-header"><span>Lối tắt thao tác nhanh (WordPress + Flatsome Workflow)</span></div>
+          <div class="wp-card-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+            <button class="wp-btn" style="padding:14px; justify-content:flex-start;" onclick="switchTab('ux-builder')"><i class="fa-solid fa-layer-group"></i> Sửa giao diện trang chủ (UX Builder)</button>
+            <button class="wp-btn" style="padding:14px; justify-content:flex-start;" onclick="openPostEditor(null)"><i class="fa-solid fa-pen-nib"></i> Viết bài SEO chuẩn Rank Math</button>
+            <button class="wp-btn" style="padding:14px; justify-content:flex-start;" onclick="switchTab('media')"><i class="fa-solid fa-cloud-arrow-up"></i> Tải ảnh lên Thư viện Media</button>
+            <button class="wp-btn" style="padding:14px; justify-content:flex-start;" onclick="switchTab('settings')"><i class="fa-solid fa-palette"></i> Đổi Logo, Tagline, Hotline, Màu sắc</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. UX BUILDER (LIVE SPLIT-VIEW FRONTEND EDITOR) -->
+      <section id="sec-ux-builder" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:#2271B1;"></i> Flatsome UX Builder — Chỉnh Sửa Giao Diện Trực Tiếp</h1>
+          <div style="display:flex; gap:8px;">
+            <button class="wp-btn wp-btn-primary" onclick="saveUxBuilderToFrontend()"><i class="fa-solid fa-floppy-disk"></i> Lưu &amp; Cập Nhật Lên Frontend</button>
+          </div>
+        </div>
+        <div class="ux-builder-split">
+          <div class="ux-panel">
+            <div class="wp-card-header">Cấu trúc giao diện Frontend</div>
+            <div class="wp-card-body" style="display:flex; flex-direction:column; gap:14px;">
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:4px;">1. Header — Tên thương hiệu</label>
+                <input class="wp-input" id="uxSiteTitle" placeholder="Hoa Viếng Blackstones">
+              </div>
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:4px;">Dòng mô tả (Tagline)</label>
+                <input class="wp-input" id="uxSiteTagline" placeholder="Gửi trọn lời tưởng nhớ">
+              </div>
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:4px;">Hotline hiển thị toàn trang</label>
+                <input class="wp-input" id="uxHotline" placeholder="0868 57 67 77">
+              </div>
+              <hr style="border:none; border-top:1px solid #EAECF0;">
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:4px;">2. Hero Banner Slide 1 — Tiêu đề chính</label>
+                <input class="wp-input" id="uxHeroTitle">
+              </div>
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:4px;">Hero Banner — Mô tả phụ</label>
+                <textarea class="wp-textarea" id="uxHeroSub" style="min-height:70px;"></textarea>
+              </div>
+              <hr style="border:none; border-top:1px solid #EAECF0;">
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:8px;">3. Màu thương hiệu (Theme Style)</label>
+                <div style="display:flex; gap:12px;">
+                  <div><small>Màu chính</small><br><input type="color" id="uxPrimaryColor" value="#84384B" style="width:60px; height:32px;"></div>
+                  <div><small>Màu đậm</small><br><input type="color" id="uxPrimaryDark" value="#54202D" style="width:60px; height:32px;"></div>
+                  <div><small>Vàng đồng</small><br><input type="color" id="uxGoldColor" value="#D4AF37" style="width:60px; height:32px;"></div>
+                </div>
+              </div>
+              <hr style="border:none; border-top:1px solid #EAECF0;">
+              <div>
+                <label style="font-weight:700; display:block; margin-bottom:8px;">4. Bật / Tắt từng khối trên Trang Chủ</label>
+                <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                  <label><input type="checkbox" id="visCatIcons" checked> Danh Mục Biểu Tượng (6 Icon)</label>
+                  <label><input type="checkbox" id="visAiBox" checked> Khối Trợ Lý Chọn Hoa AI</label>
+                  <label><input type="checkbox" id="visWhyChoose" checked> Tại Sao Bạn Nên Dùng Dịch Vụ Của Chúng Tôi</label>
+                  <label><input type="checkbox" id="visReviews" checked> Đánh Giá và Lời Cảm Ơn Từ Khách Hàng</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ux-preview-shell">
+            <div class="ux-preview-toolbar">
+              <span><i class="fa-solid fa-eye"></i> Xem trước trực tiếp (Live Frontend)</span>
+              <div style="display:flex; gap:6px;">
+                <select id="uxPreviewPage" onchange="reloadUxPreview()" style="padding:4px 8px; border-radius:4px;">
+                  <option value="/">Trang Chủ (/)</option>
+                  <option value="/danh-muc.html">Danh Mục Mobile (/danh-muc.html)</option>
+                  <option value="/gioi-thieu.html">Giới Thiệu (/gioi-thieu.html)</option>
+                  <option value="/tin-tuc.html">Cẩm Nang SEO (/tin-tuc.html)</option>
+                </select>
+                <button class="wp-btn" onclick="setPreviewWidth('100%')"><i class="fa-solid fa-desktop"></i> Desktop</button>
+                <button class="wp-btn" onclick="setPreviewWidth('390px')"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
+              </div>
+            </div>
+            <iframe id="uxPreviewFrame" class="ux-iframe" src="/"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. POSTS (BÀI VIẾT + RANK MATH SEO) -->
+      <section id="sec-posts" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">Bài viết <button class="wp-btn" onclick="openPostEditor(null)">Thêm Bài Viết</button></h1>
+          <input class="wp-input" id="searchPosts" style="max-width:260px;" placeholder="Tìm kiếm bài viết..." oninput="renderPostsTable()">
+        </div>
+        <div id="postsListWrap">
+          <table class="wp-table">
+            <thead>
+              <tr>
+                <th>Tiêu đề</th>
+                <th style="width:130px;">Tác giả</th>
+                <th style="width:130px;">Danh mục</th>
+                <th style="width:150px;">Thời gian</th>
+                <th style="width:190px;">Chi tiết SEO (Rank Math)</th>
+              </tr>
+            </thead>
+            <tbody id="postsTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- WYSIWYG POST EDITOR + RANK MATH PANEL (2-COL FULL WORDPRESS) -->
+        <div id="postEditorWrap" style="display:none;">
+          <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+            <button class="wp-btn" onclick="closePostEditor()"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách bài viết</button>
+            <a id="postLivePreviewLink" href="/tin-tuc.html" target="_blank" class="wp-btn"><i class="fa-solid fa-eye"></i> Xem bài viết trên web</a>
+          </div>
+          <div class="editor-grid">
+            <div>
+              <input type="hidden" id="editPostId">
+              <input class="wp-input" id="editPostTitle" style="max-width:100%; font-size:20px; font-weight:700; padding:10px 14px; margin-bottom:6px;" placeholder="Nhập tiêu đề bài viết SEO..." oninput="updateLiveSeoScore()">
+              <div style="font-size:12.5px; color:#64748B; margin-bottom:14px;">
+                <strong>Đường dẫn tĩnh:</strong> /article-detail.html?slug=<span id="editPostSlugPreview" style="color:#2563EB; font-weight:600;">bai-viet-moi</span>
+              </div>
+              <div class="wp-card">
+                <div class="wp-card-header">
+                  <span>Nội dung bài viết chuẩn SEO (PHG Floral Editorial)</span>
+                  <button type="button" class="wp-btn" style="padding:4px 10px; font-size:12px;" onclick="pickPostMediaIntoEditor()"><i class="fa-solid fa-photo-film"></i> + Thêm Media vào bài</button>
+                </div>
+                <div class="wp-card-body" style="padding:0;">
+                  <div class="wysiwyg-toolbar" style="border:none; border-bottom:1px solid #EAECF0; border-radius:0;">
+                    <button type="button" onclick="execCmd('bold')"><b>B</b></button>
+                    <button type="button" onclick="execCmd('italic')"><i>I</i></button>
+                    <button type="button" onclick="execCmd('underline')"><u>U</u></button>
+                    <button type="button" onclick="execCmd('formatBlock','H2')">H2</button>
+                    <button type="button" onclick="execCmd('formatBlock','H3')">H3</button>
+                    <button type="button" onclick="execCmd('insertUnorderedList')"><i class="fa-solid fa-list-ul"></i></button>
+                    <button type="button" onclick="execCmd('insertOrderedList')"><i class="fa-solid fa-list-ol"></i></button>
+                    <button type="button" onclick="execCmd('formatBlock','BLOCKQUOTE')"><i class="fa-solid fa-quote-left"></i></button>
+                  </div>
+                  <div id="editPostContent" class="wysiwyg-editor" contenteditable="true" style="border:none; min-height:290px;" oninput="updateLiveSeoScore()"></div>
+                </div>
+              </div>
+
+              <!-- RANK MATH META BOX + LIVE GOOGLE SERP PREVIEW -->
+              <div class="wp-card">
+                <div class="wp-card-header">
+                  <span><i class="fa-solid fa-chart-simple" style="color:#6D28D9;"></i> Rank Math SEO — Chấm Điểm &amp; SERP Preview</span>
+                  <span id="liveSeoBadge" class="rm-badge rm-green">85 / 100</span>
+                </div>
+                <div class="wp-card-body" style="display:grid; gap:12px;">
+                  <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px 14px;">
+                    <div style="font-size:11px; color:#64748B; margin-bottom:4px;">Xem trước Google Search (SERP Snippet)</div>
+                    <div id="serpPostTitle" style="color:#1A0DAB; font-size:16px; font-weight:600; margin-bottom:2px;">Tiêu đề bài viết SEO | Hoa Viếng Blackstones</div>
+                    <div style="color:#006621; font-size:12px; margin-bottom:4px;">https://hoavieng.blackstones.vn/article-detail.html</div>
+                    <div id="serpPostDesc" style="color:#4D5156; font-size:12.5px; line-height:1.45;">Mô tả SEO hấp dẫn giúp tăng tỷ lệ nhấp chuột (CTR)...</div>
+                  </div>
+                  <div>
+                    <label style="font-weight:700; display:block; margin-bottom:4px;">Từ khóa trọng tâm (Focus Keyword)</label>
+                    <input class="wp-input" id="editPostKeyword" style="max-width:100%;" placeholder="VD: ý nghĩa hoa cúc trắng tang lễ" oninput="updateLiveSeoScore()">
+                  </div>
+                  <div>
+                    <label style="font-weight:700; display:block; margin-bottom:4px;">Meta Title</label>
+                    <input class="wp-input" id="editPostMetaTitle" style="max-width:100%;" oninput="updateLiveSeoScore()">
+                  </div>
+                  <div>
+                    <label style="font-weight:700; display:block; margin-bottom:4px;">Meta Description (Đoạn mô tả SEO)</label>
+                    <textarea class="wp-textarea" id="editPostMetaDesc" style="min-height:70px;" oninput="updateLiveSeoScore()"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="wp-card">
+                <div class="wp-card-header">Đăng / Xuất bản</div>
+                <div class="wp-card-body" style="display:flex; flex-direction:column; gap:10px;">
+                  <label><strong>Trạng thái:</strong>
+                    <select class="wp-select" id="editPostStatus"><option value="published">Đã xuất bản</option><option value="draft">Bản nháp</option></select>
+                  </label>
+                  <label><strong>Danh mục bài viết:</strong>
+                    <input class="wp-input" id="editPostCategory" value="Cẩm nang">
+                  </label>
+                  <label><strong>Schema (Rank Math):</strong>
+                    <select class="wp-select" id="editPostSchema"><option value="BlogPosting">Bài viết (BlogPosting)</option><option value="Article">Article</option><option value="NewsArticle">NewsArticle</option></select>
+                  </label>
+                  <button class="wp-btn wp-btn-primary" style="justify-content:center; padding:10px;" onclick="savePost()"><i class="fa-solid fa-cloud-arrow-up"></i> Cập Nhật / Xuất Bản</button>
+                </div>
+              </div>
+
+              <div class="wp-card">
+                <div class="wp-card-header">Ảnh đại diện bài viết</div>
+                <div class="wp-card-body">
+                  <img id="editPostThumbPreview" src="/uploads/sku_vong_hoa.jpg" style="width:100%; height:170px; object-fit:cover; border-radius:8px; border:1px solid #E2E8F0; margin-bottom:8px;">
+                  <input class="wp-input" id="editPostThumb" value="/uploads/sku_vong_hoa.jpg" style="font-size:12px; margin-bottom:8px;" oninput="document.getElementById('editPostThumbPreview').src=this.value">
+                  <button type="button" class="wp-btn" style="width:100%; justify-content:center;" onclick="pickPostFeaturedImage()"><i class="fa-regular fa-image"></i> Chọn từ Thư viện Media</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MEDIA LIBRARY (THƯ VIỆN HÌNH ẢNH) -->
+      <section id="sec-media" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">Thư viện hình ảnh
+            <label class="wp-btn wp-btn-primary" style="cursor:pointer;">
+              <i class="fa-solid fa-upload"></i> Tải tệp lên
+              <input type="file" id="mediaUploadInput" accept="image/*" style="display:none;" onchange="uploadMediaFile(this)">
+            </label>
+          </h1>
+          <input class="wp-input" id="searchMedia" style="max-width:260px;" placeholder="Tìm kiếm tệp ảnh..." oninput="renderMediaGrid()">
+        </div>
+        <div class="media-grid" id="mediaGrid"></div>
+      </section>
+
+      <!-- 5. PAGES (QUẢN TRỊ TRANG) -->
+      <section id="sec-pages" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">Trang <button class="wp-btn" onclick="openPageModal(null)">Thêm Trang</button></h1>
+        </div>
+        <table class="wp-table">
+          <thead>
+            <tr>
+              <th>Tiêu đề trang</th>
+              <th style="width:140px;">Đường dẫn (Slug)</th>
+              <th style="width:120px;">Tác giả</th>
+              <th style="width:140px;">Cập nhật</th>
+              <th style="width:190px;">Chi tiết SEO</th>
+            </tr>
+          </thead>
+          <tbody id="pagesTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 6. UX BLOCKS -->
+      <section id="sec-ux-blocks" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">UX Blocks <button class="wp-btn" onclick="openBlockModal(null)">Add Block</button></h1>
+        </div>
+        <table class="wp-table">
+          <thead>
+            <tr>
+              <th>Tiêu đề khối (Title)</th>
+              <th>Shortcode</th>
+              <th style="width:140px;">Vị trí trang</th>
+              <th style="width:110px;">Hiển thị</th>
+              <th style="width:140px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="blocksTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 7. COMMENTS / REVIEWS (DUYỆT / TỪ CHỐI / PHẢN HỒI) -->
+      <section id="sec-comments" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">Bình luận &amp; Đánh giá từ khách hàng</h1>
+          <div style="display:flex; gap:6px;" id="commentFilterBtns">
+            <button class="wp-btn wp-btn-primary" onclick="filterComments('all', this)">Tất cả</button>
+            <button class="wp-btn" onclick="filterComments('pending', this)">Chờ duyệt</button>
+            <button class="wp-btn" onclick="filterComments('approved', this)">Đã duyệt</button>
+            <button class="wp-btn" onclick="filterComments('rejected', this)">Đã từ chối</button>
+          </div>
+        </div>
+        <table class="wp-table">
+          <thead>
+            <tr>
+              <th style="width:170px;">Khách hàng</th>
+              <th>Nội dung bình luận &amp; Phản hồi Shop</th>
+              <th style="width:90px;">Sao</th>
+              <th style="width:120px;">Trạng thái</th>
+              <th style="width:240px;">Kiểm duyệt (Duyệt / Từ chối)</th>
+            </tr>
+          </thead>
+          <tbody id="commentsTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 8. PRODUCTS & CATEGORIES (FULL WORDPRESS / WOOCOMMERCE EDITOR) -->
+      <section id="sec-products" class="wp-section">
+        <div id="productsListContainer">
+          <div class="wp-page-head">
+            <div>
+              <h1 class="wp-page-title"><i class="fa-solid fa-box-open" style="color:#2563EB;"></i> Quản Lý Danh Mục Mẫu Hoa, Sale &amp; Hiển Thị</h1>
+              <div style="font-size:12.5px; color:#64748B; margin-top:2px;">Bật/tắt nhanh sản phẩm Đang Sale, Đặt nhiều nhất (Trang chủ) &amp; Trạng thái hiển thị</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="wp-btn" style="background:#EA580C; color:#FFF; border-color:#EA580C;" onclick="openBestsellerModal()"><i class="fa-solid fa-fire"></i> Chọn Mẫu Đặt Nhiều Nhất (<span id="cntBestsellerBtn">0</span>)</button>
+              <button class="wp-btn wp-btn-primary" onclick="openProductEditorFull(null)"><i class="fa-solid fa-plus"></i> Thêm Mẫu Hoa Mới</button>
+            </div>
+          </div>
+
+          <!-- Filter Pills Bar giống ảnh mẫu -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div id="prodFilterPills" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+            <input class="wp-input" id="searchProducts" style="max-width:250px;" placeholder="Tìm theo tên hoặc mã SKU..." oninput="renderProductsTable()">
+          </div>
+
+          <div class="wp-card" style="display:none;"><div id="categoriesPillsWrap"></div></div>
+          <table class="wp-table">
+            <thead>
+              <tr>
+                <th style="width:58px;">Ảnh</th>
+                <th style="width:85px;">SKU</th>
+                <th>Tên mẫu hoa</th>
+                <th style="width:110px;">Danh mục</th>
+                <th style="width:130px;">Giá bán / Cốt</th>
+                <th style="width:120px;">🔥 Đặt nhiều nhất</th>
+                <th style="width:110px;">🏷️ Đang Sale</th>
+                <th style="width:105px;">Trạng thái</th>
+                <th style="width:110px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- FULL-PAGE 2-COLUMN WORDPRESS / WOOCOMMERCE PRODUCT EDITOR -->
+        <div id="productFullEditor" style="display:none;">
+          <div class="wp-page-head">
+            <h1 class="wp-page-title" id="prodEditorHeading">Chỉnh sửa sản phẩm</h1>
+            <div style="display:flex; gap:8px;">
+              <button class="wp-btn" onclick="closeProductEditorFull()"><i class="fa-solid fa-arrow-left"></i> Quay lại danh sách</button>
+              <a id="prodLivePreviewBtn" href="/product-detail.html?id=5" target="_blank" class="wp-btn"><i class="fa-solid fa-eye"></i> Xem trang sản phẩm</a>
+            </div>
+          </div>
+
+          <input type="hidden" id="wpProdId">
+          <div class="editor-grid">
+            <!-- LEFT MAIN COLUMN -->
+            <div>
+              <!-- Title & Permalink -->
+              <input class="wp-input" id="wpProdName" style="max-width:100%; font-size:20px; font-weight:700; padding:10px 14px; margin-bottom:6px;" placeholder="Tên sản phẩm (VD: Kệ Hoa Viếng 2 Tầng Lan Trắng Cao Cấp)" oninput="updateProdSeoLive()">
+              <div style="font-size:12.5px; color:#50575E; margin-bottom:16px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong>Đường dẫn tĩnh:</strong>
+                <span>/product-detail.html?slug=</span>
+                <input class="wp-input" id="wpProdSlug" style="max-width:220px; padding:3px 8px; font-size:12px;">
+              </div>
+
+              <!-- Full Product Description (WYSIWYG) -->
+              <div class="wp-card">
+                <div class="wp-card-header">
+                  <span>Mô tả chi tiết sản phẩm (Nội dung bài sản phẩm)</span>
+                  <button type="button" class="wp-btn" style="padding:4px 10px; font-size:12px;" onclick="pickProdMediaIntoEditor()"><i class="fa-solid fa-photo-film"></i> + Thêm Media vào bài</button>
+                </div>
+                <div class="wp-card-body" style="padding:0;">
+                  <div class="wysiwyg-toolbar" style="border:none; border-bottom:1px solid #EAECF0; border-radius:0;">
+                    <button type="button" onclick="prodExecCmd('bold')"><b>B</b></button>
+                    <button type="button" onclick="prodExecCmd('italic')"><i>I</i></button>
+                    <button type="button" onclick="prodExecCmd('underline')"><u>U</u></button>
+                    <button type="button" onclick="prodExecCmd('formatBlock','H2')">H2</button>
+                    <button type="button" onclick="prodExecCmd('formatBlock','H3')">H3</button>
+                    <button type="button" onclick="prodExecCmd('insertUnorderedList')"><i class="fa-solid fa-list-ul"></i></button>
+                    <button type="button" onclick="prodExecCmd('insertOrderedList')"><i class="fa-solid fa-list-ol"></i></button>
+                    <button type="button" onclick="prodExecCmd('formatBlock','BLOCKQUOTE')"><i class="fa-solid fa-quote-left"></i></button>
+                  </div>
+                  <div id="wpProdDescEditor" class="wysiwyg-editor" contenteditable="true" style="border:none; min-height:240px;" oninput="updateProdSeoLive()"></div>
+                </div>
+              </div>
+
+              <!-- WooCommerce Product Data Meta Box (Tabbed) -->
+              <div class="wp-card">
+                <div class="wp-card-header">
+                  <span><i class="fa-solid fa-cubes" style="color:#2271B1;"></i> Dữ liệu sản phẩm (WooCommerce — Sản phẩm đơn giản)</span>
+                </div>
+                <div style="display:grid; grid-template-columns:190px 1fr; min-height:230px;">
+                  <div style="background:#FAFAFA; border-right:1px solid #EAECF0; padding:6px 0;" id="wooDataTabs">
+                    <div class="woo-tab active" onclick="switchWooTab('general', this)" style="padding:10px 14px; cursor:pointer; font-weight:700; border-left:3px solid #2271B1; background:#FFF; color:#2271B1;"><i class="fa-solid fa-wrench"></i> Chung (Giá bán)</div>
+                    <div class="woo-tab" onclick="switchWooTab('inventory', this)" style="padding:10px 14px; cursor:pointer; font-weight:600; color:#50575E;"><i class="fa-solid fa-boxes-stacked"></i> Kiểm kê kho (SKU)</div>
+                    <div class="woo-tab" onclick="switchWooTab('specs', this)" style="padding:10px 14px; cursor:pointer; font-weight:600; color:#50575E;"><i class="fa-solid fa-spa"></i> Thông số hoa viếng</div>
+                    <div class="woo-tab" onclick="switchWooTab('advanced', this)" style="padding:10px 14px; cursor:pointer; font-weight:600; color:#50575E;"><i class="fa-solid fa-star"></i> Nổi bật &amp; Hiển thị</div>
+                  </div>
+                  <div style="padding:16px 20px;">
+                    <div id="wooPane-general" class="woo-pane">
+                      <table class="wp-form-table">
+                        <tr><th style="width:160px;">Giá thường (VNĐ)</th><td><input type="number" class="wp-input" id="wpProdOrigPrice" oninput="calcProdDiscountHint()"></td></tr>
+                        <tr><th>Giá khuyến mãi (VNĐ)</th><td><input type="number" class="wp-input" id="wpProdPrice" oninput="calcProdDiscountHint()"><div id="wpProdDiscountHint" style="font-size:12px; color:#16A34A; font-weight:700; margin-top:4px;"></div></td></tr>
+                        <tr><th>Giá vốn COGS (Nội bộ)</th><td><input type="number" class="wp-input" id="wpProdCostPrice"></td></tr>
+                      </table>
+                    </div>
+                    <div id="wooPane-inventory" class="woo-pane" style="display:none;">
+                      <table class="wp-form-table">
+                        <tr><th style="width:160px;">Mã sản phẩm (SKU)</th><td><input class="wp-input" id="wpProdSku" placeholder="VD: KH-202"></td></tr>
+                        <tr><th>Số lượng tồn kho</th><td><input type="number" class="wp-input" id="wpProdStock" value="50"></td></tr>
+                        <tr><th>Lượt đã đặt (Hiển thị)</th><td><input type="number" class="wp-input" id="wpProdOrders" value="120"></td></tr>
+                      </table>
+                    </div>
+                    <div id="wooPane-specs" class="woo-pane" style="display:none;">
+                      <table class="wp-form-table">
+                        <tr><th style="width:180px;">Hoa chủ đạo / Thành phần</th><td><input class="wp-input" id="wpProdFlowers" placeholder="VD: Lan Hồ Điệp trắng, Hoa ly, Cúc mẫu đơn"></td></tr>
+                        <tr><th>Kích thước tiêu chuẩn</th><td><input class="wp-input" id="wpProdDims" placeholder="VD: Cao ~180cm - Rộng ~90cm (Chân gỗ / khung sắt tĩnh điện)"></td></tr>
+                        <tr><th>Phù hợp nghi thức</th><td><select class="wp-select" id="wpProdReligion"><option value="all">Phù hợp mọi nghi thức (Phật Giáo, Công Giáo, Truyền thống)</option><option value="phatgiao">Tang lễ Phật Giáo</option><option value="conggiao">Tang lễ Công Giáo</option><option value="chung">Trang trọng hiện đại</option></select></td></tr>
+                        <tr><th>Phong cách cắm</th><td><select class="wp-select" id="wpProdStyle"><option value="hien-dai">Hiện đại</option><option value="truyen-thong">Truyền thống</option></select></td></tr>
+                        <tr><th>Độ tươi bền hoa</th><td><input class="wp-input" id="wpProdFreshness" placeholder="VD: Cam kết giữ tươi trang trọng từ 3 đến 5 ngày trong tang lễ"></td></tr>
+                        <tr><th>Thời gian hoàn thiện</th><td><input class="wp-input" id="wpProdPrepTime" placeholder="VD: 45 – 60 phút cắm hoa và chụp ảnh duyệt trước khi xuất xưởng"></td></tr>
+                        <tr><th>Bảo hành &amp; Đối soát</th><td><input class="wp-input" id="wpProdWarranty" placeholder="VD: Chụp ảnh QC 2 chiều trước khi đi và khi bàn giao tại tang lễ"></td></tr>
+                      </table>
+                    </div>
+                    <div id="wooPane-advanced" class="woo-pane" style="display:none;">
+                      <div style="display:flex; flex-direction:column; gap:12px; padding-top:6px;">
+                        <label><input type="checkbox" id="wpProdBestseller"> <strong>Sản phẩm Bán chạy (Hiện ở khối Best-Sellers Trang Chủ)</strong></label>
+                        <label><input type="checkbox" id="wpProdFeatured"> <strong>Sản phẩm Nổi bật / Khuyến mãi</strong></label>
+                        <label><input type="checkbox" id="wpProdActive" checked> <strong>Đang kinh doanh (Hiển thị công khai trên cửa hàng)</strong></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Short Description -->
+              <div class="wp-card">
+                <div class="wp-card-header">Mô tả ngắn của sản phẩm (Hiển thị cạnh giá bán)</div>
+                <div class="wp-card-body">
+                  <textarea class="wp-textarea" id="wpProdShortDesc" style="min-height:85px;" placeholder="Tóm tắt ngắn gọn nổi bật về mẫu hoa, thời gian giao hỏa tốc, tặng kèm băng rôn..." oninput="updateProdSeoLive()"></textarea>
+                </div>
+              </div>
+
+              <!-- Rank Math SEO Meta Box for Product -->
+              <div class="wp-card">
+                <div class="wp-card-header">
+                  <span><i class="fa-solid fa-chart-simple" style="color:#6D28D9;"></i> Rank Math SEO — Tối ưu hóa Trang Sản Phẩm</span>
+                  <span id="wpProdSeoBadge" class="rm-badge rm-green">86 / 100</span>
+                </div>
+                <div class="wp-card-body">
+                  <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:12px 14px; margin-bottom:14px;">
+                    <div style="font-size:11px; color:#64748B; margin-bottom:4px;">Xem trước kết quả Google (SERP Preview)</div>
+                    <div id="serpProdTitle" style="color:#1A0DAB; font-size:16px; font-weight:600; margin-bottom:2px;">Kệ Hoa Viếng 2 Tầng Lan Trắng Cao Cấp | Hoa Viếng Blackstones</div>
+                    <div style="color:#006621; font-size:12px; margin-bottom:4px;">https://hoavieng.blackstones.vn/product-detail.html</div>
+                    <div id="serpProdDesc" style="color:#4D5156; font-size:12.5px; line-height:1.45;">Đặt hoa viếng giao hỏa tốc 90–120 phút toàn TP.HCM...</div>
+                  </div>
+                  <table class="wp-form-table">
+                    <tr><th style="width:170px;">Từ khóa trọng tâm</th><td><input class="wp-input" id="wpProdSeoKw" style="max-width:100%;" placeholder="VD: kệ hoa viếng 2 tầng lan trắng" oninput="updateProdSeoLive()"></td></tr>
+                    <tr><th>Meta Title</th><td><input class="wp-input" id="wpProdMetaTitle" style="max-width:100%;" oninput="updateProdSeoLive()"></td></tr>
+                    <tr><th>Meta Description</th><td><textarea class="wp-textarea" id="wpProdMetaDesc" style="min-height:65px;" oninput="updateProdSeoLive()"></textarea></td></tr>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT WORDPRESS SIDEBAR COLUMN -->
+            <div>
+              <!-- Publish Box -->
+              <div class="wp-card">
+                <div class="wp-card-header">Đăng / Xuất bản</div>
+                <div class="wp-card-body" style="display:flex; flex-direction:column; gap:10px; font-size:12.5px;">
+                  <div><i class="fa-solid fa-key" style="color:#64748B; width:16px;"></i> Trạng thái: <strong>Đã xuất bản</strong></div>
+                  <div><i class="fa-solid fa-eye" style="color:#64748B; width:16px;"></i> Hiển thị: <strong>Công khai</strong></div>
+                  <div><i class="fa-solid fa-chart-line" style="color:#16A34A; width:16px;"></i> Rank Math SEO: <strong id="wpProdSeoSideText" style="color:#16A34A;">86 / 100</strong></div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #EAECF0; margin-top:4px;">
+                    <button type="button" class="wp-btn wp-btn-danger" id="btnDelFullProd" onclick="deleteFullProduct()" style="padding:6px 10px; font-size:12px;">Bỏ vào thùng rác</button>
+                    <button type="button" class="wp-btn wp-btn-primary" onclick="saveProductEditorFull()" style="padding:8px 16px;">Cập nhật</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Categories Box -->
+              <div class="wp-card">
+                <div class="wp-card-header">Danh mục sản phẩm</div>
+                <div class="wp-card-body">
+                  <div id="wpProdCatRadios" style="display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto; margin-bottom:10px;"></div>
+                  <button type="button" class="wp-btn" style="font-size:12px; width:100%; justify-content:center;" onclick="addNewCategory()">+ Thêm danh mục mới</button>
+                </div>
+              </div>
+
+              <!-- Featured Product Image Box -->
+              <div class="wp-card">
+                <div class="wp-card-header">Ảnh đại diện sản phẩm</div>
+                <div class="wp-card-body">
+                  <img id="wpProdImgPreview" src="/uploads/sku_vong_hoa.jpg" style="width:100%; height:190px; object-fit:cover; border-radius:6px; border:1px solid #EAECF0; margin-bottom:10px;">
+                  <input class="wp-input" id="wpProdImgUrl" style="font-size:12px; margin-bottom:8px;" oninput="document.getElementById('wpProdImgPreview').src=this.value">
+                  <button type="button" class="wp-btn" style="width:100%; justify-content:center;" onclick="pickProdFeaturedImage()"><i class="fa-regular fa-image"></i> Chọn ảnh từ Thư viện</button>
+                </div>
+              </div>
+
+              <!-- Product Gallery Box -->
+              <div class="wp-card">
+                <div class="wp-card-header">Album ảnh sản phẩm (Gallery)</div>
+                <div class="wp-card-body">
+                  <div id="wpProdGalleryGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:10px;"></div>
+                  <button type="button" class="wp-btn" style="width:100%; justify-content:center; font-size:12px;" onclick="addProdGalleryImage()"><i class="fa-solid fa-plus"></i> Thêm ảnh thư viện sản phẩm</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. RANK MATH SEO MODULES -->
+      <section id="sec-rank-math" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-chart-simple" style="color:#6D28D9;"></i> Rank Math SEO <span class="rm-badge" style="background:#16A34A; font-size:11px;">PRO READY</span></h1>
+          <button class="wp-btn wp-btn-primary" onclick="saveRankMathSettings()"><i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình SEO</button>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-header">Tiêu đề &amp; Mô tả Meta mặc định của Website</div>
+          <div class="wp-card-body">
+            <table class="wp-form-table">
+              <tr><th>Tiêu đề SEO Trang Chủ</th><td><input class="wp-input" id="rmHomeTitle" style="max-width:600px;"></td></tr>
+              <tr><th>Mô tả SEO (Meta Desc)</th><td><textarea class="wp-textarea" id="rmHomeDesc" style="max-width:600px; min-height:70px;"></textarea></td></tr>
+              <tr><th>Schema mặc định</th><td><select class="wp-select" id="rmDefaultSchema"><option value="Article">Article</option><option value="BlogPosting">BlogPosting</option><option value="Product">Product</option><option value="LocalBusiness">LocalBusiness</option></select></td></tr>
+            </table>
+          </div>
+        </div>
+        <h3 style="margin:18px 0 12px; font-size:15px;">Tiện ích mở rộng (SEO Modules)</h3>
+        <div class="rm-modules-grid" id="rmModulesGrid"></div>
+      </section>
+
+      <!-- 10. GENERAL SETTINGS (CÀI ĐẶT TỔNG QUAN WORDPRESS) -->
+      <section id="sec-settings" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title">Cài đặt tổng quan</h1>
+          <button class="wp-btn wp-btn-primary" onclick="saveGeneralSettings()"><i class="fa-solid fa-floppy-disk"></i> Lưu Thay Đổi</button>
+        </div>
+        <div class="wp-card">
+          <div class="wp-card-body">
+            <table class="wp-form-table">
+              <tr><th>Tên trang web</th><td><input class="wp-input" id="setSiteTitle"></td></tr>
+              <tr><th>Dòng mô tả (Tagline)</th><td><input class="wp-input" id="setSiteTagline"><div style="font-size:12px; color:#64748B; margin-top:4px;">Hiển thị ngay dưới tên thương hiệu ở Header và tiêu đề tab trình duyệt.</div></td></tr>
+              <tr>
+                <th>Biểu tượng trang web (Site Icon)</th>
+                <td>
+                  <div style="display:flex; align-items:center; gap:14px; margin-bottom:8px;">
+                    <img id="setSiteIconPreview" src="/uploads/sku_vong_hoa.jpg" style="width:56px; height:56px; object-fit:cover; border-radius:8px; border:1px solid #C3C4C7;">
+                    <input class="wp-input" id="setSiteIcon" style="max-width:340px;" oninput="document.getElementById('setSiteIconPreview').src=this.value">
+                  </div>
+                </td>
+              </tr>
+              <tr><th>Địa chỉ trang web (URL)</th><td><input class="wp-input" id="setSiteUrl"></td></tr>
+              <tr><th>Email quản trị</th><td><input class="wp-input" id="setAdminEmail"></td></tr>
+              <tr><th>Hotline 24/7</th><td><input class="wp-input" id="setHotline"></td></tr>
+              <tr><th>Địa chỉ Showroom</th><td><input class="wp-input" id="setAddress" style="max-width:560px;"></td></tr>
+              <tr><th>Ngôn ngữ (Site Language)</th><td><select class="wp-select" id="setLanguage"><option value="vi">Tiếng Việt</option><option value="en">English (US)</option></select></td></tr>
+              <tr><th>Vai trò mặc định</th><td><select class="wp-select" id="setDefaultRole"><option value="editor">Biên tập viên (Editor)</option><option value="web_admin">Quản trị Website (Web-Admin)</option><option value="crm_admin">Quản trị Đơn hàng (CRM-Admin)</option></select></td></tr>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. USERS & RBAC (CHI TIẾT 12 PHÂN HỆ + AUDIT TRAIL GIỐNG ẢNH MẪU) -->
+      <section id="sec-users" class="wp-section">
+        <div class="wp-page-head">
+          <div>
+            <h1 class="wp-page-title"><i class="fa-solid fa-users-gear" style="color:#2563EB;"></i> Phân Quyền Vai Trò (RBAC) &amp; Quản Trị Nhân Sự</h1>
+            <div style="font-size:12.5px; color:#64748B; margin-top:2px;">Phân quyền chi tiết tới từng phân hệ hoạt động với 4 mức độ tiếp cận (Toàn quyền / Chỉnh sửa / Chỉ xem / Khóa)</div>
+          </div>
+          <button class="wp-btn wp-btn-primary" onclick="openUserRbacModal(null)"><i class="fa-solid fa-user-plus"></i> Thêm Người Dùng Mới</button>
+        </div>
+
+        <div class="kpi-grid" id="rbacKpiCards"></div>
+
+        <table class="wp-table" style="margin-bottom:22px;">
+          <thead>
+            <tr>
+              <th>Nhân sự &amp; Liên hệ</th>
+              <th style="width:155px;">Vai trò hệ thống</th>
+              <th style="width:120px;">Trạng thái</th>
+              <th>Ma trận phân quyền (12 Phân hệ)</th>
+              <th style="width:190px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+
+        <!-- NHẬT KÝ THAO TÁC & LƯU VẾT HỆ THỐNG (AUDIT TRAIL) -->
+        <div class="wp-card">
+          <div class="wp-card-header">
+            <span><i class="fa-solid fa-clock-rotate-left" style="color:#2563EB;"></i> Nhật Ký Thao Tác &amp; Lưu Vết Hệ Thống (Audit Trail)</span>
+            <button class="wp-btn" style="padding:5px 10px; font-size:12px;" onclick="loadAuditLogs()"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+          </div>
+          <div class="wp-card-body" style="padding:0;">
+            <table class="wp-table" style="border:none; box-shadow:none;">
+              <thead><tr><th style="width:160px;">Nhân sự thao tác</th><th style="width:190px;">Hành động</th><th>Chi tiết thao tác / Dữ liệu thay đổi</th><th style="width:155px;">Thời gian</th></tr></thead>
+              <tbody id="auditLogsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 20. CHATBOT AI TỰ ĐỘNG HÓA 2 CẤP (CẤP 1 KỊCH BẢN + CẤP 2 AI TRI THỨC / GEMINI) -->
+      <section id="sec-chatbot-ai" class="wp-section">
+        <div class="wp-page-head">
+          <div>
+            <h1 class="wp-page-title"><i class="fa-solid fa-robot" style="color:#2563EB;"></i> Chatbot AI Tự Động Hóa 2 Cấp</h1>
+            <div style="font-size:12.5px; color:#64748B; margin-top:2px;">Cấp 1: Trả lời tức thì theo kịch bản &amp; từ khóa có sẵn • Cấp 2: AI tự tổng hợp câu trả lời từ Cơ sở tri thức đào tạo &amp; dữ liệu 40+ SKU thật</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="botSubTabs">
+            <button class="wp-btn wp-btn-primary" onclick="switchBotTab('tier1', this)">1. Kịch bản (Cấp 1)</button>
+            <button class="wp-btn" onclick="switchBotTab('tier2', this)">2. Đào tạo AI (Cấp 2)</button>
+            <button class="wp-btn" onclick="switchBotTab('test', this)">3. Test Chatbot Live</button>
+            <button class="wp-btn" onclick="switchBotTab('logs', this)">4. Lịch sử Hội thoại</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: CẤP 1 — KỊCH BẢN & MẪU CÂU -->
+        <div id="botPane-tier1" class="bot-pane">
+          <div class="wp-card">
+            <div class="wp-card-header">
+              <span>Cấp 1 — Bộ Kịch Bản &amp; Mẫu Câu Trả Lời Tức Thì (0ms)</span>
+              <button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openScriptModal()"><i class="fa-solid fa-plus"></i> Thêm Kịch Bản Mới</button>
+            </div>
+            <div class="wp-card-body" style="padding:0;">
+              <table class="wp-table" style="border:none; box-shadow:none;">
+                <thead><tr><th style="width:190px;">Ý định (Intent)</th><th style="width:220px;">Từ khóa nhận diện</th><th>Câu trả lời mẫu</th><th style="width:90px;">Xóa</th></tr></thead>
+                <tbody id="botScriptsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CẤP 2 — CƠ SỞ TRI THỨC ĐÀO TẠO & CẤU HÌNH AI -->
+        <div id="botPane-tier2" class="bot-pane" style="display:none;">
+          <div style="display:grid; grid-template-columns:1fr 1.35fr; gap:18px; align-items:start;">
+            <div class="wp-card">
+              <div class="wp-card-header"><span>Cấu Hình Động Cơ AI Cấp 2</span></div>
+              <div class="wp-card-body" style="display:grid; gap:12px;">
+                <label style="font-weight:600;"><input type="checkbox" id="botTier1On" checked> Bật Cấp 1 (Ưu tiên khớp kịch bản mẫu trước)</label>
+                <label style="font-weight:600;"><input type="checkbox" id="botTier2On" checked> Bật Cấp 2 (AI tự trả lời khi câu hỏi ngoài kịch bản)</label>
+                <div>
+                  <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Gemini API Key (Tùy chọn — Để trống dùng Smart Local RAG miễn phí)</label>
+                  <input type="password" class="wp-input" id="botGeminiKey" style="max-width:100%;" placeholder="AIzaSy... (hoặc đặt biến GEMINI_API_KEY trên Render)">
+                </div>
+                <div>
+                  <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Model AI</label>
+                  <select class="wp-select" id="botGeminiModel" style="max-width:100%;">
+                    <option value="gemini-2.5-flash">Gemini 2.5 Flash (Nhanh &amp; Tiết kiệm)</option>
+                    <option value="gemini-2.5-pro">Gemini 2.5 Pro (Tư vấn chuyên sâu)</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Vai trò &amp; Giọng điệu AI (System Persona)</label>
+                  <textarea class="wp-textarea" id="botPersona" style="min-height:95px;"></textarea>
+                </div>
+                <button class="wp-btn wp-btn-primary" onclick="saveChatbotConfig()"><i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình AI 2 Cấp</button>
+              </div>
+            </div>
+
+            <div class="wp-card">
+              <div class="wp-card-header">
+                <span>Cơ Sở Dữ Liệu Đào Tạo AI (Knowledge Base RAG)</span>
+                <button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openKbModal()"><i class="fa-solid fa-plus"></i> Thêm Tài Liệu Đào Tạo</button>
+              </div>
+              <div class="wp-card-body" id="botKbList" style="display:grid; gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: LIVE CHATBOT TESTER -->
+        <div id="botPane-test" class="bot-pane" style="display:none;">
+          <div class="wp-card" style="max-width:780px;">
+            <div class="wp-card-header">
+              <span><i class="fa-solid fa-flask" style="color:#2563EB;"></i> Thử Nghiệm Chatbot AI 2 Cấp Trực Tiếp</span>
+              <span style="font-size:12px; color:#64748B;">Tự động hiển thị rõ nhãn Cấp 1 hay Cấp 2 trả lời</span>
+            </div>
+            <div class="wp-card-body">
+              <div id="botTestFeed" style="height:320px; overflow-y:auto; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+                <div style="background:#EFF6FF; color:#1E3A8A; padding:10px 14px; border-radius:10px; max-width:85%; font-size:13px;">
+                  Xin chào! Hãy nhập thử câu hỏi (VD: <em>"Xuất hóa đơn VAT được không?"</em> để test <strong>Cấp 1</strong>, hoặc <em>"Tư vấn giúp tôi kệ lan hồ điệp trắng đi viếng đối tác"</em> để test <strong>Cấp 2 AI Tri thức</strong>).
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <input class="wp-input" id="botTestInput" style="max-width:100%; flex:1;" placeholder="Nhập câu hỏi kiểm thử của khách hàng..." onkeydown="if(event.key==='Enter') sendBotTest()">
+                <button class="wp-btn wp-btn-primary" onclick="sendBotTest()"><i class="fa-solid fa-paper-plane"></i> Gửi Test</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: CONVERSATION LOGS -->
+        <div id="botPane-logs" class="bot-pane" style="display:none;">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Lịch Sử Hội Thoại Chatbot Khách Hàng</span><button class="wp-btn" style="padding:5px 10px; font-size:12px;" onclick="loadChatbotAll()">Làm mới</button></div>
+            <div class="wp-card-body" style="padding:0;">
+              <table class="wp-table" style="border:none; box-shadow:none;">
+                <thead><tr><th style="width:220px;">Câu hỏi khách hàng</th><th>Phản hồi của Bot</th><th style="width:150px;">Cấp xử lý</th><th style="width:130px;">Thời gian</th></tr></thead>
+                <tbody id="botLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 21. DẢI BĂNG, NHÀ TANG LỄ, BANNER CHIẾN DỊCH, ẢNH THẬT & TRỰC BAN -->
+      <section id="sec-funeral-cms" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-ribbon" style="color:#2563EB;"></i> Quản Trị Nghiệp Vụ Hoa Viếng (Dải Băng, Nhà Tang Lễ, Banner &amp; Ảnh Thật)</h1>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;" id="funSubTabs">
+            <button class="wp-btn wp-btn-primary" onclick="switchFunTab('ribbons', this)">Câu Dải Băng</button>
+            <button class="wp-btn" onclick="switchFunTab('venues', this)">Nhà Tang Lễ TP.HCM</button>
+            <button class="wp-btn" onclick="switchFunTab('banners', this)">Banner Chiến Dịch</button>
+            <button class="wp-btn" onclick="switchFunTab('gallery', this)">Ảnh Giao Thực Tế</button>
+            <button class="wp-btn" onclick="switchFunTab('opmode', this)">Trực Ban &amp; Thời Tiết</button>
+          </div>
+        </div>
+
+        <div id="funPane-ribbons" class="fun-pane">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Thư Viện Mẫu Câu Chữ Dải Băng Viếng</span><button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openRibbonModal()">+ Thêm Câu Viếng</button></div>
+            <div class="wp-card-body" style="padding:0;">
+              <table class="wp-table" style="border:none;"><thead><tr><th style="width:200px;">Nhóm đối tượng</th><th>Nội dung câu viếng chuẩn mực</th><th style="width:120px;">Nghi thức</th><th style="width:80px;">Xóa</th></tr></thead><tbody id="ribbonsBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div id="funPane-venues" class="fun-pane" style="display:none;">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Danh Sách Nhà Tang Lễ &amp; Chùa TP.HCM (Đồng bộ Checkout)</span><button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openVenueModal()">+ Thêm Địa Điểm</button></div>
+            <div class="wp-card-body" style="padding:0;">
+              <table class="wp-table" style="border:none;"><thead><tr><th>Tên Nhà Tang Lễ / Chùa</th><th>Địa chỉ</th><th style="width:110px;">Giao nhanh</th><th style="width:110px;">Phụ phí</th><th style="width:80px;">Xóa</th></tr></thead><tbody id="venuesBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div id="funPane-banners" class="fun-pane" style="display:none;">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Banner Khuyến Mãi &amp; Chiến Dịch Theo Lịch (Desktop / Mobile)</span><button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openBannerModal()">+ Tạo Chiến Dịch</button></div>
+            <div class="wp-card-body" style="padding:0;">
+              <table class="wp-table" style="border:none;"><thead><tr><th style="width:76px;">Ảnh</th><th>Tiêu đề chiến dịch</th><th style="width:190px;">Lịch chạy</th><th style="width:100px;">Trạng thái</th><th style="width:130px;">Thao tác</th></tr></thead><tbody id="bannersBody"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <div id="funPane-gallery" class="fun-pane" style="display:none;">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Thư Viện Ảnh Giao Hoa Thực Tế Tại Nhà Tang Lễ</span><button class="wp-btn wp-btn-primary" style="padding:6px 12px; font-size:12px;" onclick="openDeliveryPhotoModal()">+ Thêm Ảnh Thực Tế</button></div>
+            <div class="wp-card-body"><div class="media-grid" id="deliveryGalleryGrid"></div></div>
+          </div>
+        </div>
+
+        <div id="funPane-opmode" class="fun-pane" style="display:none;">
+          <div class="wp-card">
+            <div class="wp-card-header"><span>Chế Độ Trực Ban Đêm, Thời Tiết &amp; Thanh Thông Báo Khẩn Frontend</span><button class="wp-btn wp-btn-primary" style="padding:6px 14px; font-size:12.5px;" onclick="saveOperatingMode()">Lưu &amp; Áp Dụng Ngay</button></div>
+            <div class="wp-card-body" style="display:grid; gap:14px;">
+              <label style="font-weight:700;"><input type="checkbox" id="opNightShift"> 🌙 Bật chế độ Trực ban đêm (Hiển thị thông báo giao đơn sáng sớm)</label>
+              <label style="font-weight:700;"><input type="checkbox" id="opWeather"> 🌧️ Bật cảnh báo Mưa bão / Cao điểm (Tự động báo thời gian giao 120 phút)</label>
+              <label style="font-weight:700;"><input type="checkbox" id="opHoliday"> 🗓️ Bật thông báo Lịch trực Lễ / Tết</label>
+              <div><label style="font-weight:700; display:block; margin-bottom:4px;">Nội dung thanh thông báo hiển thị đầu website (Để trống nếu không hiện)</label><input class="wp-input" id="opBannerText" style="max-width:650px;" placeholder="VD: Trực ban 24/7 — Do thời tiết mưa lớn, thời gian giao hoa có thể kéo dài thêm 15–20 phút."></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 22. SEO AUDIT, ROBOTS.TXT, BULK CSV & REVISIONS ROLLBACK -->
+      <section id="sec-seo-ops" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-magnifying-glass-chart" style="color:#2563EB;"></i> Quét Lỗi SEO, Robots.txt, Nhập/Xuất CSV &amp; Khôi Phục Phiên Bản</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;">
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header"><span><i class="fa-solid fa-robot" style="color:#16A34A;"></i> Chỉnh Sửa /robots.txt Chuẩn SEO</span><button class="wp-btn wp-btn-primary" style="padding:5px 12px; font-size:12px;" onclick="saveRobotsTxt()">Lưu robots.txt</button></div>
+            <div class="wp-card-body">
+              <textarea class="wp-textarea" id="robotsTxtBox" style="font-family:monospace; min-height:130px;"></textarea>
+              <a href="/robots.txt" target="_blank" style="display:inline-block; margin-top:8px; font-size:12px; color:#2563EB; font-weight:700;">Xem /robots.txt trực tiếp &rarr;</a>
+            </div>
+          </div>
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header"><span><i class="fa-solid fa-file-csv" style="color:#2563EB;"></i> Nhập / Xuất Hàng Loạt Sản Phẩm (CSV / Excel)</span></div>
+            <div class="wp-card-body" style="display:grid; gap:12px;">
+              <p style="font-size:12.5px; color:#475569;">Tải toàn bộ 40+ SKU ra file CSV để cập nhật giá bán / giá sale hàng loạt trên Excel, sau đó tải ngược lại chỉ với 1 chạm.</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="/api/cms/products/export-csv" class="wp-btn wp-btn-primary"><i class="fa-solid fa-download"></i> Xuất Toàn Bộ SKU (.CSV)</a>
+                <label class="wp-btn" style="cursor:pointer;"><i class="fa-solid fa-upload"></i> Nhập File CSV Cập Nhật Giá<input type="file" accept=".csv" style="display:none;" onchange="importProductsCsv(this)"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO HEALTH AUDIT -->
+        <div class="wp-card">
+          <div class="wp-card-header"><span><i class="fa-solid fa-stethoscope" style="color:#EA580C;"></i> Quét Lỗi SEO &amp; Ảnh Sản Phẩm / Bài Viết (<span id="seoAuditCnt">0</span> cảnh báo)</span><button class="wp-btn" style="padding:5px 12px; font-size:12px;" onclick="loadSeoOps()">Quét lại ngay</button></div>
+          <div class="wp-card-body" style="padding:0;">
+            <table class="wp-table" style="border:none;"><thead><tr><th style="width:110px;">Loại</th><th style="width:200px;">Đối tượng / SKU</th><th>Vấn đề cần tối ưu</th><th style="width:110px;">Mức độ</th></tr></thead><tbody id="seoAuditBody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- REVISION HISTORY & ROLLBACK -->
+        <div class="wp-card">
+          <div class="wp-card-header"><span><i class="fa-solid fa-clock-rotate-left" style="color:#7C3AED;"></i> Lịch Sử Phiên Bản &amp; Khôi Phục Nhanh (Revisions / Rollback)</span><button class="wp-btn wp-btn-primary" style="padding:5px 12px; font-size:12px;" onclick="createManualRevision()">+ Tạo Mốc Khôi Phục Hiện Tại</button></div>
+          <div class="wp-card-body" style="padding:0;">
+            <table class="wp-table" style="border:none;"><thead><tr><th style="width:130px;">Phân hệ</th><th>Ghi chú phiên bản</th><th style="width:130px;">Người tạo</th><th style="width:150px;">Thời gian</th><th style="width:130px;">Khôi phục</th></tr></thead><tbody id="revisionsBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 19. CẤU HÌNH HỆ THỐNG, WEBHOOK & KẾT NỐI GOOGLE / ĐO HIỆU SUẤT THỰC TẾ -->
+      <section id="sec-integrations" class="wp-section">
+        <div class="wp-page-head">
+          <div>
+            <h1 class="wp-page-title"><i class="fa-solid fa-plug" style="color:#2563EB;"></i> Cấu Hình Hệ Thống, Kết Nối Google &amp; Webhook</h1>
+            <div style="font-size:12.5px; color:#64748B; margin-top:2px;">Kết nối thủ công hoặc tự động với Google Search Console, Google Analytics 4, Google Ads, PayOS, Zalo ZNS &amp; Đo hiệu suất thực tế</div>
+          </div>
+          <button class="wp-btn wp-btn-primary" onclick="saveAllIntegrations()"><i class="fa-solid fa-floppy-disk"></i> Lưu Tất Cả Cấu Hình</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;">
+          <!-- KHỐI 1: KẾT NỐI GOOGLE & MARKETING -->
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header">
+              <span><i class="fa-brands fa-google" style="color:#EA4335;"></i> Kết Nối Google &amp; Công Cụ Đo Lường</span>
+              <span id="ggConnBadge" class="rm-badge rm-yellow">Chưa cấu hình</span>
+            </div>
+            <div class="wp-card-body" style="display:grid; gap:12px;">
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Analytics 4 (Measurement ID)</label>
+                <input class="wp-input" id="intGa4Id" style="max-width:100%;" placeholder="VD: G-XXXXXXXXXX (Tự động nhúng GA4 ra toàn website)">
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Search Console (Mã xác minh HTML Meta Tag)</label>
+                <input class="wp-input" id="intGscCode" style="max-width:100%;" placeholder="VD: google-site-verification content code...">
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Ads Conversion ID &amp; Label</label>
+                <input class="wp-input" id="intGadsId" style="max-width:100%;" placeholder="VD: AW-1122334455/AbCdEfGhIj">
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                  <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Tag Manager (GTM)</label>
+                  <input class="wp-input" id="intGtmId" placeholder="VD: GTM-XXXXXXX">
+                </div>
+                <div>
+                  <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Meta / Facebook Pixel ID</label>
+                  <input class="wp-input" id="intFbPixel" placeholder="VD: 123456789012345">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KHỐI 2: WEBHOOK & TỰ ĐỘNG HÓA -->
+          <div class="wp-card" style="margin-bottom:0;">
+            <div class="wp-card-header">
+              <span><i class="fa-solid fa-diagram-project" style="color:#2563EB;"></i> Cấu Hình Kết Nối Webhook &amp; Tự Động Hóa</span>
+              <span class="rm-badge rm-green">PayOS Ready</span>
+            </div>
+            <div class="wp-card-body" style="display:grid; gap:12px;">
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Cổng Thanh Toán PayOS (Webhook URL Live)</label>
+                <div style="display:flex; gap:6px;">
+                  <input class="wp-input" readonly value="https://hoavieng.blackstones.vn/api/webhooks/payos" style="max-width:100%; background:#F8FAFC; font-family:monospace; font-size:12px;">
+                  <button type="button" class="wp-btn" onclick="navigator.clipboard.writeText('https://hoavieng.blackstones.vn/api/webhooks/payos'); toast('Đã chép PayOS Webhook URL!')">Chép</button>
+                </div>
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Zalo Cloud ZNS / OA ID (Báo trạng thái đơn cho khách)</label>
+                <input class="wp-input" id="intZaloOa" style="max-width:100%;" placeholder="Nhập Zalo OA ID / ZNS Template ID...">
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Telegram Bot Token / Chat ID (Cảnh báo đơn gấp nội bộ)</label>
+                <input class="wp-input" id="intTelegram" style="max-width:100%;" placeholder="VD: -100234857291 (Kênh Điều Phối Gấp)">
+              </div>
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google Sheets Sync Webhook / Spreadsheet ID</label>
+                <input class="wp-input" id="intSheetsUrl" style="max-width:100%;" placeholder="Dán ID bảng tính hoặc Apps Script Webhook URL...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KHỐI 3: ĐO LƯỜNG HIỆU SUẤT WEBSITE THỰC TẾ (RUM + PAGESPEED API) -->
+        <div class="wp-card">
+          <div class="wp-card-header">
+            <span><i class="fa-solid fa-stopwatch" style="color:#16A34A;"></i> Đo Lường Hiệu Suất Website Thực Tế (Real User Monitoring — RUM &amp; PageSpeed API)</span>
+            <button type="button" class="wp-btn" onclick="runLivePerfMeasure()"><i class="fa-solid fa-bolt"></i> Đo Hiệu Suất Ngay</button>
+          </div>
+          <div class="wp-card-body">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px;" id="realPerfCards"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div>
+                <label style="font-weight:700; font-size:12.5px; display:block; margin-bottom:4px;">Google PageSpeed Insights API Key (Cấu hình sau)</label>
+                <input class="wp-input" id="intPsiKey" style="max-width:100%;" placeholder="Dán API Key Google PageSpeed để tự động chấm điểm định kỳ...">
+              </div>
+              <div style="display:flex; align-items:center; padding-top:20px;">
+                <label style="font-weight:600; font-size:13px;"><input type="checkbox" id="intRumEnabled" checked> Bật thu thập chỉ số tốc độ thực tế từ trình duyệt khách hàng (TTFB, LCP, DOM Load)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 12. FLATSOME THEME OPTIONS SUITE (HEADER, LAYOUT, STYLE, WOOCOMMERCE, FOOTER, ADVANCED) -->
+      <section id="sec-theme-options" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-palette" style="color:#2563EB;"></i> Flatsome Theme Options (Tùy Biến Giao Diện Toàn Diện)</h1>
+          <button class="wp-btn wp-btn-primary" onclick="saveThemeOptions()"><i class="fa-solid fa-floppy-disk"></i> Lưu &amp; Xuất Bản Flatsome</button>
+        </div>
+        <div class="wp-card">
+          <div style="display:grid; grid-template-columns:220px 1fr; min-height:360px;">
+            <div style="background:#F8FAFC; border-right:1px solid #E2E8F0; padding:10px 8px;" id="flOptTabs">
+              <div class="fl-tab active" onclick="switchFlTab('header', this)" style="padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:700; background:#2563EB; color:#FFF; margin-bottom:4px;"><i class="fa-solid fa-arrow-up"></i> Header &amp; Sticky</div>
+              <div class="fl-tab" onclick="switchFlTab('style', this)" style="padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:600; color:#475569; margin-bottom:4px;"><i class="fa-solid fa-brush"></i> Style, Colors &amp; Fonts</div>
+              <div class="fl-tab" onclick="switchFlTab('layout', this)" style="padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:600; color:#475569; margin-bottom:4px;"><i class="fa-solid fa-table-cells-large"></i> Layout &amp; WooCommerce</div>
+              <div class="fl-tab" onclick="switchFlTab('footer', this)" style="padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:600; color:#475569; margin-bottom:4px;"><i class="fa-solid fa-arrow-down"></i> Footer, Share &amp; Notice</div>
+              <div class="fl-tab" onclick="switchFlTab('advanced', this)" style="padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:600; color:#475569;"><i class="fa-solid fa-wrench"></i> Custom CSS &amp; Advanced</div>
+            </div>
+            <div style="padding:20px 24px;">
+              <div id="flPane-header" class="fl-pane">
+                <table class="wp-form-table">
+                  <tr><th>Header Preset</th><td><select class="wp-select" id="flHeaderPreset"><option value="default">Blackstones Classic (Topbar + Main + Nav)</option><option value="compact">Compact Sticky Header</option><option value="centered">Logo Centered</option></select></td></tr>
+                  <tr><th>Nội dung Top Bar</th><td><input class="wp-input" id="flTopbarText" value="Cam kết giao hỏa tốc 90–120 phút • Xuất VAT nhanh • Hotline 24/7"></td></tr>
+                  <tr><th>Sticky Header (Ghim đầu trang)</th><td><label><input type="checkbox" id="flStickyHeader" checked> Luôn ghim thanh điều hướng khi cuộn (Desktop &amp; Mobile)</label></td></tr>
+                </table>
+              </div>
+              <div id="flPane-style" class="fl-pane" style="display:none;">
+                <table class="wp-form-table">
+                  <tr><th>Màu thương hiệu chính</th><td><input type="color" id="optPrimary" value="#84384B" style="width:76px; height:36px;"> <small style="color:#64748B; margin-left:8px;">#84384B (Memorial Rose)</small></td></tr>
+                  <tr><th>Màu đậm (Header/Footer)</th><td><input type="color" id="optPrimaryDark" value="#54202D" style="width:76px; height:36px;"></td></tr>
+                  <tr><th>Màu nhấn (Gold)</th><td><input type="color" id="optGold" value="#D4AF37" style="width:76px; height:36px;"></td></tr>
+                  <tr><th>Phông chữ (Fonts Plugin)</th><td><select class="wp-select" id="optFont"><option value="Plus Jakarta Sans">Plus Jakarta Sans</option><option value="Montserrat">Montserrat</option><option value="Be Vietnam Pro">Be Vietnam Pro</option><option value="Inter">Inter</option></select></td></tr>
+                </table>
+              </div>
+              <div id="flPane-layout" class="fl-pane" style="display:none;">
+                <table class="wp-form-table">
+                  <tr><th>Kiểu bố cục (Site Layout)</th><td><select class="wp-select" id="flSiteLayout"><option value="full-width">Full Width (Tràn viền hiện đại)</option><option value="boxed">Boxed (Khung hộp 1280px)</option></select></td></tr>
+                  <tr><th>Số cột sản phẩm (Desktop / Mobile)</th><td><select class="wp-select" id="flProductCols"><option value="4-2">4 cột Desktop / 2 cột Mobile (Chuẩn)</option><option value="3-2">3 cột Desktop / 2 cột Mobile</option></select></td></tr>
+                  <tr><th>Thông báo cửa hàng (Store Notice)</th><td><input class="wp-input" id="flStoreNotice" placeholder="VD: Miễn phí băng rôn & giao nhanh 90 phút nội thành TP.HCM"></td></tr>
+                </table>
+              </div>
+              <div id="flPane-footer" class="fl-pane" style="display:none;">
+                <table class="wp-form-table">
+                  <tr><th>Cột Footer</th><td><select class="wp-select" id="flFooterCols"><option value="4">4 cột chuẩn Blackstones</option><option value="3">3 cột tối giản</option></select></td></tr>
+                  <tr><th>Dòng bản quyền (Copyright)</th><td><input class="wp-input" id="flCopyright" value="© 2026 Hoa Viếng Blackstones. Tất cả quyền được bảo lưu."></td></tr>
+                  <tr><th>Nút chia sẻ &amp; Nổi (Floating)</th><td><label><input type="checkbox" id="flFloatingSuite" checked> Hiển thị nút Hotline, Zalo &amp; Trợ lý AI góc màn hình</label></td></tr>
+                </table>
+              </div>
+              <div id="flPane-advanced" class="fl-pane" style="display:none;">
+                <table class="wp-form-table">
+                  <tr><th>CSS Bổ Sung (Custom CSS)</th><td><textarea class="wp-textarea" id="optCustomCss" style="font-family:monospace; min-height:150px;" placeholder="/* Viết CSS tùy chỉnh cho website tại đây — tự động chèn ra Frontend */"></textarea></td></tr>
+                  <tr><th>Chế độ Bảo trì (Maintenance)</th><td><label><input type="checkbox" id="flMaintenance"> Tạm bật thông báo bảo trì hệ thống</label></td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. WORDPRESS 2-COL NAV MENUS BUILDER (GIỐNG ẢNH MẪU) -->
+      <section id="sec-menus" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-bars-staggered" style="color:#2563EB;"></i> Thiết Lập Menu (Chuẩn WordPress)</h1>
+          <button class="wp-btn wp-btn-primary" onclick="saveWordPressMenu()"><i class="fa-solid fa-floppy-disk"></i> Lưu Menu</button>
+        </div>
+        <div class="wp-menu-builder-grid">
+          <!-- LEFT: THÊM CÁC MỤC MENU -->
+          <div>
+            <div class="wp-card">
+              <div class="wp-card-header">Trang (Pages)</div>
+              <div class="wp-card-body" id="wpMenuAddPages" style="display:flex; flex-direction:column; gap:7px; max-height:170px; overflow-y:auto;"></div>
+              <div style="padding:10px 16px; border-top:1px solid #F1F5F9; text-align:right;">
+                <button class="wp-btn" style="font-size:12px;" onclick="addCheckedToMenu('page')">Thêm vào menu</button>
+              </div>
+            </div>
+            <div class="wp-card">
+              <div class="wp-card-header">Danh mục sản phẩm</div>
+              <div class="wp-card-body" id="wpMenuAddCats" style="display:flex; flex-direction:column; gap:7px; max-height:150px; overflow-y:auto;"></div>
+              <div style="padding:10px 16px; border-top:1px solid #F1F5F9; text-align:right;">
+                <button class="wp-btn" style="font-size:12px;" onclick="addCheckedToMenu('cat')">Thêm vào menu</button>
+              </div>
+            </div>
+            <div class="wp-card">
+              <div class="wp-card-header">Liên kết tùy chọn (Custom Link)</div>
+              <div class="wp-card-body" style="display:grid; gap:8px;">
+                <input class="wp-input" id="customMenuUrl" placeholder="URL (VD: /uudai.html)">
+                <input class="wp-input" id="customMenuLabel" placeholder="Tên hiển thị (VD: Ưu Đãi -10%)">
+                <button class="wp-btn" style="font-size:12px; justify-content:center;" onclick="addCustomLinkToMenu()">+ Thêm vào menu</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: CẤU TRÚC MENU KÉO THẢ + VỊ TRÍ MENU -->
+          <div class="wp-card">
+            <div class="wp-card-header">
+              <span>Cấu trúc menu (Kéo thả đổi thứ tự • Bấm mũi tên để thụt làm mục phụ)</span>
+              <span style="font-size:12px; color:#64748B;">Menu chính — Hoa Viếng Blackstones</span>
+            </div>
+            <div class="wp-card-body">
+              <div id="wpMenuStructureList"></div>
+              <hr style="border:none; border-top:1px solid #E2E8F0; margin:20px 0 16px;">
+              <h4 style="margin-bottom:10px; font-size:14px;">Thiết lập vị trí hiển thị Menu</h4>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin-bottom:16px;">
+                <label><input type="checkbox" id="locMain" checked> Main Menu (Desktop Header)</label>
+                <label><input type="checkbox" id="locMobile" checked> Main Menu - Mobile (Drawer)</label>
+                <label><input type="checkbox" id="locFooter"> Footer Menu</label>
+                <label><input type="checkbox" id="locTopbar"> Top Bar Menu</label>
+              </div>
+              <button class="wp-btn wp-btn-primary" onclick="saveWordPressMenu()"><i class="fa-solid fa-floppy-disk"></i> Lưu Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. FLUENT FORMS PRO (LEADS / FORM TƯ VẤN) -->
+      <section id="sec-fluent-forms" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-inbox" style="color:#2271B1;"></i> Fluent Forms Pro — Danh Sách Yêu Cầu Tư Vấn (Leads)</h1>
+        </div>
+        <table class="wp-table">
+          <thead><tr><th>Khách hàng</th><th style="width:140px;">Số điện thoại</th><th>Nhu cầu / Nội dung</th><th style="width:130px;">Nguồn</th><th style="width:180px;">Hành động (1-Chạm Zalo)</th></tr></thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 15. MARKETING & VOUCHERS -->
+      <section id="sec-marketing" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-tags" style="color:#2271B1;"></i> Tiếp Thị &amp; Mã Ưu Đãi (Vouchers) <button class="wp-btn wp-btn-primary" onclick="openVoucherModal()"><i class="fa-solid fa-plus"></i> Tạo Mã Giảm Giá</button></h1>
+        </div>
+        <table class="wp-table">
+          <thead><tr><th style="width:140px;">Mã Code</th><th>Tiêu đề</th><th style="width:120px;">Mức giảm</th><th style="width:130px;">Hết hạn</th><th style="width:110px;">Trạng thái</th><th style="width:140px;">Thao tác</th></tr></thead>
+          <tbody id="vouchersTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 16. RANK MATH REDIRECTIONS 301 & XML SITEMAP -->
+      <section id="sec-redirections" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-arrows-turn-right" style="color:#2271B1;"></i> Chuyển Hướng 301 &amp; Sơ Đồ Trang (XML Sitemap)</h1>
+          <div style="display:flex; gap:8px;">
+            <a href="/sitemap.xml" target="_blank" class="wp-btn"><i class="fa-solid fa-sitemap"></i> Xem /sitemap.xml Live</a>
+            <button class="wp-btn wp-btn-primary" onclick="openRedirModal()"><i class="fa-solid fa-plus"></i> Thêm Chuyển Hướng 301</button>
+          </div>
+        </div>
+        <table class="wp-table">
+          <thead><tr><th>Đường dẫn cũ (Source URL)</th><th>Chuyển tới (Target URL)</th><th style="width:90px;">Mã HTTP</th><th style="width:90px;">Lượt truy cập</th><th style="width:100px;">Xóa</th></tr></thead>
+          <tbody id="redirsTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 17. WPCODE (CODE SNIPPETS — HEADER & FOOTER SCRIPTS) -->
+      <section id="sec-wpcode" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-code" style="color:#2271B1;"></i> Code Snippets (WPCode — GA4, Pixel, Header/Footer) <button class="wp-btn wp-btn-primary" onclick="openSnippetModal(null)"><i class="fa-solid fa-plus"></i> Thêm Snippet</button></h1>
+        </div>
+        <table class="wp-table">
+          <thead><tr><th>Tên Snippet</th><th style="width:120px;">Vị trí chèn</th><th style="width:110px;">Trạng thái</th><th style="width:150px;">Thao tác</th></tr></thead>
+          <tbody id="snippetsTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- 18. TOOLS & WPVIVID BACKUP / SITE HEALTH -->
+      <section id="sec-tools-backup" class="wp-section">
+        <div class="wp-page-head">
+          <h1 class="wp-page-title"><i class="fa-solid fa-screwdriver-wrench" style="color:#2271B1;"></i> Công Cụ, Tình Trạng Website &amp; Sao Lưu (WPvivid)</h1>
+          <button class="wp-btn wp-btn-primary" onclick="downloadCmsBackup()"><i class="fa-solid fa-download"></i> Tải File Sao Lưu Toàn Bộ CMS (.JSON)</button>
+        </div>
+        <div class="kpi-grid" id="siteHealthGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- COMMAND PALETTE (CTRL+K) -->
+  <div id="cmdPaletteModal" class="modal-backdrop" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="padding:12px; border-bottom:1px solid #E2E8F0;">
+        <input class="wp-input" id="cmdSearchInput" style="max-width:100%; font-size:15px;" placeholder="Gõ tên mục muốn mở (VD: UX Builder, Bài viết, Menu, SEO, Backup...)" oninput="filterCmdPalette(this.value)">
+      </div>
+      <div id="cmdResultsList" style="max-height:320px; overflow-y:auto; padding:8px;"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div id="genericModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="wp-card-header">
+        <span id="modalTitle">Chỉnh sửa</span>
+        <button class="wp-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="wp-card-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="wpToast"></div>
+  <script src="/js/web-admin.js?v=20261126_v4"></script>
+  <script src="/js/web-admin-pro.js?v=20261126_v4"></script>
+  <script src="/js/web-admin-v3.js?v=20261126_v4"></script>
+  <script src="/js/web-admin-v4.js?v=20261127_pb3"></script>
+  <script src="/js/web-admin-suite.js?v=20261126_v5"></script>
+  <script src="/js/crm-pro-playbook.js?v=20261203_docs"></script>
+  <script>
+    window.toggleWpDrawer = function(force) {
+      const sb = document.getElementById('wpSidebar');
+      const ov = document.getElementById('wpMobileOverlay');
+      if (!sb || !ov) return;
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('mobile-open');
+      sb.classList.toggle('mobile-open', open);
+      ov.classList.toggle('open', open);
+    };
+    document.addEventListener('click', function(e) {
+      if (window.innerWidth <= 960 && e.target.closest('#wpSidebar .wp-nav-item')) {
+        window.toggleWpDrawer(false);
+      }
+    });
+  </script>
+</body>
+</html>

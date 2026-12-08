@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>UX Builder — Chỉnh Sửa Giao Diện Kéo Thả | Hoa Viếng Blackstones</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --ux-bg: #23282D;
+      --ux-bg-dark: #191E23;
+      --ux-surface: #2C3338;
+      --ux-hover: #32373C;
+      --ux-blue: #0073AA;
+      --ux-blue-bright: #00A0D2;
+      --ux-border: #3C434A;
+      --ux-text: #EAECEF;
+      --ux-muted: #A7AAAD;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #14171A;
+      color: var(--ux-text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      font-size: 13px;
+    }
+
+    /* LEFT FLATSOME UX SIDEBAR */
+    .ux-sidebar {
+      width: 310px;
+      background: var(--ux-bg);
+      border-right: 1px solid #111;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      flex-shrink: 0;
+      transition: width 0.2s ease;
+      z-index: 20;
+    }
+    .ux-sidebar.collapsed { width: 0; overflow: hidden; border-right: none; }
+
+    .ux-top-header {
+      height: 44px;
+      background: var(--ux-bg-dark);
+      border-bottom: 1px solid var(--ux-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ux-icon-btn {
+      width: 30px; height: 30px;
+      background: transparent;
+      border: none;
+      color: var(--ux-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .ux-icon-btn:hover { background: var(--ux-hover); color: #FFF; }
+    .ux-page-select {
+      flex: 1;
+      background: var(--ux-surface);
+      color: #FFF;
+      border: 1px solid var(--ux-border);
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .ux-sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px;
+    }
+    .ux-sidebar-body::-webkit-scrollbar { width: 5px; }
+    .ux-sidebar-body::-webkit-scrollbar-thumb { background: #474F57; border-radius: 4px; }
+
+    /* ELEMENT TREE */
+    .tree-node {
+      margin-bottom: 4px;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 8px;
+      background: var(--ux-surface);
+      border: 1px solid #353B42;
+      border-radius: 4px;
+      cursor: pointer;
+      gap: 6px;
+      transition: background 0.12s;
+    }
+    .tree-row:hover { background: #363D45; }
+    .tree-row.selected { background: var(--ux-blue); border-color: var(--ux-blue-bright); color: #FFF; }
+    .tree-row.drag-over { border-top: 2px solid #00A0D2; }
+    .tree-left {
+      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1;
+    }
+    .tree-caret { width: 14px; text-align: center; font-size: 10px; opacity: 0.8; }
+    .tree-type { font-weight: 700; font-size: 12px; white-space: nowrap; }
+    .tree-label { font-size: 11.5px; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tree-actions { display: flex; gap: 2px; }
+    .tree-mini-btn {
+      background: transparent; border: none; color: inherit; opacity: 0.75; cursor: pointer;
+      width: 22px; height: 22px; border-radius: 3px; font-size: 11px;
+    }
+    .tree-mini-btn:hover { opacity: 1; background: rgba(255,255,255,0.15); }
+    .tree-children {
+      padding-left: 14px;
+      margin-top: 4px;
+      border-left: 1px dashed #474F57;
+      margin-left: 10px;
+      display: none;
+    }
+    .tree-children.open { display: block; }
+    .tree-child-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 8px; margin-bottom: 3px;
+      background: #272C31; border-radius: 3px; cursor: pointer; font-size: 12px;
+    }
+    .tree-child-row:hover { background: #343A40; }
+    .tree-child-row.selected { background: var(--ux-blue); color: #FFF; }
+
+    .ux-add-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      background: transparent;
+      border: 1.5px dashed #555D66;
+      color: #CBD5E1;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .ux-add-btn:hover { border-color: var(--ux-blue-bright); color: #FFF; background: rgba(0,160,210,0.08); }
+
+    /* ADD ELEMENTS DRAWER */
+    .add-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .add-cat-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--ux-muted);
+      letter-spacing: 0.6px; margin: 10px 0 6px;
+    }
+    .add-tile {
+      background: var(--ux-surface);
+      border: 1px solid var(--ux-border);
+      border-radius: 5px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--ux-text);
+      transition: all 0.15s;
+    }
+    .add-tile:hover { background: var(--ux-blue); border-color: var(--ux-blue-bright); }
+    .add-tile i { display: block; font-size: 18px; margin-bottom: 6px; color: var(--ux-blue-bright); }
+    .add-tile:hover i { color: #FFF; }
+    .add-tile span { font-size: 12px; font-weight: 600; }
+
+    /* ELEMENT INSPECTOR */
+    .insp-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 2px 12px; border-bottom: 1px solid var(--ux-border); margin-bottom: 12px;
+    }
+    .insp-group {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2F353B;
+    }
+    .insp-group-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; color: #72AEE6;
+      letter-spacing: 0.5px; margin-bottom: 10px;
+    }
+    .insp-field { margin-bottom: 10px; }
+    .insp-field label { display: flex; justify-content: space-between; font-size: 12px; color: #DCDCDE; margin-bottom: 5px; font-weight: 600; }
+    .ux-input, .ux-select, .ux-textarea {
+      width: 100%;
+      background: var(--ux-bg-dark);
+      color: #FFF;
+      border: 1px solid var(--ux-border);
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .ux-input:focus, .ux-textarea:focus { border-color: var(--ux-blue-bright); }
+    .ux-textarea { min-height: 90px; resize: vertical; }
+    .ux-range { width: 100%; accent-color: var(--ux-blue-bright); }
+    .align-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .align-btn {
+      padding: 6px; background: var(--ux-bg-dark); border: 1px solid var(--ux-border);
+      color: #DCDCDE; border-radius: 3px; cursor: pointer;
+    }
+    .align-btn.active, .align-btn:hover { background: var(--ux-blue); border-color: var(--ux-blue-bright); color: #FFF; }
+    .margin-4grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .margin-4grid input { text-align: center; padding: 5px 2px; font-size: 11.5px; }
+
+    /* SIDEBAR FOOTER */
+    .ux-footer {
+      height: 52px;
+      background: var(--ux-bg-dark);
+      border-top: 1px solid var(--ux-border);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ux-btn-update {
+      flex: 1;
+      height: 36px;
+      background: var(--ux-blue);
+      color: #FFF;
+      border: none;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .ux-btn-update:hover { background: var(--ux-blue-bright); }
+    .ux-btn-ghost {
+      height: 36px; padding: 0 12px;
+      background: var(--ux-surface); color: #DCDCDE;
+      border: 1px solid var(--ux-border); border-radius: 4px;
+      font-weight: 600; font-size: 12.5px; cursor: pointer;
+    }
+    .ux-btn-ghost:hover { background: #3C434A; color: #FFF; }
+
+    /* RIGHT CANVAS AREA */
+    .ux-canvas-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #14171A;
+      overflow: hidden;
+    }
+    .ux-iframe-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+    #uxCanvasFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFF;
+      transition: width 0.25s ease;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    }
+
+    /* FLOATING FLATSOME BOTTOM-RIGHT ACTION BAR */
+    .ux-float-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 18px;
+      background: rgba(25, 30, 35, 0.94);
+      border: 1px solid var(--ux-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      z-index: 100;
+    }
+    .ux-float-btn {
+      width: 34px; height: 32px;
+      background: transparent; border: none; color: #CBD5E1;
+      border-radius: 5px; cursor: pointer; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ux-float-btn:hover { background: var(--ux-surface); color: #FFF; }
+    .ux-float-btn.active { background: var(--ux-blue); color: #FFF; }
+    .ux-float-sep { width: 1px; height: 20px; background: var(--ux-border); margin: 0 4px; }
+
+    /* SIDEBAR COLLAPSE HANDLE */
+    .ux-collapse-handle {
+      position: fixed;
+      bottom: 16px;
+      left: 316px;
+      width: 30px; height: 30px;
+      background: var(--ux-bg-dark);
+      border: 1px solid var(--ux-border);
+      color: #FFF;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      transition: left 0.2s ease;
+    }
+    .ux-sidebar.collapsed + .ux-collapse-handle { left: 10px; }
+
+    /* MEDIA & RICH TEXT MODALS */
+    .ux-modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .ux-modal {
+      background: #FFFFFF; color: #1D2327; border-radius: 8px;
+      width: 100%; max-width: 780px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .ux-modal-head {
+      padding: 14px 18px; border-bottom: 1px solid #E2E8F0;
+      display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 15px;
+    }
+    .ux-modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+    .ux-media-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;
+    }
+    .ux-media-item {
+      border: 2px solid #E2E8F0; border-radius: 6px; overflow: hidden; cursor: pointer;
+    }
+    .ux-media-item:hover { border-color: #0073AA; }
+    .ux-media-item img { width: 100%; height: 100px; object-fit: cover; display: block; }
+
+    #uxToast {
+      position: fixed; top: 16px; right: 18px; z-index: 400;
+      background: #16A34A; color: #FFF; padding: 10px 16px; border-radius: 6px;
+      font-weight: 700; font-size: 13px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT FLATSOME UX BUILDER SIDEBAR -->
+  <aside class="ux-sidebar" id="uxSidebar">
+    <div class="ux-top-header">
+      <a href="/web-admin.html" class="ux-icon-btn" title="Thoát về Web-Admin"><i class="fa-solid fa-xmark"></i></a>
+      <select id="uxPageSelect" class="ux-page-select" onchange="loadTargetPage(this.value)">
+        <option value="/">Trang Chủ (/)</option>
+        <option value="/gioi-thieu.html">Giới Thiệu (/gioi-thieu.html)</option>
+        <option value="/danh-muc.html">Danh Mục (/danh-muc.html)</option>
+        <option value="/uudai.html">Ưu Đãi (/uudai.html)</option>
+        <option value="/lien-he.html">Liên Hệ (/lien-he.html)</option>
+        <option value="/tin-tuc.html">Tin Tức SEO (/tin-tuc.html)</option>
+        <option value="/category.html">Sản Phẩm (/category.html)</option>
+      </select>
+      <button type="button" class="ux-icon-btn" title="Khôi phục trang về mặc định" onclick="resetCurrentPage()"><i class="fa-solid fa-rotate-left"></i></button>
+    </div>
+
+    <div class="ux-sidebar-body" id="uxSidebarBody">
+      <!-- Dynamic view: Element Tree / Add Elements Drawer / Element Inspector -->
+    </div>
+
+    <div class="ux-footer" id="uxFooterBar">
+      <button type="button" class="ux-btn-update" onclick="publishPageBuild()">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Update (Xuất Bản)
+      </button>
+    </div>
+  </aside>
+
+  <button type="button" class="ux-collapse-handle" id="uxCollapseBtn" onclick="toggleSidebar()" title="Thu gọn / Mở rộng thanh công cụ">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+
+  <!-- LIVE INTERACTIVE CANVAS -->
+  <main class="ux-canvas-area">
+    <div class="ux-iframe-wrap">
+      <iframe id="uxCanvasFrame" src="/?ux_builder=1"></iframe>
+    </div>
+  </main>
+
+  <!-- FLOATING FLATSOME BOTTOM-RIGHT TOOLBAR -->
+  <div class="ux-float-bar">
+    <button type="button" class="ux-float-btn" onclick="undoAction()" title="Hoàn tác (Undo)"><i class="fa-solid fa-rotate-left"></i></button>
+    <button type="button" class="ux-float-btn" onclick="redoAction()" title="Làm lại (Redo)"><i class="fa-solid fa-rotate-right"></i></button>
+    <div class="ux-float-sep"></div>
+    <button type="button" class="ux-float-btn" id="bpMobile" onclick="setBreakpoint('390px', this)" title="Mobile (390px)"><i class="fa-solid fa-mobile-screen"></i></button>
+    <button type="button" class="ux-float-btn" id="bpTablet" onclick="setBreakpoint('768px', this)" title="Tablet (768px)"><i class="fa-solid fa-tablet-screen-button"></i></button>
+    <button type="button" class="ux-float-btn active" id="bpDesktop" onclick="setBreakpoint('100%', this)" title="Desktop (100%)"><i class="fa-solid fa-desktop"></i></button>
+  </div>
+
+  <!-- MEDIA LIBRARY PICKER MODAL -->
+  <div id="uxMediaModal" class="ux-modal-bg" onclick="if(event.target===this) closeMediaModal()">
+    <div class="ux-modal">
+      <div class="ux-modal-head">
+        <span><i class="fa-solid fa-photo-film" style="color:#0073AA;"></i> Chọn ảnh từ Thư viện Media</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="background:#0073AA; color:#fff; padding:6px 12px; border-radius:4px; font-size:12.5px; cursor:pointer;">
+            <i class="fa-solid fa-upload"></i> Tải ảnh mới
+            <input type="file" accept="image/*" style="display:none;" onchange="uploadAndPickMedia(this)">
+          </label>
+          <button type="button" onclick="closeMediaModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">&times;</button>
+        </div>
+      </div>
+      <div class="ux-modal-body">
+        <div class="ux-media-grid" id="uxMediaPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPEN TEXT EDITOR WYSIWYG MODAL -->
+  <div id="uxRichTextModal" class="ux-modal-bg" onclick="if(event.target===this) closeRichTextModal()">
+    <div class="ux-modal">
+      <div class="ux-modal-head">
+        <span><i class="fa-solid fa-pen-nib" style="color:#0073AA;"></i> Trình Soạn Thảo Văn Bản (Open Text Editor)</span>
+        <button type="button" onclick="closeRichTextModal()" style="border:none; background:none; font-size:18px; cursor:pointer;">&times;</button>
+      </div>
+      <div class="ux-modal-body">
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+          <button type="button" onclick="document.execCommand('bold')" style="padding:5px 10px; font-weight:700;">B</button>
+          <button type="button" onclick="document.execCommand('italic')" style="padding:5px 10px; font-style:italic;">I</button>
+          <button type="button" onclick="document.execCommand('underline')" style="padding:5px 10px; text-decoration:underline;">U</button>
+          <button type="button" onclick="document.execCommand('insertUnorderedList')" style="padding:5px 10px;">• List</button>
+        </div>
+        <div id="uxRichTextArea" contenteditable="true" style="min-height:240px; border:1px solid #CBD5E1; border-radius:6px; padding:14px; line-height:1.7; outline:none;"></div>
+        <div style="margin-top:14px; text-align:right;">
+          <button type="button" onclick="applyRichTextModal()" style="background:#0073AA; color:#fff; border:none; padding:9px 20px; border-radius:5px; font-weight:700; cursor:pointer;">Áp Dụng Nội Dung</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="uxToast"></div>
+  <script src="/js/ux-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Cổng Thanh Toán PayOS - VietQR / MoMo / ZaloPay | Hoa Viếng Blackstones</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261208_v2">
+  <style>
+    :root {
+      --payos-blue: #0052FF;
+      --momo-pink: #A50064;
+      --zalo-blue: #0068FF;
+      --primary: #84384B;
+      --primary-dark: #54202D;
+      --gold: #D4AF37;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      background: #F4F6F9;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #1F2937;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    .payos-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E7EB;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .payos-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .payos-logo-badge {
+      background: #0052FF;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .payos-container {
+      max-width: 940px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+    }
+    .payos-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+    }
+    .payos-top-bar {
+      background: #54202D;
+      color: #FFFFFF;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Wallet / Payment Method Selector Tabs */
+    .wallet-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 16px 24px 0;
+    }
+    @media (max-width: 640px) {
+      .wallet-tabs { grid-template-columns: repeat(2, 1fr); padding: 12px 14px 0; }
+    }
+    .wallet-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #E5E7EB;
+      background: #FFFFFF;
+      color: #374151;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-align: center;
+    }
+    .wallet-tab .w-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .wallet-tab .w-logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .bank-quick-box {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .bank-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .bank-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .bank-chip:hover {
+      border-color: #0052FF;
+      background: #EFF6FF;
+      color: #0052FF;
+      transform: translateY(-1px);
+    }
+    @media (max-width: 480px) {
+      .bank-quick-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .wallet-tab.active[data-wallet="bank"] {
+      border-color: var(--payos-blue);
+      background: #EFF6FF;
+      color: var(--payos-blue);
+      box-shadow: 0 4px 12px rgba(0,82,255,0.12);
+    }
+    .wallet-tab.active[data-wallet="momo"] {
+      border-color: var(--momo-pink);
+      background: #FDF2F8;
+      color: var(--momo-pink);
+      box-shadow: 0 4px 12px rgba(165,0,100,0.14);
+    }
+    .wallet-tab.active[data-wallet="zalopay"] {
+      border-color: var(--zalo-blue);
+      background: #EFF6FF;
+      color: var(--zalo-blue);
+      box-shadow: 0 4px 12px rgba(0,104,255,0.14);
+    }
+
+    .payos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 24px;
+    }
+    .qr-box-wrap {
+      background: #FAF5F6;
+      border: 1.5px dashed #E8D3D8;
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .qr-box-wrap.theme-momo { background: #FDF2F8; border-color: #F9A8D4; }
+    .qr-box-wrap.theme-zalopay { background: #EFF6FF; border-color: #93C5FD; }
+    .qr-img {
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 14px;
+      object-fit: contain;
+    }
+    .qr-actions-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+    .btn-save-qr {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #84384B;
+      background: #FFFFFF;
+      color: #84384B;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-save-qr:hover { background: #84384B; color: #FFFFFF; }
+    .btn-open-wallet {
+      display: none;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid #F3F4F6;
+      font-size: 14px;
+    }
+    .info-label {
+      color: #6B7280;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .info-value {
+      font-weight: 700;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      text-align: right;
+      min-width: 0;
+      word-break: break-word;
+    }
+    .memo-box {
+      background: #FFFBEB;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px dashed #F59E0B;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .memo-box-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-copy {
+      background: #FAF5F6;
+      border: 1px solid #F0D5DD;
+      color: #84384B;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-copy:hover { background: #84384B; color: #FFFFFF; }
+    .btn-payos-official {
+      display: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      background: #0052FF;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-top: 14px;
+      text-align: center;
+    }
+    .btn-action-paid {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22,163,74,0.25);
+      transition: all 0.2s ease;
+      margin-top: 12px;
+      font-family: inherit;
+      text-align: center;
+    }
+    .btn-action-paid:hover { background: #15803D; transform: translateY(-1px); }
+    .btn-cancel {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      background: transparent;
+      color: #6B7280;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .btn-cancel:hover { background: #F3F4F6; color: #111827; }
+
+    /* Payment Success Countdown Overlay */
+    .pay-success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pay-success-overlay.show { display: flex; }
+    .pay-success-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(15,23,42,0.3);
+      border: 1.5px solid #BBF7D0;
+    }
+    .pay-success-ico {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #DCFCE7;
+      color: #16A34A;
+      font-size: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    @media (max-width: 768px) {
+      .payos-header { padding: 12px 14px; }
+      .payos-header .back-label { display: none; }
+      .payos-container { margin: 12px auto 32px; padding: 0 12px; }
+      .payos-card { border-radius: 16px; }
+      .payos-top-bar { padding: 14px 16px; }
+      .wallet-tabs { padding: 14px 14px 0; gap: 6px; }
+      .wallet-tab { padding: 9px 6px; font-size: 11.5px; }
+      .payos-grid { grid-template-columns: 1fr; padding: 16px 14px 20px; gap: 20px; }
+      .qr-box-wrap { padding: 16px 14px; }
+      .qr-img { width: 215px; height: 215px; }
+      .info-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; }
+      .info-value { width: 100%; justify-content: space-between; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="payos-header">
+    <div class="payos-brand">
+      <div class="payos-logo-badge">payOS</div>
+      <div style="min-width:0;">
+        <div style="font-weight: 800; font-size: 14.5px; color: #111827; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Cổng Thanh Toán Trực Tuyến</div>
+        <div style="font-size: 11.5px; color: #6B7280;">VietQR Napas 24/7 • MoMo • ZaloPay</div>
+      </div>
+    </div>
+    <a href="/" style="font-size: 13px; color: #84384B; font-weight: 700; text-decoration: none; white-space: nowrap; flex-shrink: 0;">
+      <i class="fa-solid fa-arrow-left"></i> <span class="back-label">Quay lại Shop</span>
+    </a>
+  </header>
+
+  <main class="payos-container">
+    <div class="payos-card">
+
+      <!-- Top Bar -->
+      <div class="payos-top-bar">
+        <div>
+          <div style="font-size: 11.5px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px;">ĐƠN HÀNG HOA VIẾNG BLACKSTONES</div>
+          <div style="font-size: 19px; font-weight: 800; margin-top: 2px;" id="orderCodeDisplay">HV-2026-XXXX</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 11.5px; opacity: 0.85;">Giữ đơn còn lại:</div>
+          <div style="font-size: 19px; font-weight: 800; color: #D4AF37;" id="countdownDisplay">14:59</div>
+        </div>
+      </div>
+
+      <!-- Multi-Wallet Selector: Direct App-to-App Launch -->
+      <div class="wallet-tabs" role="tablist" aria-label="Chọn phương thức thanh toán">
+        <button type="button" class="wallet-tab active" data-wallet="bank" onclick="selectWallet('bank', true)">
+          <span class="w-badge" style="background:linear-gradient(135deg,#0052FF,#2563EB);"><i class="fa-solid fa-building-columns"></i></span>
+          <span>App Ngân Hàng<br><small style="font-weight:500;opacity:0.85;">Mở app chuyển nhanh</small></span>
+        </button>
+        <button type="button" class="wallet-tab" data-wallet="momo" onclick="selectWallet('momo', true)">
+          <img src="/uploads/logo-momo.png" alt="Logo Ví MoMo" class="w-logo-img">
+          <span>Ví MoMo<br><small style="font-weight:500;opacity:0.85;">Mở ví &amp; nhập OTP</small></span>
+        </button>
+        <button type="button" class="wallet-tab" data-wallet="zalopay" onclick="selectWallet('zalopay', true)">
+          <img src="/uploads/logo-zalopay.png" alt="Logo Ví ZaloPay" class="w-logo-img">
+          <span>Ví ZaloPay<br><small style="font-weight:500;opacity:0.85;">Mở ví &amp; nhập OTP</small></span>
+        </button>
+        <button type="button" class="wallet-tab" data-wallet="card" onclick="selectWallet('card', true)">
+          <span class="w-badge" style="background:linear-gradient(135deg,#1A1F71,#0F172A);"><i class="fa-regular fa-credit-card"></i></span>
+          <span>Thẻ Visa / Credit<br><small style="font-weight:500;opacity:0.85;">Visa • Master • JCB</small></span>
+        </button>
+      </div>
+
+      <!-- Main PayOS Body -->
+      <div class="payos-grid">
+
+        <!-- Left: Direct App Launch + QR Code & Save QR -->
+        <div class="qr-box-wrap" id="qrBoxWrap">
+          <div id="qrHeading" style="font-weight: 800; font-size: 15.5px; color: #54202D; margin-bottom: 6px; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <span>Mở App Ngân Hàng Hoặc Quét VietQR</span>
+          </div>
+          <p id="qrSubtext" style="font-size: 12.5px; color: #6B7280; margin: 0 0 12px; line-height: 1.45;">
+            Chọn ngân hàng bên dưới để <strong>chuyển thẳng sang App Ngân hàng</strong> (đã điền sẵn STK, số tiền &amp; nội dung — chỉ cần đăng nhập và xác nhận OTP).
+          </p>
+
+          <!-- 1-Tap Bank App Deep-Link Picker (Visible on Bank tab) -->
+          <div id="bankQuickBox" class="bank-quick-box">
+            <div style="font-size:12px; font-weight:800; color:#1E40AF; display:flex; align-items:center; gap:6px;">
+              <i class="fa-solid fa-bolt"></i> Mở App Ngân Hàng Thanh Toán Ngay:
+            </div>
+            <div class="bank-quick-grid" id="bankQuickGrid"></div>
+          </div>
+
+          <!-- Primary Direct Wallet Launch CTA (MoMo / ZaloPay) -->
+          <div class="qr-actions-row" style="margin-bottom:14px;">
+            <a id="btnOpenWalletApp" class="btn-open-wallet" href="#" target="_blank" rel="noopener" onclick="handleOpenWalletApp(event)">
+              <img id="openWalletLogo" src="" alt="" style="width:22px;height:22px;border-radius:6px;display:none;object-fit:cover;background:#fff;">
+              <span id="openWalletLabel">Mở Ứng Dụng Thanh Toán Ngay</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i>
+            </a>
+          </div>
+
+          <img id="qrCodeImg" class="qr-img" src="" alt="VietQR PayOS" onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://hoavieng.vn';">
+
+          <!-- Visa / Mastercard / Credit Card Form (Visible when Card tab active) -->
+          <div id="cardPaymentBox" style="display:none; text-align:left; background:#fff; border:1px solid #F0D5DD; border-radius:14px; padding:16px; margin-bottom:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:22px;">
+                <i class="fa-brands fa-cc-visa" style="color:#1A1F71;"></i>
+                <i class="fa-brands fa-cc-mastercard" style="color:#EB001B;"></i>
+                <i class="fa-brands fa-cc-jcb" style="color:#0B4EA2;"></i>
+              </div>
+              <span style="font-size:11px; font-weight:700; color:#15803D; background:#DCFCE7; padding:3px 8px; border-radius:99px;"><i class="fa-solid fa-lock"></i> 3D Secure SSL</span>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Số thẻ Visa / Mastercard / JCB</label>
+              <input type="text" id="cardNumberInput" maxlength="19" placeholder="4111 2222 3333 4444" oninput="this.value=this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim()" style="width:100%; height:40px; border:1.5px solid #CBD5E1; border-radius:8px; padding:0 12px; font-size:14px; font-weight:700; letter-spacing:1px;">
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Hết hạn (MM/YY)</label>
+                <input type="text" id="cardExpiryInput" maxlength="5" placeholder="12/28" oninput="let v=this.value.replace(/\D/g,''); if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2,4); this.value=v;" style="width:100%; height:40px; border:1.5px solid #CBD5E1; border-radius:8px; padding:0 12px; font-size:14px; font-weight:700;">
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Mã CVV / CVC</label>
+                <input type="password" id="cardCvvInput" maxlength="4" placeholder="•••" oninput="this.value=this.value.replace(/\D/g,'')" style="width:100%; height:40px; border:1.5px solid #CBD5E1; border-radius:8px; padding:0 12px; font-size:14px; font-weight:700;">
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Tên chủ thẻ (In hoa không dấu)</label>
+              <input type="text" id="cardHolderInput" placeholder="NGUYEN VAN A" style="width:100%; height:40px; border:1.5px solid #CBD5E1; border-radius:8px; padding:0 12px; font-size:14px; font-weight:700; text-transform:uppercase;">
+            </div>
+            <div id="cardErrorMsg" style="display:none; color:#DC2626; font-size:12px; font-weight:700; margin-bottom:8px;"></div>
+            <button type="button" id="btnSubmitCardPay" onclick="submitCardPayment()" style="width:100%; height:44px; border:none; border-radius:10px; background:linear-gradient(135deg,#84384B,#54202D); color:#F3E5AB; font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+              <i class="fa-solid fa-shield-check"></i> Thanh Toán Thẻ Quốc Tế Ngay
+            </button>
+          </div>
+
+          <div class="qr-actions-row">
+            <button type="button" class="btn-save-qr" id="btnSaveQr" onclick="downloadQrCode()">
+              <i class="fa-solid fa-download"></i> Lưu Mã QR Về Máy (Quét trên App)
+            </button>
+          </div>
+
+          <div style="font-size: 12.5px; color: #16A34A; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="fa-solid fa-spinner fa-spin"></i> <span id="paymentStatusText">Hệ thống đang chờ giao dịch...</span>
+          </div>
+        </div>
+
+        <!-- Right: Bank Info & Actions -->
+        <div>
+          <h3 style="font-size: 15.5px; font-weight: 800; color: #111827; margin: 0 0 12px;">
+            Thông Tin Chuyển Khoản Chi Tiết
+          </h3>
+
+          <div class="info-row">
+            <span class="info-label">Ngân hàng thụ hưởng</span>
+            <span class="info-value" id="txtBankName">MBBank (Quân Đội)</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Số tài khoản</span>
+            <span class="info-value">
+              <span id="txtAccountNo">0938107502</span>
+              <button type="button" class="btn-copy" onclick="copyText(rawAccountNo, this)">Sao chép</button>
+            </span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Tên chủ tài khoản</span>
+            <span class="info-value" id="txtAccountName">HOA VIENG BLACKSTONES</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Số tiền cần thanh toán</span>
+            <span class="info-value" style="color: #84384B; font-size: 18px;">
+              <span id="txtAmount">0đ</span>
+              <button type="button" class="btn-copy" id="btnCopyAmount" onclick="copyRawAmount(this)">Sao chép</button>
+            </span>
+          </div>
+
+          <div class="memo-box">
+            <span style="color: #92400E; font-size: 12.5px; font-weight: 700;">Nội dung chuyển khoản (bắt buộc):</span>
+            <div class="memo-box-row">
+              <span id="txtMemo" style="color: #B45309; font-weight: 800; font-size: 15px; word-break: break-all;">THANH TOAN HV-2026-XXXX</span>
+              <button type="button" class="btn-copy" onclick="copyText(rawMemo, this)">Sao chép</button>
+            </div>
+          </div>
+
+          <p style="font-size: 12px; color: #6B7280; margin: 14px 0 0; line-height: 1.5;" id="payosModeNotice">
+            * Lưu ý: Quét mã QR bằng <strong>App Ngân hàng, MoMo hoặc ZaloPay</strong> (giữ nguyên nội dung chuyển khoản) để hệ thống tự động xác nhận đơn trong 3–5 giây.
+          </p>
+
+          <a id="btnOpenPayosOfficial" href="#" target="_blank" class="btn-payos-official">
+            <i class="fa-solid fa-up-right-from-square"></i> Mở Trang Thanh Toán PayOS Chính Thức
+          </a>
+
+          <button type="button" class="btn-action-paid" id="btnCheckPaid" onclick="handleCustomerConfirmedPaid()">
+            <i class="fa-solid fa-circle-check"></i> Tôi Đã Thanh Toán — Kiểm Tra Ngay
+          </button>
+
+          <a href="/cart.html" class="btn-cancel">
+            <i class="fa-solid fa-xmark"></i> Hủy giao dịch và Quay lại
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Payment Success + 3-Second Auto Redirect Overlay -->
+  <div class="pay-success-overlay" id="paySuccessOverlay" role="dialog" aria-modal="true" aria-labelledby="paySuccessTitle">
+    <div class="pay-success-card">
+      <div class="pay-success-ico"><i class="fa-solid fa-check"></i></div>
+      <h2 id="paySuccessTitle" style="font-size:21px; font-weight:800; color:#15803D; margin:0 0 8px;">Thanh Toán Thành Công!</h2>
+      <p style="font-size:14px; color:#475569; margin:0 0 14px; line-height:1.5;">
+        Đơn hàng <strong id="successOrderCode" style="color:#54202D;"></strong> đã được xác nhận thanh toán. Xưởng hoa Blackstones đang tiếp nhận và tiến hành cắm hoa ngay.
+      </p>
+      <div style="background:#F0FDF4; border:1px solid #BBF7D0; border-radius:12px; padding:10px 14px; font-size:13.5px; color:#166534; font-weight:700; margin-bottom:16px;">
+        <i class="fa-solid fa-clock"></i> Tự động chuyển sang trang theo dõi đơn hàng sau <span id="redirectSec" style="font-size:17px; color:#15803D;">5</span> giây...
+      </div>
+      <a id="btnGoTrackingNow" href="/tracking.html" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; border-radius:10px; background:#84384B; color:#FFFFFF; font-weight:700; font-size:14.5px; text-decoration:none;">
+        Theo Dõi Tiến Độ Đơn Ngay <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let rawAmount = 0;
+    let rawMemo = '';
+    let rawAccountNo = '0938107502';
+    let rawAccountName = 'HOA VIENG BLACKSTONES';
+    let rawBankCode = 'mb';
+    let currentOrderCode = '';
+    let payosMode = 'demo';
+    let pollInterval = null;
+    let currentWallet = 'bank';
+    let redirected = false;
+    let walletDeepLinks = { momo: '', zalopay: '' };
+
+    const POPULAR_BANKS = [
+      { id: 'mb', name: 'MBBank' },
+      { id: 'vcb', name: 'Vietcombank' },
+      { id: 'tcb', name: 'Techcombank' },
+      { id: 'acb', name: 'ACB' },
+      { id: 'bidv', name: 'BIDV' },
+      { id: 'icb', name: 'VietinBank' },
+      { id: 'vpb', name: 'VPBank' },
+      { id: 'tpb', name: 'TPBank' }
+    ];
+
+    function buildVietQrDeepLink(appId) {
+      return `https://dl.vietqr.io/pay?app=${encodeURIComponent(appId)}&ba=${encodeURIComponent(rawAccountNo)}@${encodeURIComponent(rawBankCode)}&am=${Math.max(1000, Math.round(rawAmount || 0))}&tn=${encodeURIComponent(rawMemo)}&bn=${encodeURIComponent(rawAccountName)}`;
+    }
+
+    function renderBankQuickLinks() {
+      const grid = document.getElementById('bankQuickGrid');
+      if (!grid) return;
+      grid.innerHTML = POPULAR_BANKS.map(b => `
+        <a class="bank-chip" href="${buildVietQrDeepLink(b.id)}" target="_blank" rel="noopener" onclick="handleBankAppClick(event, '${b.name}')">
+          ${b.name}
+        </a>
+      `).join('');
+    }
+
+    function handleBankAppClick(e, bankName) {
+      document.getElementById('paymentStatusText').innerHTML = `<span style="color:#0052FF;">Đang mở ứng dụng <strong>${bankName}</strong> với thông tin chuyển khoản đã điền sẵn...</span>`;
+    }
+
+    function getParam(name) {
+      const p = new URLSearchParams(window.location.search);
+      return p.get(name);
+    }
+
+    async function selectWallet(wallet, userTriggered = false) {
+      currentWallet = wallet;
+      document.querySelectorAll('.wallet-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wallet === wallet);
+      });
+      const box = document.getElementById('qrBoxWrap');
+      const heading = document.getElementById('qrHeading');
+      const subtext = document.getElementById('qrSubtext');
+      const bankBox = document.getElementById('bankQuickBox');
+      const openBtn = document.getElementById('btnOpenWalletApp');
+      const openLbl = document.getElementById('openWalletLabel');
+      const openLogo = document.getElementById('openWalletLogo');
+      const qrImg = document.getElementById('qrCodeImg');
+      const saveQrBtn = document.getElementById('btnSaveQr');
+      const cardBox = document.getElementById('cardPaymentBox');
+
+      if (qrImg) qrImg.style.display = wallet === 'card' ? 'none' : 'block';
+      if (saveQrBtn) saveQrBtn.style.display = wallet === 'card' ? 'none' : 'inline-flex';
+      if (cardBox) cardBox.style.display = wallet === 'card' ? 'block' : 'none';
+
+      box.classList.remove('theme-momo', 'theme-zalopay');
+      if (wallet === 'card') {
+        bankBox.style.display = 'none';
+        heading.style.color = '#84384B';
+        heading.innerHTML = `<i class="fa-regular fa-credit-card" style="color:#1A1F71;"></i> <span>Thanh Toán Thẻ Quốc Tế (Visa / Credit Card)</span>`;
+        subtext.innerHTML = 'Hỗ trợ <strong>Visa, Mastercard, JCB</strong> — Xác thực bảo mật 3D Secure SSL 256-bit và xuất hóa đơn VAT tự động.';
+        openBtn.style.display = 'none';
+        openLogo.style.display = 'none';
+      } else if (wallet === 'momo') {
+        box.classList.add('theme-momo');
+        bankBox.style.display = 'none';
+        heading.style.color = '#A50064';
+        heading.innerHTML = `<img src="/uploads/logo-momo.png" alt="MoMo" style="width:24px;height:24px;border-radius:6px;"> <span>Thanh Toán Trực Tiếp Qua Ví MoMo</span>`;
+        subtext.innerHTML = 'Bấm nút <strong>Mở Ví MoMo Thanh Toán Ngay</strong> để tự động chuyển sang MoMo với số tiền &amp; nội dung điền sẵn (chỉ cần đăng nhập và xác nhận OTP), hoặc quét mã QR bên dưới.';
+        openBtn.style.display = 'inline-flex';
+        openBtn.style.background = 'linear-gradient(135deg,#A50064,#D82D8B)';
+        openLogo.src = '/uploads/logo-momo.png';
+        openLogo.style.display = 'block';
+        openLbl.textContent = 'Mở Ví MoMo Thanh Toán Ngay';
+
+        if (!walletDeepLinks.momo && currentOrderCode) {
+          try {
+            const res = await fetch('/api/payment/momo/create', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderCode: currentOrderCode })
+            }).then(r => r.json());
+            walletDeepLinks.momo = res.deeplink || res.payUrl || buildVietQrDeepLink('momo');
+          } catch (e) {
+            walletDeepLinks.momo = buildVietQrDeepLink('momo');
+          }
+        }
+        openBtn.href = walletDeepLinks.momo || buildVietQrDeepLink('momo');
+        if (userTriggered && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.location.href = openBtn.href;
+        }
+      } else if (wallet === 'zalopay') {
+        box.classList.add('theme-zalopay');
+        bankBox.style.display = 'none';
+        heading.style.color = '#0068FF';
+        heading.innerHTML = `<img src="/uploads/logo-zalopay.png" alt="ZaloPay" style="width:24px;height:24px;border-radius:6px;"> <span>Thanh Toán Trực Tiếp Qua Ví ZaloPay</span>`;
+        subtext.innerHTML = 'Bấm nút <strong>Mở Ví ZaloPay Thanh Toán Ngay</strong> để tự động chuyển sang ZaloPay với lệnh chuyển khoản điền sẵn (chỉ cần đăng nhập và xác nhận OTP), hoặc quét mã QR bên dưới.';
+        openBtn.style.display = 'inline-flex';
+        openBtn.style.background = 'linear-gradient(135deg,#0068FF,#0099FF)';
+        openLogo.src = '/uploads/logo-zalopay.png';
+        openLogo.style.display = 'block';
+        openLbl.textContent = 'Mở Ví ZaloPay Thanh Toán Ngay';
+
+        if (!walletDeepLinks.zalopay && currentOrderCode) {
+          try {
+            const res = await fetch('/api/payment/zalopay/create', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ orderCode: currentOrderCode })
+            }).then(r => r.json());
+            walletDeepLinks.zalopay = res.deeplink || res.payUrl || buildVietQrDeepLink('zalopay');
+          } catch (e) {
+            walletDeepLinks.zalopay = buildVietQrDeepLink('zalopay');
+          }
+        }
+        openBtn.href = walletDeepLinks.zalopay || buildVietQrDeepLink('zalopay');
+        if (userTriggered && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.location.href = openBtn.href;
+        }
+      } else {
+        bankBox.style.display = 'block';
+        heading.style.color = '#54202D';
+        heading.innerHTML = `<i class="fa-solid fa-building-columns" style="color:#0052FF;"></i> <span>Mở App Ngân Hàng Hoặc Quét VietQR</span>`;
+        subtext.innerHTML = 'Chọn ngân hàng bên dưới để <strong>chuyển thẳng sang App Ngân hàng</strong> (đã điền sẵn STK, số tiền &amp; nội dung — chỉ cần đăng nhập và xác nhận OTP).';
+        openBtn.style.display = 'none';
+        openLogo.style.display = 'none';
+        renderBankQuickLinks();
+      }
+    }
+
+    function handleOpenWalletApp(e) {
+      const name = currentWallet === 'momo' ? 'MoMo' : 'ZaloPay';
+      document.getElementById('paymentStatusText').innerHTML = `<span style="color:${currentWallet === 'momo' ? '#A50064' : '#0068FF'};">Đang chuyển hướng sang ứng dụng <strong>${name}</strong>...</span>`;
+    }
+
+    async function downloadQrCode() {
+      const btn = document.getElementById('btnSaveQr');
+      const img = document.getElementById('qrCodeImg');
+      if (!img || !img.src) return;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tải ảnh QR...';
+      const fileName = `QR-Blackstones-${currentOrderCode || 'order'}.png`;
+
+      try {
+        const resp = await fetch(img.src, { mode: 'cors' });
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Đã Lưu Mã QR Về Máy!';
+        setTimeout(() => { btn.innerHTML = origHtml; }, 2200);
+      } catch (err) {
+        // Fallback: open image directly so user can long-press save on iOS/Zalo WebView
+        window.open(img.src, '_blank');
+        btn.innerHTML = '<i class="fa-solid fa-image"></i> Đã mở ảnh QR (nhấn giữ để lưu)';
+        setTimeout(() => { btn.innerHTML = origHtml; }, 2500);
+      }
+    }
+
+    async function loadOrder() {
+      if (getParam('method') === 'card') {
+        selectWallet('card', false);
+      }
+      currentOrderCode = getParam('order') || getParam('code') || 'HV-2026-8801';
+      document.getElementById('orderCodeDisplay').textContent = currentOrderCode;
+      rawMemo = 'THANH TOAN ' + currentOrderCode;
+      document.getElementById('txtMemo').textContent = rawMemo;
+
+      try {
+        const res = await fetch('/api/orders/' + encodeURIComponent(currentOrderCode)).then(r => r.json());
+        if (res.order) {
+          const ord = res.order;
+          if (ord.payment_status === 'paid') {
+            showSuccessAndRedirect();
+            return;
+          }
+          rawAmount = ord.total_amount || 0;
+          document.getElementById('txtAmount').textContent = Number(rawAmount).toLocaleString() + 'đ';
+
+          const payRes = await fetch('/api/payos/create-payment-link', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ orderCode: currentOrderCode })
+          }).then(r => r.json());
+
+          if (payRes.alreadyPaid) {
+            showSuccessAndRedirect();
+            return;
+          }
+
+          if (payRes.success && payRes.mode === 'live' && payRes.qrCode) {
+            payosMode = 'live';
+            rawAccountNo = payRes.accountNumber || rawAccountNo;
+            rawAccountName = payRes.accountName || rawAccountName;
+            rawBankCode = (payRes.bin === '970422' || !payRes.bin) ? 'mb' : String(payRes.bin);
+            rawMemo = payRes.description || rawMemo;
+            rawAmount = payRes.amount || rawAmount;
+
+            document.getElementById('txtBankName').textContent = payRes.bankName || 'Ngân hàng thụ hưởng';
+            document.getElementById('txtAccountNo').textContent = rawAccountNo;
+            document.getElementById('txtAccountName').textContent = rawAccountName;
+            document.getElementById('txtAmount').textContent = Number(rawAmount).toLocaleString() + 'đ';
+            document.getElementById('txtMemo').textContent = rawMemo;
+
+            document.getElementById('qrCodeImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(payRes.qrCode);
+
+            if (payRes.checkoutUrl) {
+              const btnOff = document.getElementById('btnOpenPayosOfficial');
+              btnOff.href = payRes.checkoutUrl;
+              btnOff.style.display = 'inline-flex';
+            }
+            document.getElementById('paymentStatusText').textContent = 'PayOS Live đang chờ giao dịch...';
+          } else {
+            payosMode = 'demo';
+            const qrUrl = 'https://img.vietqr.io/image/970422-0938107502-compact2.png?amount=' + rawAmount + '&addInfo=' + encodeURIComponent(rawMemo) + '&accountName=HOA%20VIENG%20BLACKSTONES';
+            document.getElementById('qrCodeImg').src = qrUrl;
+            if (payRes.error) {
+              document.getElementById('paymentStatusText').textContent = payRes.error;
+            }
+          }
+
+          renderBankQuickLinks();
+          if (getParam('method') === 'card') {
+            selectWallet('card', false);
+          }
+          startPolling();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function submitCardPayment() {
+      const errEl = document.getElementById('cardErrorMsg');
+      const btn = document.getElementById('btnSubmitCardPay');
+      errEl.style.display = 'none';
+      const cardNumber = document.getElementById('cardNumberInput').value.trim();
+      const expiry = document.getElementById('cardExpiryInput').value.trim();
+      const cvv = document.getElementById('cardCvvInput').value.trim();
+      const cardHolder = document.getElementById('cardHolderInput').value.trim();
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xác thực 3D Secure...';
+      try {
+        const res = await fetch('/api/payment/card/charge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderCode: currentOrderCode, cardNumber, expiry, cvv, cardHolder })
+        }).then(r => r.json());
+        if (res.success) {
+          showSuccessAndRedirect();
+        } else {
+          errEl.textContent = res.error || 'Không thể xử lý thẻ. Vui lòng kiểm tra lại.';
+          errEl.style.display = 'block';
+        }
+      } catch (e) {
+        errEl.textContent = 'Lỗi kết nối cổng thanh toán thẻ.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-shield-check"></i> Thanh Toán Thẻ Quốc Tế Ngay';
+      }
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = 'Đã chép!';
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    function copyRawAmount(btn) {
+      if (navigator.clipboard) navigator.clipboard.writeText(String(rawAmount));
+      const orig = btn.textContent;
+      btn.textContent = 'Đã chép!';
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    function startPolling() {
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = setInterval(async () => {
+        try {
+          const res = await fetch('/api/payos/status/' + encodeURIComponent(currentOrderCode)).then(r => r.json());
+          if (res.paid || res.status === 'PAID') {
+            clearInterval(pollInterval);
+            showSuccessAndRedirect();
+          }
+        } catch (e) {}
+      }, 3000);
+    }
+
+    async function handleCustomerConfirmedPaid() {
+      const btn = document.getElementById('btnCheckPaid');
+      const statusEl = document.getElementById('paymentStatusText');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang kiểm tra giao dịch...';
+
+      if (payosMode === 'live') {
+        try {
+          const res = await fetch('/api/payos/status/' + encodeURIComponent(currentOrderCode)).then(r => r.json());
+          if (res.paid || res.status === 'PAID') {
+            clearInterval(pollInterval);
+            showSuccessAndRedirect();
+            return;
+          }
+          statusEl.innerHTML = '<span style="color:#B45309;">Chưa ghi nhận tiền vào tài khoản. Vui lòng đợi 5 giây sau khi chuyển rồi bấm kiểm tra lại.</span>';
+        } catch (e) {}
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tôi Đã Thanh Toán — Kiểm Tra Ngay';
+      } else {
+        try {
+          await fetch('/api/orders/' + encodeURIComponent(currentOrderCode), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ payment_status: 'paid', status: 'confirmed' })
+          });
+        } catch (e) {}
+        showSuccessAndRedirect();
+      }
+    }
+
+    function showSuccessAndRedirect() {
+      if (redirected) return;
+      redirected = true;
+      if (pollInterval) clearInterval(pollInterval);
+
+      const targetUrl = '/tracking.html?code=' + encodeURIComponent(currentOrderCode);
+      document.getElementById('paymentStatusText').innerHTML = '<span style="color:#16A34A; font-weight:800;">✓ Đã nhận thanh toán thành công!</span>';
+      document.getElementById('successOrderCode').textContent = currentOrderCode;
+      document.getElementById('btnGoTrackingNow').href = targetUrl;
+      document.getElementById('paySuccessOverlay').classList.add('show');
+
+      let sec = 5;
+      const secEl = document.getElementById('redirectSec');
+      secEl.textContent = String(sec);
+      const t = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(t);
+          window.location.href = targetUrl;
+        } else {
+          secEl.textContent = String(sec);
+        }
+      }, 1000);
+    }
+
+    // Countdown 15 minutes
+    let timeLeft = 15 * 60;
+    const timerElem = document.getElementById('countdownDisplay');
+    setInterval(() => {
+      if (timeLeft <= 0) return;
+      timeLeft--;
+      const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const s = (timeLeft % 60).toString().padStart(2, '0');
+      timerElem.textContent = `${m}:${s}`;
+    }, 1000);
+
+    document.addEventListener('DOMContentLoaded', loadOrder);
+  </script>
+</body>
+</html>

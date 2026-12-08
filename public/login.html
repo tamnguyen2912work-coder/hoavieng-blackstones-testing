@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=20261127_v2">
+  <link rel="apple-touch-icon" href="/favicon.png?v=20261127_v2">
+  <title>Cổng Đăng Nhập Quản Trị | Hoa Viếng Blackstones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(135deg, #1D2327 0%, #3A1520 55%, #54202D 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1D2327;
+    }
+    .login-shell {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .login-banner {
+      background: #1D2327;
+      color: #FFFFFF;
+      padding: 26px 28px 22px;
+      text-align: center;
+      border-bottom: 3px solid #D4AF37;
+    }
+    .login-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #84384B, #54202D);
+      color: #D4AF37;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .login-banner h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.3px; }
+    .login-banner p { font-size: 12.5px; color: #CBD5E1; margin-top: 4px; }
+    .login-body { padding: 26px 28px 28px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .input-wrap { position: relative; }
+    .input-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px; }
+    .input-wrap input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 38px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-wrap input:focus { border-color: #2271B1; box-shadow: 0 0 0 3px rgba(34,113,177,0.12); }
+    .btn-submit {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2271B1, #135E96);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.92; }
+    .err-box {
+      display: none;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .role-quick-box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #E2E8F0;
+    }
+    .role-quick-title { font-size: 11.5px; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 10px; }
+    .role-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .role-pill {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .role-pill:hover { border-color: #2271B1; background: #EFF6FF; }
+    .role-pill strong { display: block; font-size: 12px; color: #1E293B; }
+    .role-pill span { font-size: 11px; color: #64748B; }
+    .portal-picker { display: none; }
+    .portal-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #1E293B;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .portal-card:hover { border-color: #2271B1; background: #F0F6FC; transform: translateY(-1px); }
+    .portal-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #64748B;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-home:hover { color: #2271B1; }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-banner">
+      <div class="login-logo"><i class="fa-solid fa-seedling"></i></div>
+      <h1>Hệ Thống Quản Trị Blackstones</h1>
+      <p>Cổng đăng nhập phân quyền Web-Admin &amp; CRM-Admin</p>
+    </div>
+
+    <div class="login-body">
+      <div id="errBox" class="err-box"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Tên đăng nhập hoặc Email</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="username" placeholder="Nhập username hoặc email..." required autocomplete="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Nhập mật khẩu..." required autocomplete="current-password">
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" id="btnLogin">
+          <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập Hệ Thống
+        </button>
+
+        <div class="role-quick-box">
+          <div class="role-quick-title">Điền nhanh tài khoản phân quyền (Demo nội bộ)</div>
+          <div class="role-pills">
+            <button type="button" class="role-pill" onclick="fillCred('superadmin','Blackstones@2026')">
+              <strong>Super Admin</strong><span>Toàn quyền 2 cổng</span>
+            </button>
+            <button type="button" class="role-pill" onclick="fillCred('webadmin','WebAdmin@2026')">
+              <strong>Web-Admin</strong><span>UI Builder &amp; SEO</span>
+            </button>
+            <button type="button" class="role-pill" onclick="fillCred('crmadmin','CrmAdmin@2026')">
+              <strong>CRM-Admin</strong><span>Điều phối &amp; Kinh doanh</span>
+            </button>
+            <button type="button" class="role-pill" onclick="fillCred('accountant','Accountant@2026')">
+              <strong>Kế Toán</strong><span>PayOS, VAT &amp; Công nợ</span>
+            </button>
+            <button type="button" class="role-pill" onclick="fillCred('supplier1','Supplier@2026')">
+              <strong>Nhà Cung Cấp #1</strong><span>Nhận đơn, QC &amp; Giao</span>
+            </button>
+            <button type="button" class="role-pill" onclick="fillCred('editor','Editor@2026')">
+              <strong>Editor SEO</strong><span>Bài viết &amp; Media</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Super Admin 2-Portal Chooser -->
+      <div id="portalPicker" class="portal-picker">
+        <div style="text-align:center; margin-bottom:16px;">
+          <div style="font-size:15px; font-weight:800; color:#1E293B;" id="welcomeUserText">Xin chào, Super Admin</div>
+          <div style="font-size:12.5px; color:#64748B; margin-top:2px;">Chọn phân hệ quản trị bạn muốn truy cập</div>
+        </div>
+        <a href="/web-admin.html" class="portal-card">
+          <div class="portal-icon" style="background:#EFF6FF; color:#2271B1;"><i class="fa-brands fa-wordpress"></i></div>
+          <div>
+            <div style="font-weight:800; font-size:14.5px; color:#1E293B;">1. Web-Admin (CMS &amp; UI Builder)</div>
+            <div style="font-size:12px; color:#64748B;">Chỉnh sửa giao diện, UX Builder, Bài viết, Thư viện, Rank Math SEO, Cài đặt</div>
+          </div>
+        </a>
+        <a href="/admin.html" class="portal-card">
+          <div class="portal-icon" style="background:#FDF2F4; color:#84384B;"><i class="fa-solid fa-chart-line"></i></div>
+          <div>
+            <div style="font-weight:800; font-size:14.5px; color:#1E293B;">2. CRM-Admin (Đơn Hàng &amp; Vận Hành)</div>
+            <div style="font-size:12px; color:#64748B;">Quản lý đơn hàng, PayOS, điều phối giao hoa, khách hàng CRM &amp; báo cáo</div>
+          </div>
+        </a>
+        <button type="button" onclick="logoutNow()" style="width:100%; padding:10px; border-radius:8px; border:1px solid #E2E8F0; background:#F8FAFC; color:#64748B; font-weight:700; font-size:12.5px; cursor:pointer;">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất tài khoản khác
+        </button>
+      </div>
+
+      <a href="/" class="back-home"><i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ Hoa Viếng Blackstones</a>
+    </div>
+  </div>
+
+  <script>
+    function fillCred(u, p) {
+      document.getElementById('username').value = u;
+      document.getElementById('password').value = p;
+    }
+
+    function routeByRole(user) {
+      const role = (user.role || '').toLowerCase();
+      if (role === 'super_admin') {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('portalPicker').style.display = 'block';
+        document.getElementById('welcomeUserText').textContent = 'Xin chào, ' + (user.full_name || user.username);
+      } else if (role === 'web_admin' || role === 'editor') {
+        window.location.href = '/web-admin.html';
+      } else {
+        window.location.href = '/admin.html';
+      }
+    }
+
+    function logoutNow() {
+      localStorage.removeItem('bs_admin_session');
+      document.getElementById('portalPicker').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    }
+
+    // Check existing session if not explicitly switching
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('logout') === '1') {
+      localStorage.removeItem('bs_admin_session');
+    } else {
+      try {
+        const saved = JSON.parse(localStorage.getItem('bs_admin_session') || 'null');
+        if (saved && saved.role && params.get('switch') !== '1') {
+          if (saved.role === 'super_admin') routeByRole(saved);
+        }
+      } catch(e) {}
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('errBox');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xác thực...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value.trim()
+          })
+        }).then(r => r.json());
+
+        if (res.success && res.user) {
+          localStorage.setItem('bs_admin_session', JSON.stringify(res.user));
+          routeByRole(res.user);
+        } else {
+          errBox.textContent = res.error || 'Sai tên đăng nhập hoặc mật khẩu.';
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        errBox.textContent = 'Không thể kết nối máy chủ xác thực.';
+        errBox.style.display = 'block';
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập Hệ Thống';
+    });
+  </script>
+</body>
+</html>

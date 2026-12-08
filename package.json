@@ -1,0 +1,16 @@
+{
+  "name": "flower-shop-blackstones-platform",
+  "version": "2.0.0",
+  "description": "Hoa Viếng Blackstones - Nền Tảng Thương Mại Điện Tử & Vận Hành ERP MISA Tang Lễ Chuẩn Mực",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "prod": "node --env-file=.env.production server.js",
+    "build": "node scripts/build.js",
+    "test:webhook": "node scripts/test_webhook.js",
+    "backup": "node scripts/backup_db.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

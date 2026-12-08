@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  hoavieng-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hoavieng_blackstones_prod
+    restart: always
+    ports:
+      - "2000:2000"
+    environment:
+      - NODE_ENV=production
+      - PORT=2000
+      - HOST=0.0.0.0
+      - SITE_URL=https://hoavieng.blackstones.vn
+      - WEBHOOK_SECRET_KEY=bst_live_webhook_secret_key_2026_supersecure
+    volumes:
+      - ./flower_shop.db:/app/flower_shop.db
+      - ./public/uploads:/app/public/uploads
+      - ./backups:/app/backups
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
